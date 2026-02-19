@@ -1,0 +1,1505 @@
+2026-01-22 01:05:35,487 - WARNING - swea-lm-scikit-learn__scikit-learn-12973 - Model openrouter/deepseek/deepseek-chat does not support function calling. If your model does not support function calling, you can use `parse_function='thought_action'` instead. See https://swe-agent.com/latest/faq/ for more information.
+2026-01-22 01:05:35,663 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Building image docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973:latest to install a standalone python to /root. This might take a while (but you only have to do it once). To skip this step, set `python_standalone_dir` to None.
+2026-01-22 01:06:21,268 - DEBUG - free_port-scikit-learn__scikit-learn-12973 - Found free port 32961
+2026-01-22 01:06:21,268 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Starting container docker.ioswebenchsweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973latest-d803e519-b234-4fd5-a3e3-c492c4db7918 with image docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973:latest serving on port 32961
+2026-01-22 01:06:21,268 - DEBUG - rex-deploy-scikit-learn__scikit-learn-12973 - Command: "docker run --rm -p 32961:8000 --platform linux/amd64 --memory=10g --name docker.ioswebenchsweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973latest-d803e519-b234-4fd5-a3e3-c492c4db7918 sha256:18a9764cd7e0f7b0510c0f7a61e4ca320dd13534037e9e269c024a4a7b714bac /bin/sh -c '/root/python3.11/bin/swerex-remote --auth-token d9f7522d-244d-4a97-bbdd-dff512af4cdf'"
+2026-01-22 01:06:21,269 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Starting runtime at 32961
+2026-01-22 01:06:23,130 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Runtime started in 1.86s
+2026-01-22 01:06:24,082 - INFO - swea-env-scikit-learn__scikit-learn-12973 - Environment Initialized
+2026-01-22 01:06:24,348 - DEBUG - swea-env-scikit-learn__scikit-learn-12973 - Resetting repository testbed to commit a7b8b9e9e16d4e15fabda5ae615086c2e1c47d8a
+2026-01-22 01:06:24,629 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Setting up agent for instance scikit-learn__scikit-learn-12973
+2026-01-22 01:06:24,629 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Trajectory will be saved to all_instances/scikit-learn__scikit-learn-12973/scikit-learn__scikit-learn-12973.traj
+2026-01-22 01:06:24,886 - DEBUG - rex-runtime-scikit-learn__scikit-learn-12973 - Uploading file from /users/Saman/SWE-agent/tools/registry to /root/tools/registry
+2026-01-22 01:06:24,891 - DEBUG - rex-runtime-scikit-learn__scikit-learn-12973 - Created zip file at /tmp/tmpldn_03r7/zipped_transfer.zip
+2026-01-22 01:06:24,892 - DEBUG - rex-runtime-scikit-learn__scikit-learn-12973 - Uploading file from /users/Saman/SWE-agent/tools/edit_anthropic to /root/tools/edit_anthropic
+2026-01-22 01:06:24,900 - DEBUG - rex-runtime-scikit-learn__scikit-learn-12973 - Created zip file at /tmp/tmp14nhpp9t/zipped_transfer.zip
+2026-01-22 01:06:24,901 - DEBUG - rex-runtime-scikit-learn__scikit-learn-12973 - Uploading file from /users/Saman/SWE-agent/tools/review_on_submit_m to /root/tools/review_on_submit_m
+2026-01-22 01:06:24,905 - DEBUG - rex-runtime-scikit-learn__scikit-learn-12973 - Created zip file at /tmp/tmpwqu7x1t3/zipped_transfer.zip
+2026-01-22 01:06:29,781 - INFO - swea-tools-scikit-learn__scikit-learn-12973 - Resetting tools
+2026-01-22 01:06:30,321 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - SYSTEM (main)
+You are a helpful assistant that can interact with a computer to solve tasks.
+2026-01-22 01:06:30,503 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:06:30,508 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+<uploaded_files>
+/testbed
+</uploaded_files>
+I've uploaded a python code repository in the directory /testbed. Consider the following PR description:
+
+<pr_description>
+LassoLarsIC: unintuitive copy_X behaviour
+Hi, I would like to report what seems to be a bug in the treatment of the `copy_X` parameter of the `LassoLarsIC` class. Because it's a simple bug, it's much easier to see in the code directly than in the execution, so I am not posting steps to reproduce it.
+
+As you can see here, LassoLarsIC accepts a copy_X parameter.
+https://github.com/scikit-learn/scikit-learn/blob/7389dbac82d362f296dc2746f10e43ffa1615660/sklearn/linear_model/least_angle.py#L1487
+
+However, it also takes a copy_X parameter a few lines below, in the definition of ```fit```.
+    ```def fit(self, X, y, copy_X=True):```
+
+Now there are two values (potentially contradicting each other) for copy_X and each one is used once. Therefore ```fit``` can have a mixed behaviour. Even worse, this can be completely invisible to the user, since copy_X has a default value of True. Let's assume that I'd like it to be False, and have set it to False in the initialization, `my_lasso = LassoLarsIC(copy_X=False)`. I then call ```my_lasso.fit(X, y)``` and my choice will be silently overwritten. 
+
+Ideally I think that copy_X should be removed as an argument in ```fit```. No other estimator seems to have a duplication in class parameters and fit arguments (I've checked more than ten in the linear models module). However, this would break existing code. Therefore I propose that ```fit``` takes a default value of `None` and only overwrites the existing value if the user has explicitly passed it as an argument to ```fit```. I will submit a PR to that effect.
+
+</pr_description>
+
+Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
+Your task is to make the minimal changes to non-tests files in the /testbed directory to ensure the <pr_description> is satisfied.
+Follow these steps to resolve the issue:
+1. As a first step, it might be a good idea to find and read code relevant to the <pr_description>
+2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to confirm the error
+3. Edit the sourcecode of the repo to resolve the issue
+4. Rerun your reproduce script and confirm that the error is fixed!
+5. Think about edgecases and make sure your fix handles them as well
+Your thinking should be thorough and so it's fine if it's very long.
+2026-01-22 01:06:30,511 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 1 =========================
+2026-01-22 01:06:30,511 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 1
+2026-01-22 01:06:30,517 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:06:43,954 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769043990-wXbUgHE8929jzxJdZons', created=1769043990, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="To address the issue described in the PR description, let's follow the steps systematically:\n\n### Step 1: Locate and Understand the Relevant Code\nThe issue is with the `LassoLarsIC` class in the `least_angle.py` file. Specifically, the `copy_X` parameter is defined both in the class initialization and the `fit` method, leading to potential conflicts.\n\n### Step 2: Reproduce the Error\nBefore making any changes, it's important to confirm the issue by reproducing it. We'll create a simple script to test the behavior of `copy_X` in `LassoLarsIC`.\n\n### Step 3: Edit the Source Code\nThe proposed solution is to modify the `fit` method so that it only overwrites the `copy_X` value if explicitly provided by the user (i.e., not `None`).\n\n### Step 4: Rerun the Script to Confirm the Fix\nAfter making the changes, we'll rerun the script to ensure the issue is resolved.\n\n### Step 5: Consider Edge Cases\nWe need to ensure that the fix handles cases where:\n- `copy_X` is explicitly set in `fit`.\n- `copy_X` is not set in `fit` (defaults to `None`).\n- `copy_X` is set in the class initialization.\n\n---\n\n### Step 1: Locate and Understand the Relevant Code\nLet's first locate the `LassoLarsIC` class in the `/testbed` directory.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/sklearn/linear_model/least_angle.py"}', name='str_replace_editor'), id='call_0rso4n74rk893tfepf7t4ahj', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=348, prompt_tokens=1576, total_tokens=1924, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0010828, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0006304, 'upstream_inference_completions_cost': 0.0004524}), provider='Novita')
+2026-01-22 01:06:43,974 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=680, output_tokens=306, instance_cost=0.00, cost=0.00
+2026-01-22 01:06:43,979 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=680, total_tokens_received=306, total_cost=10.24, total_api_calls=1
+2026-01-22 01:06:43,983 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+To address the issue described in the PR description, let's follow the steps systematically:
+
+### Step 1: Locate and Understand the Relevant Code
+The issue is with the `LassoLarsIC` class in the `least_angle.py` file. Specifically, the `copy_X` parameter is defined both in the class initialization and the `fit` method, leading to potential conflicts.
+
+### Step 2: Reproduce the Error
+Before making any changes, it's important to confirm the issue by reproducing it. We'll create a simple script to test the behavior of `copy_X` in `LassoLarsIC`.
+
+### Step 3: Edit the Source Code
+The proposed solution is to modify the `fit` method so that it only overwrites the `copy_X` value if explicitly provided by the user (i.e., not `None`).
+
+### Step 4: Rerun the Script to Confirm the Fix
+After making the changes, we'll rerun the script to ensure the issue is resolved.
+
+### Step 5: Consider Edge Cases
+We need to ensure that the fix handles cases where:
+- `copy_X` is explicitly set in `fit`.
+- `copy_X` is not set in `fit` (defaults to `None`).
+- `copy_X` is set in the class initialization.
+
+---
+
+### Step 1: Locate and Understand the Relevant Code
+Let's first locate the `LassoLarsIC` class in the `/testbed` directory.
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py
+2026-01-22 01:06:44,450 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:06:44,453 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+<NOTE>This file is too large to display entirely. Showing abbreviated version. Please use `str_replace_editor view` with the `view_range` parameter to show selected lines next.</NOTE>
+     1 """
+     2 Least Angle Regression algorithm. See the documentation on the
+     3 Generalized Linear Model for a complete discussion.
+     4 """
+     5 from __future__ import print_function
+     6 
+     7 # Author: Fabian Pedregosa <fabian.pedregosa@inria.fr>
+     8 #         Alexandre Gramfort <alexandre.gramfort@inria.fr>
+     9 #         Gael Varoquaux
+    10 #
+    11 # License: BSD 3 clause
+    12 
+    13 from math import log
+    14 import sys
+    15 import warnings
+    16 
+    17 import numpy as np
+    18 from scipy import linalg, interpolate
+    19 from scipy.linalg.lapack import get_lapack_funcs
+    20 
+    21 from .base import LinearModel
+    22 from ..base import RegressorMixin
+    23 from ..utils import arrayfuncs, as_float_array, check_X_y
+    24 from ..model_selection import check_cv
+    25 from ..exceptions import ConvergenceWarning
+    26 from ..utils._joblib import Parallel, delayed
+    27 
+    28 solve_triangular_args = {'check_finite': False}
+    29 
+    30 
+    31 def lars_path(X, y, Xy=None, Gram=None, max_iter=500,
+    32               alpha_min=0, method='lar', copy_X=True,
+    33               eps=np.finfo(np.float).eps,
+    34               copy_Gram=True, verbose=0, return_path=True,
+    35               return_n_iter=False, positive=False):
+    36 ... eliding lines 36-486 ...
+   487 
+   488 
+   489 ###############################################################################
+   490 # Estimator classes
+   491 
+   492 class Lars(LinearModel, RegressorMixin):
+   493     """Least Angle Regression model a.k.a. LAR
+   494 
+   495     Read more in the :ref:`User Guide <least_angle_regression>`.
+   496 
+   497     Parameters
+   498     ----------
+   499     fit_intercept : boolean
+   500         Whether to calculate the intercept for this model. If set
+   501         to false, no intercept will be used in calculations
+   502         (e.g. data is expected to be already centered).
+   503 
+   504     verbose : boolean or integer, optional
+   505         Sets the verbosity amount
+   506 
+   507     normalize : boolean, optional, default True
+   508         This parameter is ignored when ``fit_intercept`` is set to False.
+   509         If True, the regressors X will be normalized before regression by
+   510         subtracting the mean and dividing by the l2-norm.
+   511         If you wish to standardize, please use
+   512         :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+   513         on an estimator with ``normalize=False``.
+   514 
+   515     precompute : True | False | 'auto' | array-like
+   516         Whether to use a precomputed Gram matrix to speed up
+   517         calculations. If set to ``'auto'`` let us decide. The Gram
+   518         matrix can also be passed as argument.
+   519 
+   520     n_nonzero_coefs : int, optional
+   521         Target number of non-zero coefficients. Use ``np.inf`` for no limit.
+   522 
+   523     eps : float, optional
+   524         The machine-precision regularization in the computation of the
+   525         Cholesky diagonal factors. Increase this for very ill-conditioned
+   526         systems. Unlike the ``tol`` parameter in some iterative
+   527         optimization-based algorithms, this parameter does not control
+   528         the tolerance of the optimization.
+   529 
+   530     copy_X : boolean, optional, default True
+   531         If ``True``, X will be copied; else, it may be overwritten.
+   532 
+   533     fit_path : boolean
+   534         If True the full path is stored in the ``coef_path_`` attribute.
+   535         If you compute the solution for a large problem or many targets,
+   536         setting ``fit_path`` to ``False`` will lead to a speedup, especially
+   537         with a small alpha.
+   538 
+   539     positive : boolean (default=False)
+   540         Restrict coefficients to be >= 0. Be aware that you might want to
+   541         remove fit_intercept which is set True by default.
+   542 
+   543         .. deprecated:: 0.20
+   544 
+   545             The option is broken and deprecated. It will be removed in v0.22.
+   546 
+   547     Attributes
+   548     ----------
+   549     alphas_ : array, shape (n_alphas + 1,) | list of n_targets such arrays
+   550         Maximum of covariances (in absolute value) at each iteration. \
+   551         ``n_alphas`` is either ``n_nonzero_coefs`` or ``n_features``, \
+   552         whichever is smaller.
+   553 
+   554     active_ : list, length = n_alphas | list of n_targets such lists
+   555         Indices of active variables at the end of the path.
+   556 
+   557     coef_path_ : array, shape (n_features, n_alphas + 1) \
+   558         | list of n_targets such arrays
+   559         The varying values of the coefficients along the path. It is not
+   560         present if the ``fit_path`` parameter is ``False``.
+   561 
+   562     coef_ : array, shape (n_features,) or (n_targets, n_features)
+   563         Parameter vector (w in the formulation formula).
+   564 
+   565     intercept_ : float | array, shape (n_targets,)
+   566         Independent term in decision function.
+   567 
+   568     n_iter_ : array-like or int
+   569         The number of iterations taken by lars_path to find the
+   570         grid of alphas for each target.
+   571 
+   572     Examples
+   573     --------
+   574     >>> from sklearn import linear_model
+   575     >>> reg = linear_model.Lars(n_nonzero_coefs=1)
+   576     >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1.1111, 0, -1.1111])
+   577     ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   578     Lars(copy_X=True, eps=..., fit_intercept=True, fit_path=True,
+   579        n_nonzero_coefs=1, normalize=True, positive=False, precompute='auto',
+   580        verbose=False)
+   581     >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   582     [ 0. -1.11...]
+   583 
+   584     See also
+   585     --------
+   586     lars_path, LarsCV
+   587     sklearn.decomposition.sparse_encode
+   588 
+   589     """
+   590     method = 'lar'
+   591 
+   592     def __init__(self, fit_intercept=True, verbose=False, normalize=True,
+   593                  precompute='auto', n_nonzero_coefs=500,
+   594                  eps=np.finfo(np.float).eps, copy_X=True, fit_path=True,
+   595                  positive=False):
+   596 ... eliding lines 596-604 ...
+   605 
+   606     @staticmethod
+   607     def _get_gram(precompute, X, y):
+   608 ... eliding lines 608-614 ...
+   615 
+   616     def _fit(self, X, y, max_iter, alpha, fit_path, Xy=None):
+   617 ... eliding lines 617-672 ...
+   673 
+   674     def fit(self, X, y, Xy=None):
+   675 ... eliding lines 675-707 ...
+   708 
+   709 
+   710 class LassoLars(Lars):
+   711     """Lasso model fit with Least Angle Regression a.k.a. Lars
+   712 
+   713     It is a Linear Model trained with an L1 prior as regularizer.
+   714 
+   715     The optimization objective for Lasso is::
+   716 
+   717     (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+   718 
+   719     Read more in the :ref:`User Guide <least_angle_regression>`.
+   720 
+   721     Parameters
+   722     ----------
+   723     alpha : float
+   724         Constant that multiplies the penalty term. Defaults to 1.0.
+   725         ``alpha = 0`` is equivalent to an ordinary least square, solved
+   726         by :class:`LinearRegression`. For numerical reasons, using
+   727         ``alpha = 0`` with the LassoLars object is not advised and you
+   728         should prefer the LinearRegression object.
+   729 
+   730     fit_intercept : boolean
+   731         whether to calculate the intercept for this model. If set
+   732         to false, no intercept will be used in calculations
+   733         (e.g. data is expected to be already centered).
+   734 
+   735     verbose : boolean or integer, optional
+   736         Sets the verbosity amount
+   737 
+   738     normalize : boolean, optional, default True
+   739         This parameter is ignored when ``fit_intercept`` is set to False.
+   740         If True, the regressors X will be normalized before regression by
+   741         subtracting the mean and dividing by the l2-norm.
+   742         If you wish to standardize, please use
+   743         :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+   744         on an estimator with ``normalize=False``.
+   745 
+   746     precompute : True | False | 'auto' | array-like
+   747         Whether to use a precomputed Gram matrix to speed up
+   748         calculations. If set to ``'auto'`` let us decide. The Gram
+   749         matrix can also be passed as argument.
+   750 
+   751     max_iter : integer, optional
+   752         Maximum number of iterations to perform.
+   753 
+   754     eps : float, optional
+   755         The machine-precision regularization in the computation of the
+   756         Cholesky diagonal factors. Increase this for very ill-conditioned
+   757         systems. Unlike the ``tol`` parameter in some iterative
+   758         optimization-based algorithms, this parameter does not control
+   759         the tolerance of the optimization.
+   760 
+   761     copy_X : boolean, optional, default True
+   762         If True, X will be copied; else, it may be overwritten.
+   763 
+   764     fit_path : boolean
+   765         If ``True`` the full path is stored in the ``coef_path_`` attribute.
+   766         If you compute the solution for a large problem or many targets,
+   767         setting ``fit_path`` to ``False`` will lead to a speedup, especially
+   768         with a small alpha.
+   769 
+   770     positive : boolean (default=False)
+   771         Restrict coefficients to be >= 0. Be aware that you might want to
+   772         remove fit_intercept which is set True by default.
+   773         Under the positive restriction the model coefficients will not converge
+   774         to the ordinary-least-squares solution for small values of alpha.
+   775         Only coefficients up to the smallest alpha value (``alphas_[alphas_ >
+   776         0.].min()`` when fit_path=True) reached by the stepwise Lars-Lasso
+   777         algorithm are typically in congruence with the solution of the
+   778         coordinate descent Lasso estimator.
+   779 
+   780     Attributes
+   781     ----------
+   782     alphas_ : array, shape (n_alphas + 1,) | list of n_targets such arrays
+   783         Maximum of covariances (in absolute value) at each iteration. \
+   784         ``n_alphas`` is either ``max_iter``, ``n_features``, or the number of \
+   785         nodes in the path with correlation greater than ``alpha``, whichever \
+   786         is smaller.
+   787 
+   788     active_ : list, length = n_alphas | list of n_targets such lists
+   789         Indices of active variables at the end of the path.
+   790 
+   791     coef_path_ : array, shape (n_features, n_alphas + 1) or list
+   792         If a list is passed it's expected to be one of n_targets such arrays.
+   793         The varying values of the coefficients along the path. It is not
+   794         present if the ``fit_path`` parameter is ``False``.
+   795 
+   796     coef_ : array, shape (n_features,) or (n_targets, n_features)
+   797         Parameter vector (w in the formulation formula).
+   798 
+   799     intercept_ : float | array, shape (n_targets,)
+   800         Independent term in decision function.
+   801 
+   802     n_iter_ : array-like or int.
+   803         The number of iterations taken by lars_path to find the
+   804         grid of alphas for each target.
+   805 
+   806     Examples
+   807     --------
+   808     >>> from sklearn import linear_model
+   809     >>> reg = linear_model.LassoLars(alpha=0.01)
+   810     >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1, 0, -1])
+   811     ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   812     LassoLars(alpha=0.01, copy_X=True, eps=..., fit_intercept=True,
+   813          fit_path=True, max_iter=500, normalize=True, positive=False,
+   814          precompute='auto', verbose=False)
+   815     >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   816     [ 0.         -0.963257...]
+   817 
+   818     See also
+   819     --------
+   820     lars_path
+   821     lasso_path
+   822     Lasso
+   823     LassoCV
+   824     LassoLarsCV
+   825     LassoLarsIC
+   826     sklearn.decomposition.sparse_encode
+   827 
+   828     """
+   829     method = 'lasso'
+   830 
+   831     def __init__(self, alpha=1.0, fit_intercept=True, verbose=False,
+   832                  normalize=True, precompute='auto', max_iter=500,
+   833                  eps=np.finfo(np.float).eps, copy_X=True, fit_path=True,
+   834                  positive=False):
+   835 ... eliding lines 835-844 ...
+   845 
+   846 
+   847 ###############################################################################
+   848 # Cross-validated estimator classes
+   849 
+   850 def _check_copy_and_writeable(array, copy=False):
+   851     if copy or not array.flags.writeable:
+   852         return array.copy()
+   853     return array
+   854 
+   855 
+   856 def _lars_path_residues(X_train, y_train, X_test, y_test, Gram=None,
+   857                         copy=True, method='lars', verbose=False,
+   858                         fit_intercept=True, normalize=True, max_iter=500,
+   859                         eps=np.finfo(np.float).eps, positive=False):
+   860 ... eliding lines 860-966 ...
+   967 
+   968 
+   969 class LarsCV(Lars):
+   970     """Cross-validated Least Angle Regression model.
+   971 
+   972     See glossary entry for :term:`cross-validation estimator`.
+   973 
+   974     Read more in the :ref:`User Guide <least_angle_regression>`.
+   975 
+   976     Parameters
+   977     ----------
+   978     fit_intercept : boolean
+   979         whether to calculate the intercept for this model. If set
+   980         to false, no intercept will be used in calculations
+   981         (e.g. data is expected to be already centered).
+   982 
+   983     verbose : boolean or integer, optional
+   984         Sets the verbosity amount
+   985 
+   986     max_iter : integer, optional
+   987         Maximum number of iterations to perform.
+   988 
+   989     normalize : boolean, optional, default True
+   990         This parameter is ignored when ``fit_intercept`` is set to False.
+   991         If True, the regressors X will be normalized before regression by
+   992         subtracting the mean and dividing by the l2-norm.
+   993         If you wish to standardize, please use
+   994         :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+   995         on an estimator with ``normalize=False``.
+   996 
+   997     precompute : True | False | 'auto' | array-like
+   998         Whether to use a precomputed Gram matrix to speed up
+   999         calculations. If set to ``'auto'`` let us decide. The Gram matrix
+  1000         cannot be passed as argument since we will use only subsets of X.
+  1001 
+  1002     cv : int, cross-validation generator or an iterable, optional
+  1003         Determines the cross-validation splitting strategy.
+  1004         Possible inputs for cv are:
+  1005 
+  1006         - None, to use the default 3-fold cross-validation,
+  1007         - integer, to specify the number of folds.
+  1008         - :term:`CV splitter`,
+  1009         - An iterable yielding (train, test) splits as arrays of indices.
+  1010 
+  1011         For integer/None inputs, :class:`KFold` is used.
+  1012 
+  1013         Refer :ref:`User Guide <cross_validation>` for the various
+  1014         cross-validation strategies that can be used here.
+  1015 
+  1016         .. versionchanged:: 0.20
+  1017             ``cv`` default value if None will change from 3-fold to 5-fold
+  1018             in v0.22.
+  1019 
+  1020     max_n_alphas : integer, optional
+  1021         The maximum number of points on the path used to compute the
+  1022         residuals in the cross-validation
+  1023 
+  1024     n_jobs : int or None, optional (default=None)
+  1025       <response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>
+<IMPORTANT><NOTE>The above file has been abbreviated. Please use `str_replace editor view` with `view_range` to look at relevant files in detail.</NOTE></IMPORTANT>
+
+2026-01-22 01:06:44,469 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 2 =========================
+2026-01-22 01:06:44,470 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:06:44,497 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:06:51,361 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044004-0VnBpbhxVbWrWoT6zMiV', created=1769044004, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="To address the issue, we need to locate the `LassoLarsIC` class in the `least_angle.py` file, as it is the class mentioned in the PR description. The issue involves the `copy_X` parameter being defined both in the class initialization and the `fit` method, leading to potential conflicts.\n\n### Step 1: Locate the `LassoLarsIC` Class\nLet's search for the `LassoLarsIC` class in the `least_angle.py` file.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/least_angle.py", "view_range": [1480, 1500]}', name='str_replace_editor'), id='call_9jlc4d0wl4xgx9q96f0abk11', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=152, prompt_tokens=6135, total_tokens=6287, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0026516, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.002454, 'upstream_inference_completions_cost': 0.0001976}), provider='Novita')
+2026-01-22 01:06:51,375 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=5,523, output_tokens=104, instance_cost=0.00, cost=0.00
+2026-01-22 01:06:51,377 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=6,203, total_tokens_received=410, total_cost=10.24, total_api_calls=2
+2026-01-22 01:06:51,384 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+To address the issue, we need to locate the `LassoLarsIC` class in the `least_angle.py` file, as it is the class mentioned in the PR description. The issue involves the `copy_X` parameter being defined both in the class initialization and the `fit` method, leading to potential conflicts.
+
+### Step 1: Locate the `LassoLarsIC` Class
+Let's search for the `LassoLarsIC` class in the `least_angle.py` file.
+
+🎬 ACTION
+str_replace_editor view /testbed/least_angle.py  --view_range 1480 1500
+2026-01-22 01:06:51,792 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:06:51,795 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+The path /testbed/least_angle.py does not exist. Please provide a valid path.
+
+2026-01-22 01:06:51,807 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 3 =========================
+2026-01-22 01:06:51,809 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:06:51,838 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:06:55,159 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044011-WxZQPddeuYVB94FmqH0P', created=1769044011, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content='Let me check the correct path for the least_angle.py file in the testbed directory:\n\n', role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "ls -la /testbed/sklearn/linear_model/"}', name='bash'), id='7456055a27374beda9cbebe093bf6df8', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=72, prompt_tokens=6281, total_tokens=6353, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=1216, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.002606, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0025124, 'upstream_inference_completions_cost': 9.36e-05}), provider='Novita')
+2026-01-22 01:06:55,177 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=5,708, output_tokens=18, instance_cost=0.00, cost=0.00
+2026-01-22 01:06:55,177 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=11,911, total_tokens_received=428, total_cost=10.25, total_api_calls=3
+2026-01-22 01:06:55,185 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+Let me check the correct path for the least_angle.py file in the testbed directory:
+
+
+
+🎬 ACTION
+ls -la /testbed/sklearn/linear_model/
+2026-01-22 01:06:55,513 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:06:55,516 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+total 7812
+drwxrwxrwx  4 root root     620 Sep 10 15:20 .
+drwxrwxrwx 30 root root    1000 Sep 10 15:20 ..
+-rw-r--r--  1 root root    2927 Sep 10 15:13 __init__.py
+drwxr-xr-x  2 root root      60 Sep 10 15:17 __pycache__
+-rw-r--r--  1 root root   19582 Sep 10 15:13 base.py
+-rw-r--r--  1 root root   24156 Sep 10 15:13 bayes.py
+-rw-r--r--  1 root root 1651233 Sep 10 15:17 cd_fast.c
+-rwxr-xr-x  1 root root 1886904 Sep 10 15:20 cd_fast.cpython-36m-x86_64-linux-gnu.so
+-rw-r--r--  1 root root   30175 Sep 10 15:13 cd_fast.pyx
+-rw-r--r--  1 root root   87511 Sep 10 15:13 coordinate_descent.py
+-rw-r--r--  1 root root   11055 Sep 10 15:13 huber.py
+-rw-r--r--  1 root root   59088 Sep 10 15:13 least_angle.py
+-rw-r--r--  1 root root   92589 Sep 10 15:13 logistic.py
+-rw-r--r--  1 root root   32743 Sep 10 15:13 omp.py
+-rw-r--r--  1 root root   18427 Sep 10 15:13 passive_aggressive.py
+-rw-r--r--  1 root root    6352 Sep 10 15:13 perceptron.py
+-rw-r--r--  1 root root   18953 Sep 10 15:13 ransac.py
+-rw-r--r--  1 root root   54956 Sep 10 15:13 ridge.py
+-rw-r--r--  1 root root   13257 Sep 10 15:13 sag.py
+-rw-r--r--  1 root root  488575 Sep 10 15:17 sag_fast.c
+-rwxr-xr-x  1 root root  437680 Sep 10 15:20 sag_fast.cpython-36m-x86_64-linux-gnu.so
+-rw-r--r--  1 root root   26653 Sep 10 15:13 sag_fast.pyx
+-rw-r--r--  1 root root    1719 Sep 10 15:13 setup.py
+-rw-r--r--  1 root root 1380687 Sep 10 15:17 sgd_fast.c
+-rwxr-xr-x  1 root root 1488440 Sep 10 15:20 sgd_fast.cpython-36m-x86_64-linux-gnu.so
+-rw-r--r--  1 root root     812 Sep 10 15:13 sgd_fast.pxd
+-rw-r--r--  1 root root   27809 Sep 10 15:13 sgd_fast.pyx
+-rw-r--r--  1 root root     283 Sep 10 15:13 sgd_fast_helpers.h
+-rw-r--r--  1 root root   66039 Sep 10 15:13 stochastic_gradient.py
+drwxrwxrwx  2 root root     360 Sep 10 15:13 tests
+-rw-r--r--  1 root root   15019 Sep 10 15:13 theil_sen.py
+
+2026-01-22 01:06:55,531 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 4 =========================
+2026-01-22 01:06:55,534 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:06:55,563 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:00,552 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044015-SIexZTgra8pyGIvwy3TA', created=1769044015, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="Based on the PR description, we need to look at the `LassoLarsIC` class in the `least_angle.py` file. Let's view the relevant section containing this class and its `fit` method.\n\n", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/sklearn/linear_model/least_angle.py", "view_range": [1400,1600]}', name='str_replace_editor'), id='147d608f4d614b56930ba63319836e84', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=119, prompt_tokens=7147, total_tokens=7266, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=1216, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0030135, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0028588, 'upstream_inference_completions_cost': 0.0001547}), provider='Novita')
+2026-01-22 01:07:00,570 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=6,614, output_tokens=45, instance_cost=0.00, cost=0.00
+2026-01-22 01:07:00,581 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=18,525, total_tokens_received=473, total_cost=10.25, total_api_calls=4
+2026-01-22 01:07:00,595 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+Based on the PR description, we need to look at the `LassoLarsIC` class in the `least_angle.py` file. Let's view the relevant section containing this class and its `fit` method.
+
+
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py  --view_range 1400 1600
+2026-01-22 01:07:00,997 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:01,001 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Invalid `view_range`: [1400, 1600]. Its second element `1600` should be smaller than the number of lines in the file: `1547`
+
+2026-01-22 01:07:01,029 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 5 =========================
+2026-01-22 01:07:01,037 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:01,078 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:05,744 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044021-BfFnTfgQr7C69yxurQGc', created=1769044021, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="Let's adjust the range to view the relevant section of the `least_angle.py` file, focusing on the `LassoLarsIC` class and its `fit` method.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/least_angle.py", "view_range": [1400, 1547]}', name='str_replace_editor'), id='call_oo4ad33q12g1rdihadh0zn82', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=83, prompt_tokens=7198, total_tokens=7281, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0029871, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0028792, 'upstream_inference_completions_cost': 0.0001079}), provider='Novita')
+2026-01-22 01:07:05,747 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=6,758, output_tokens=37, instance_cost=0.00, cost=0.00
+2026-01-22 01:07:05,753 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=25,283, total_tokens_received=510, total_cost=10.25, total_api_calls=5
+2026-01-22 01:07:05,765 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+Let's adjust the range to view the relevant section of the `least_angle.py` file, focusing on the `LassoLarsIC` class and its `fit` method.
+
+🎬 ACTION
+str_replace_editor view /testbed/least_angle.py  --view_range 1400 1547
+2026-01-22 01:07:06,208 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:06,211 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+The path /testbed/least_angle.py does not exist. Please provide a valid path.
+
+2026-01-22 01:07:06,231 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 6 =========================
+2026-01-22 01:07:06,234 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:06,264 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:11,809 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044026-STrvCglVtzffhogtKshr', created=1769044026, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="It seems there was a misunderstanding. The `least_angle.py` file is located in the `/testbed` directory. Let's confirm the path and view the relevant section of the file.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/least_angle.py", "view_range": [1400, 1547]}', name='str_replace_editor'), id='call_shxp7pmvcpm7vlzghg2i1png', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=84, prompt_tokens=7266, total_tokens=7350, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0030156, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0029064, 'upstream_inference_completions_cost': 0.0001092}), provider='Novita')
+2026-01-22 01:07:11,827 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=6,872, output_tokens=38, instance_cost=0.01, cost=0.00
+2026-01-22 01:07:11,828 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=32,155, total_tokens_received=548, total_cost=10.25, total_api_calls=6
+2026-01-22 01:07:11,835 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+It seems there was a misunderstanding. The `least_angle.py` file is located in the `/testbed` directory. Let's confirm the path and view the relevant section of the file.
+
+🎬 ACTION
+str_replace_editor view /testbed/least_angle.py  --view_range 1400 1547
+2026-01-22 01:07:12,276 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:12,279 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+The path /testbed/least_angle.py does not exist. Please provide a valid path.
+
+2026-01-22 01:07:12,303 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 7 =========================
+2026-01-22 01:07:12,307 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:12,343 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:16,788 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044032-mgraTNWiwK29pllBRzkb', created=1769044032, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="It appears that the `least_angle.py` file is not present in the `/testbed` directory. Let's list the contents of the `/testbed` directory to confirm the available files.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command":"ls -l /testbed"}', name='bash'), id='call_v8zpfounvfb5zgmjuazso15q', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=62, prompt_tokens=7335, total_tokens=7397, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0030146, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.002934, 'upstream_inference_completions_cost': 8.06e-05}), provider='Novita')
+2026-01-22 01:07:16,806 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=6,988, output_tokens=39, instance_cost=0.01, cost=0.00
+2026-01-22 01:07:16,812 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=39,143, total_tokens_received=587, total_cost=10.26, total_api_calls=7
+2026-01-22 01:07:16,814 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+It appears that the `least_angle.py` file is not present in the `/testbed` directory. Let's list the contents of the `/testbed` directory to confirm the available files.
+
+🎬 ACTION
+ls -l /testbed
+2026-01-22 01:07:17,153 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:17,157 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+total 64
+-rw-r--r--  1 root root 2107 Sep 10 15:13 CONTRIBUTING.md
+-rw-r--r--  1 root root 1559 Sep 10 15:13 COPYING
+-rw-r--r--  1 root root 1860 Sep 10 15:13 ISSUE_TEMPLATE.md
+-rw-r--r--  1 root root  243 Sep 10 15:13 MANIFEST.in
+-rw-r--r--  1 root root 1390 Sep 10 15:13 Makefile
+-rw-r--r--  1 root root 1198 Sep 10 15:13 PULL_REQUEST_TEMPLATE.md
+-rw-r--r--  1 root root 5783 Sep 10 15:13 README.rst
+-rw-r--r--  1 root root 4166 Sep 10 15:13 appveyor.yml
+drwxrwxrwx  2 root root  680 Sep 10 15:13 benchmarks
+drwxr-xr-x  3 root root   60 Sep 10 15:18 build
+drwxrwxrwx  6 root root  160 Sep 10 15:13 build_tools
+-rw-r--r--  1 root root 2327 Sep 10 15:13 conftest.py
+drwxrwxrwx 14 root root  780 Sep 10 15:13 doc
+drwxrwxrwx 28 root root  780 Sep 10 15:13 examples
+drwxr-xr-x  2 root root  160 Sep 10 15:18 scikit_learn.egg-info
+-rw-r--r--  1 root root  564 Sep 10 15:13 setup.cfg
+-rwxr-xr-x  1 root root 9339 Sep 10 15:13 setup.py
+-rw-r--r--  1 root root  292 Sep 10 15:13 site.cfg
+drwxrwxrwx 30 root root 1000 Sep 10 15:20 sklearn
+
+2026-01-22 01:07:17,185 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 8 =========================
+2026-01-22 01:07:17,189 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:17,218 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:22,065 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044037-YW7WrS3EfNuKXhsB2BBj', created=1769044037, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="The `least_angle.py` file is not directly in the `/testbed` directory but is likely inside the `sklearn` subdirectory. Let's navigate to `/testbed/sklearn/linear_model` to locate the file.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/sklearn/linear_model/least_angle.py"}', name='str_replace_editor'), id='call_vm1kesv8439mmn1qr99w7fnu', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=88, prompt_tokens=7840, total_tokens=7928, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0032504, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.003136, 'upstream_inference_completions_cost': 0.0001144}), provider='Novita')
+2026-01-22 01:07:22,084 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=7,531, output_tokens=48, instance_cost=0.01, cost=0.00
+2026-01-22 01:07:22,084 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=46,674, total_tokens_received=635, total_cost=10.26, total_api_calls=8
+2026-01-22 01:07:22,088 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+The `least_angle.py` file is not directly in the `/testbed` directory but is likely inside the `sklearn` subdirectory. Let's navigate to `/testbed/sklearn/linear_model` to locate the file.
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py
+2026-01-22 01:07:22,558 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:22,562 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+<NOTE>This file is too large to display entirely. Showing abbreviated version. Please use `str_replace_editor view` with the `view_range` parameter to show selected lines next.</NOTE>
+     1 """
+     2 Least Angle Regression algorithm. See the documentation on the
+     3 Generalized Linear Model for a complete discussion.
+     4 """
+     5 from __future__ import print_function
+     6 
+     7 # Author: Fabian Pedregosa <fabian.pedregosa@inria.fr>
+     8 #         Alexandre Gramfort <alexandre.gramfort@inria.fr>
+     9 #         Gael Varoquaux
+    10 #
+    11 # License: BSD 3 clause
+    12 
+    13 from math import log
+    14 import sys
+    15 import warnings
+    16 
+    17 import numpy as np
+    18 from scipy import linalg, interpolate
+    19 from scipy.linalg.lapack import get_lapack_funcs
+    20 
+    21 from .base import LinearModel
+    22 from ..base import RegressorMixin
+    23 from ..utils import arrayfuncs, as_float_array, check_X_y
+    24 from ..model_selection import check_cv
+    25 from ..exceptions import ConvergenceWarning
+    26 from ..utils._joblib import Parallel, delayed
+    27 
+    28 solve_triangular_args = {'check_finite': False}
+    29 
+    30 
+    31 def lars_path(X, y, Xy=None, Gram=None, max_iter=500,
+    32               alpha_min=0, method='lar', copy_X=True,
+    33               eps=np.finfo(np.float).eps,
+    34               copy_Gram=True, verbose=0, return_path=True,
+    35               return_n_iter=False, positive=False):
+    36 ... eliding lines 36-486 ...
+   487 
+   488 
+   489 ###############################################################################
+   490 # Estimator classes
+   491 
+   492 class Lars(LinearModel, RegressorMixin):
+   493     """Least Angle Regression model a.k.a. LAR
+   494 
+   495     Read more in the :ref:`User Guide <least_angle_regression>`.
+   496 
+   497     Parameters
+   498     ----------
+   499     fit_intercept : boolean
+   500         Whether to calculate the intercept for this model. If set
+   501         to false, no intercept will be used in calculations
+   502         (e.g. data is expected to be already centered).
+   503 
+   504     verbose : boolean or integer, optional
+   505         Sets the verbosity amount
+   506 
+   507     normalize : boolean, optional, default True
+   508         This parameter is ignored when ``fit_intercept`` is set to False.
+   509         If True, the regressors X will be normalized before regression by
+   510         subtracting the mean and dividing by the l2-norm.
+   511         If you wish to standardize, please use
+   512         :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+   513         on an estimator with ``normalize=False``.
+   514 
+   515     precompute : True | False | 'auto' | array-like
+   516         Whether to use a precomputed Gram matrix to speed up
+   517         calculations. If set to ``'auto'`` let us decide. The Gram
+   518         matrix can also be passed as argument.
+   519 
+   520     n_nonzero_coefs : int, optional
+   521         Target number of non-zero coefficients. Use ``np.inf`` for no limit.
+   522 
+   523     eps : float, optional
+   524         The machine-precision regularization in the computation of the
+   525         Cholesky diagonal factors. Increase this for very ill-conditioned
+   526         systems. Unlike the ``tol`` parameter in some iterative
+   527         optimization-based algorithms, this parameter does not control
+   528         the tolerance of the optimization.
+   529 
+   530     copy_X : boolean, optional, default True
+   531         If ``True``, X will be copied; else, it may be overwritten.
+   532 
+   533     fit_path : boolean
+   534         If True the full path is stored in the ``coef_path_`` attribute.
+   535         If you compute the solution for a large problem or many targets,
+   536         setting ``fit_path`` to ``False`` will lead to a speedup, especially
+   537         with a small alpha.
+   538 
+   539     positive : boolean (default=False)
+   540         Restrict coefficients to be >= 0. Be aware that you might want to
+   541         remove fit_intercept which is set True by default.
+   542 
+   543         .. deprecated:: 0.20
+   544 
+   545             The option is broken and deprecated. It will be removed in v0.22.
+   546 
+   547     Attributes
+   548     ----------
+   549     alphas_ : array, shape (n_alphas + 1,) | list of n_targets such arrays
+   550         Maximum of covariances (in absolute value) at each iteration. \
+   551         ``n_alphas`` is either ``n_nonzero_coefs`` or ``n_features``, \
+   552         whichever is smaller.
+   553 
+   554     active_ : list, length = n_alphas | list of n_targets such lists
+   555         Indices of active variables at the end of the path.
+   556 
+   557     coef_path_ : array, shape (n_features, n_alphas + 1) \
+   558         | list of n_targets such arrays
+   559         The varying values of the coefficients along the path. It is not
+   560         present if the ``fit_path`` parameter is ``False``.
+   561 
+   562     coef_ : array, shape (n_features,) or (n_targets, n_features)
+   563         Parameter vector (w in the formulation formula).
+   564 
+   565     intercept_ : float | array, shape (n_targets,)
+   566         Independent term in decision function.
+   567 
+   568     n_iter_ : array-like or int
+   569         The number of iterations taken by lars_path to find the
+   570         grid of alphas for each target.
+   571 
+   572     Examples
+   573     --------
+   574     >>> from sklearn import linear_model
+   575     >>> reg = linear_model.Lars(n_nonzero_coefs=1)
+   576     >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1.1111, 0, -1.1111])
+   577     ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   578     Lars(copy_X=True, eps=..., fit_intercept=True, fit_path=True,
+   579        n_nonzero_coefs=1, normalize=True, positive=False, precompute='auto',
+   580        verbose=False)
+   581     >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   582     [ 0. -1.11...]
+   583 
+   584     See also
+   585     --------
+   586     lars_path, LarsCV
+   587     sklearn.decomposition.sparse_encode
+   588 
+   589     """
+   590     method = 'lar'
+   591 
+   592     def __init__(self, fit_intercept=True, verbose=False, normalize=True,
+   593                  precompute='auto', n_nonzero_coefs=500,
+   594                  eps=np.finfo(np.float).eps, copy_X=True, fit_path=True,
+   595                  positive=False):
+   596 ... eliding lines 596-604 ...
+   605 
+   606     @staticmethod
+   607     def _get_gram(precompute, X, y):
+   608 ... eliding lines 608-614 ...
+   615 
+   616     def _fit(self, X, y, max_iter, alpha, fit_path, Xy=None):
+   617 ... eliding lines 617-672 ...
+   673 
+   674     def fit(self, X, y, Xy=None):
+   675 ... eliding lines 675-707 ...
+   708 
+   709 
+   710 class LassoLars(Lars):
+   711     """Lasso model fit with Least Angle Regression a.k.a. Lars
+   712 
+   713     It is a Linear Model trained with an L1 prior as regularizer.
+   714 
+   715     The optimization objective for Lasso is::
+   716 
+   717     (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+   718 
+   719     Read more in the :ref:`User Guide <least_angle_regression>`.
+   720 
+   721     Parameters
+   722     ----------
+   723     alpha : float
+   724         Constant that multiplies the penalty term. Defaults to 1.0.
+   725         ``alpha = 0`` is equivalent to an ordinary least square, solved
+   726         by :class:`LinearRegression`. For numerical reasons, using
+   727         ``alpha = 0`` with the LassoLars object is not advised and you
+   728         should prefer the LinearRegression object.
+   729 
+   730     fit_intercept : boolean
+   731         whether to calculate the intercept for this model. If set
+   732         to false, no intercept will be used in calculations
+   733         (e.g. data is expected to be already centered).
+   734 
+   735     verbose : boolean or integer, optional
+   736         Sets the verbosity amount
+   737 
+   738     normalize : boolean, optional, default True
+   739         This parameter is ignored when ``fit_intercept`` is set to False.
+   740         If True, the regressors X will be normalized before regression by
+   741         subtracting the mean and dividing by the l2-norm.
+   742         If you wish to standardize, please use
+   743         :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+   744         on an estimator with ``normalize=False``.
+   745 
+   746     precompute : True | False | 'auto' | array-like
+   747         Whether to use a precomputed Gram matrix to speed up
+   748         calculations. If set to ``'auto'`` let us decide. The Gram
+   749         matrix can also be passed as argument.
+   750 
+   751     max_iter : integer, optional
+   752         Maximum number of iterations to perform.
+   753 
+   754     eps : float, optional
+   755         The machine-precision regularization in the computation of the
+   756         Cholesky diagonal factors. Increase this for very ill-conditioned
+   757         systems. Unlike the ``tol`` parameter in some iterative
+   758         optimization-based algorithms, this parameter does not control
+   759         the tolerance of the optimization.
+   760 
+   761     copy_X : boolean, optional, default True
+   762         If True, X will be copied; else, it may be overwritten.
+   763 
+   764     fit_path : boolean
+   765         If ``True`` the full path is stored in the ``coef_path_`` attribute.
+   766         If you compute the solution for a large problem or many targets,
+   767         setting ``fit_path`` to ``False`` will lead to a speedup, especially
+   768         with a small alpha.
+   769 
+   770     positive : boolean (default=False)
+   771         Restrict coefficients to be >= 0. Be aware that you might want to
+   772         remove fit_intercept which is set True by default.
+   773         Under the positive restriction the model coefficients will not converge
+   774         to the ordinary-least-squares solution for small values of alpha.
+   775         Only coefficients up to the smallest alpha value (``alphas_[alphas_ >
+   776         0.].min()`` when fit_path=True) reached by the stepwise Lars-Lasso
+   777         algorithm are typically in congruence with the solution of the
+   778         coordinate descent Lasso estimator.
+   779 
+   780     Attributes
+   781     ----------
+   782     alphas_ : array, shape (n_alphas + 1,) | list of n_targets such arrays
+   783         Maximum of covariances (in absolute value) at each iteration. \
+   784         ``n_alphas`` is either ``max_iter``, ``n_features``, or the number of \
+   785         nodes in the path with correlation greater than ``alpha``, whichever \
+   786         is smaller.
+   787 
+   788     active_ : list, length = n_alphas | list of n_targets such lists
+   789         Indices of active variables at the end of the path.
+   790 
+   791     coef_path_ : array, shape (n_features, n_alphas + 1) or list
+   792         If a list is passed it's expected to be one of n_targets such arrays.
+   793         The varying values of the coefficients along the path. It is not
+   794         present if the ``fit_path`` parameter is ``False``.
+   795 
+   796     coef_ : array, shape (n_features,) or (n_targets, n_features)
+   797         Parameter vector (w in the formulation formula).
+   798 
+   799     intercept_ : float | array, shape (n_targets,)
+   800         Independent term in decision function.
+   801 
+   802     n_iter_ : array-like or int.
+   803         The number of iterations taken by lars_path to find the
+   804         grid of alphas for each target.
+   805 
+   806     Examples
+   807     --------
+   808     >>> from sklearn import linear_model
+   809     >>> reg = linear_model.LassoLars(alpha=0.01)
+   810     >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1, 0, -1])
+   811     ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   812     LassoLars(alpha=0.01, copy_X=True, eps=..., fit_intercept=True,
+   813          fit_path=True, max_iter=500, normalize=True, positive=False,
+   814          precompute='auto', verbose=False)
+   815     >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+   816     [ 0.         -0.963257...]
+   817 
+   818     See also
+   819     --------
+   820     lars_path
+   821     lasso_path
+   822     Lasso
+   823     LassoCV
+   824     LassoLarsCV
+   825     LassoLarsIC
+   826     sklearn.decomposition.sparse_encode
+   827 
+   828     """
+   829     method = 'lasso'
+   830 
+   831     def __init__(self, alpha=1.0, fit_intercept=True, verbose=False,
+   832                  normalize=True, precompute='auto', max_iter=500,
+   833                  eps=np.finfo(np.float).eps, copy_X=True, fit_path=True,
+   834                  positive=False):
+   835 ... eliding lines 835-844 ...
+   845 
+   846 
+   847 ###############################################################################
+   848 # Cross-validated estimator classes
+   849 
+   850 def _check_copy_and_writeable(array, copy=False):
+   851     if copy or not array.flags.writeable:
+   852         return array.copy()
+   853     return array
+   854 
+   855 
+   856 def _lars_path_residues(X_train, y_train, X_test, y_test, Gram=None,
+   857                         copy=True, method='lars', verbose=False,
+   858                         fit_intercept=True, normalize=True, max_iter=500,
+   859                         eps=np.finfo(np.float).eps, positive=False):
+   860 ... eliding lines 860-966 ...
+   967 
+   968 
+   969 class LarsCV(Lars):
+   970     """Cross-validated Least Angle Regression model.
+   971 
+   972     See glossary entry for :term:`cross-validation estimator`.
+   973 
+   974     Read more in the :ref:`User Guide <least_angle_regression>`.
+   975 
+   976     Parameters
+   977     ----------
+   978     fit_intercept : boolean
+   979         whether to calculate the intercept for this model. If set
+   980         to false, no intercept will be used in calculations
+   981         (e.g. data is expected to be already centered).
+   982 
+   983     verbose : boolean or integer, optional
+   984         Sets the verbosity amount
+   985 
+   986     max_iter : integer, optional
+   987         Maximum number of iterations to perform.
+   988 
+   989     normalize : boolean, optional, default True
+   990         This parameter is ignored when ``fit_intercept`` is set to False.
+   991         If True, the regressors X will be normalized before regression by
+   992         subtracting the mean and dividing by the l2-norm.
+   993         If you wish to standardize, please use
+   994         :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+   995         on an estimator with ``normalize=False``.
+   996 
+   997     precompute : True | False | 'auto' | array-like
+   998         Whether to use a precomputed Gram matrix to speed up
+   999         calculations. If set to ``'auto'`` let us decide. The Gram matrix
+  1000         cannot be passed as argument since we will use only subsets of X.
+  1001 
+  1002     cv : int, cross-validation generator or an iterable, optional
+  1003         Determines the cross-validation splitting strategy.
+  1004         Possible inputs for cv are:
+  1005 
+  1006         - None, to use the default 3-fold cross-validation,
+  1007         - integer, to specify the number of folds.
+  1008         - :term:`CV splitter`,
+  1009         - An iterable yielding (train, test) splits as arrays of indices.
+  1010 
+  1011         For integer/None inputs, :class:`KFold` is used.
+  1012 
+  1013         Refer :ref:`User Guide <cross_validation>` for the various
+  1014         cross-validation strategies that can be used here.
+  1015 
+  1016         .. versionchanged:: 0.20
+  1017             ``cv`` default value if None will change from 3-fold to 5-fold
+  1018             in v0.22.
+  1019 
+  1020     max_n_alphas : integer, optional
+  1021         The maximum number of points on the path used to compute the
+  1022         residuals in the cross-validation
+  1023 
+  1024     n_jobs : int or None, optional (default=None)
+  1025       <response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>
+<IMPORTANT><NOTE>The above file has been abbreviated. Please use `str_replace editor view` with `view_range` to look at relevant files in detail.</NOTE></IMPORTANT>
+
+2026-01-22 01:07:22,599 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 9 =========================
+2026-01-22 01:07:22,603 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:22,639 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:28,858 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044042-0opvIxAkm40krr4aIAw2', created=1769044042, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content='Based on the PR description and the code observed, I need to locate the `LassoLarsIC` class in the least_angle.py file to fix the `copy_X` parameter issue. Let me narrow down the search to find the relevant section containing the `LassoLarsIC` class.\n\n', role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "grep -n \\"class LassoLarsIC\\" /testbed/sklearn/linear_model/least_angle.py"}', name='bash'), id='c8c8206c11944b2f88d44935b4bc8543', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=128, prompt_tokens=12274, total_tokens=12402, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=1216, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.005076, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0049096, 'upstream_inference_completions_cost': 0.0001664}), provider='Novita')
+2026-01-22 01:07:28,871 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=12,114, output_tokens=61, instance_cost=0.01, cost=0.00
+2026-01-22 01:07:28,882 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=58,788, total_tokens_received=696, total_cost=10.26, total_api_calls=9
+2026-01-22 01:07:28,884 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+Based on the PR description and the code observed, I need to locate the `LassoLarsIC` class in the least_angle.py file to fix the `copy_X` parameter issue. Let me narrow down the search to find the relevant section containing the `LassoLarsIC` class.
+
+
+
+🎬 ACTION
+grep -n "class LassoLarsIC" /testbed/sklearn/linear_model/least_angle.py
+2026-01-22 01:07:29,212 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:29,216 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+1351:class LassoLarsIC(LassoLars):
+
+2026-01-22 01:07:29,252 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 10 =========================
+2026-01-22 01:07:29,257 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:29,300 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:35,271 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044049-lN0MVBdoslrNChw03BoU', created=1769044049, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="Now that we've located the `LassoLarsIC` class starting at line 1351, let's view the relevant section to understand the `copy_X` parameter issue.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/sklearn/linear_model/least_angle.py", "view_range": [1351, 1400]}', name='str_replace_editor'), id='call_u9uwhort8nhnyno6vtv9eas6', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=88, prompt_tokens=12225, total_tokens=12313, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0050044, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.00489, 'upstream_inference_completions_cost': 0.0001144}), provider='Novita')
+2026-01-22 01:07:35,289 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=12,250, output_tokens=37, instance_cost=0.01, cost=0.00
+2026-01-22 01:07:35,295 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=71,038, total_tokens_received=733, total_cost=10.26, total_api_calls=10
+2026-01-22 01:07:35,307 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+Now that we've located the `LassoLarsIC` class starting at line 1351, let's view the relevant section to understand the `copy_X` parameter issue.
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py  --view_range 1351 1400
+2026-01-22 01:07:35,711 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:35,715 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/sklearn/linear_model/least_angle.py:
+  1351	class LassoLarsIC(LassoLars):
+  1352	    """Lasso model fit with Lars using BIC or AIC for model selection
+  1353	
+  1354	    The optimization objective for Lasso is::
+  1355	
+  1356	    (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+  1357	
+  1358	    AIC is the Akaike information criterion and BIC is the Bayes
+  1359	    Information criterion. Such criteria are useful to select the value
+  1360	    of the regularization parameter by making a trade-off between the
+  1361	    goodness of fit and the complexity of the model. A good model should
+  1362	    explain well the data while being simple.
+  1363	
+  1364	    Read more in the :ref:`User Guide <least_angle_regression>`.
+  1365	
+  1366	    Parameters
+  1367	    ----------
+  1368	    criterion : 'bic' | 'aic'
+  1369	        The type of criterion to use.
+  1370	
+  1371	    fit_intercept : boolean
+  1372	        whether to calculate the intercept for this model. If set
+  1373	        to false, no intercept will be used in calculations
+  1374	        (e.g. data is expected to be already centered).
+  1375	
+  1376	    verbose : boolean or integer, optional
+  1377	        Sets the verbosity amount
+  1378	
+  1379	    normalize : boolean, optional, default True
+  1380	        This parameter is ignored when ``fit_intercept`` is set to False.
+  1381	        If True, the regressors X will be normalized before regression by
+  1382	        subtracting the mean and dividing by the l2-norm.
+  1383	        If you wish to standardize, please use
+  1384	        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+  1385	        on an estimator with ``normalize=False``.
+  1386	
+  1387	    precompute : True | False | 'auto' | array-like
+  1388	        Whether to use a precomputed Gram matrix to speed up
+  1389	        calculations. If set to ``'auto'`` let us decide. The Gram
+  1390	        matrix can also be passed as argument.
+  1391	
+  1392	    max_iter : integer, optional
+  1393	        Maximum number of iterations to perform. Can be used for
+  1394	        early stopping.
+  1395	
+  1396	    eps : float, optional
+  1397	        The machine-precision regularization in the computation of the
+  1398	        Cholesky diagonal factors. Increase this for very ill-conditioned
+  1399	        systems. Unlike the ``tol`` parameter in some iterative
+  1400	        optimization-based algorithms, this parameter does not control
+
+
+2026-01-22 01:07:35,759 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 11 =========================
+2026-01-22 01:07:35,763 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:35,798 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:07:41,258 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044055-tqcA4KOindvyGfpl7XoK', created=1769044055, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="Let's continue viewing the `LassoLarsIC` class to locate the `fit` method and the `copy_X` parameter.", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "view", "path": "/testbed/sklearn/linear_model/least_angle.py", "view_range": [1351, 1500]}', name='str_replace_editor'), id='call_dn1qxyvizzbglr9118uo4g3q', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=79, prompt_tokens=12936, total_tokens=13015, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0052771, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0051744, 'upstream_inference_completions_cost': 0.0001027}), provider='Novita')
+2026-01-22 01:07:41,276 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=13,055, output_tokens=28, instance_cost=0.01, cost=0.00
+2026-01-22 01:07:41,282 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=84,093, total_tokens_received=761, total_cost=10.27, total_api_calls=11
+2026-01-22 01:07:41,297 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+Let's continue viewing the `LassoLarsIC` class to locate the `fit` method and the `copy_X` parameter.
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py  --view_range 1351 1500
+2026-01-22 01:07:41,701 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:07:41,706 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/sklearn/linear_model/least_angle.py:
+  1351	class LassoLarsIC(LassoLars):
+  1352	    """Lasso model fit with Lars using BIC or AIC for model selection
+  1353	
+  1354	    The optimization objective for Lasso is::
+  1355	
+  1356	    (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+  1357	
+  1358	    AIC is the Akaike information criterion and BIC is the Bayes
+  1359	    Information criterion. Such criteria are useful to select the value
+  1360	    of the regularization parameter by making a trade-off between the
+  1361	    goodness of fit and the complexity of the model. A good model should
+  1362	    explain well the data while being simple.
+  1363	
+  1364	    Read more in the :ref:`User Guide <least_angle_regression>`.
+  1365	
+  1366	    Parameters
+  1367	    ----------
+  1368	    criterion : 'bic' | 'aic'
+  1369	        The type of criterion to use.
+  1370	
+  1371	    fit_intercept : boolean
+  1372	        whether to calculate the intercept for this model. If set
+  1373	        to false, no intercept will be used in calculations
+  1374	        (e.g. data is expected to be already centered).
+  1375	
+  1376	    verbose : boolean or integer, optional
+  1377	        Sets the verbosity amount
+  1378	
+  1379	    normalize : boolean, optional, default True
+  1380	        This parameter is ignored when ``fit_intercept`` is set to False.
+  1381	        If True, the regressors X will be normalized before regression by
+  1382	        subtracting the mean and dividing by the l2-norm.
+  1383	        If you wish to standardize, please use
+  1384	        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+  1385	        on an estimator with ``normalize=False``.
+  1386	
+  1387	    precompute : True | False | 'auto' | array-like
+  1388	        Whether to use a precomputed Gram matrix to speed up
+  1389	        calculations. If set to ``'auto'`` let us decide. The Gram
+  1390	        matrix can also be passed as argument.
+  1391	
+  1392	    max_iter : integer, optional
+  1393	        Maximum number of iterations to perform. Can be used for
+  1394	        early stopping.
+  1395	
+  1396	    eps : float, optional
+  1397	        The machine-precision regularization in the computation of the
+  1398	        Cholesky diagonal factors. Increase this for very ill-conditioned
+  1399	        systems. Unlike the ``tol`` parameter in some iterative
+  1400	        optimization-based algorithms, this parameter does not control
+  1401	        the tolerance of the optimization.
+  1402	
+  1403	    copy_X : boolean, optional, default True
+  1404	        If True, X will be copied; else, it may be overwritten.
+  1405	
+  1406	    positive : boolean (default=False)
+  1407	        Restrict coefficients to be >= 0. Be aware that you might want to
+  1408	        remove fit_intercept which is set True by default.
+  1409	        Under the positive restriction the model coefficients do not converge
+  1410	        to the ordinary-least-squares solution for small values of alpha.
+  1411	        Only coefficients up to the smallest alpha value (``alphas_[alphas_ >
+  1412	        0.].min()`` when fit_path=True) reached by the stepwise Lars-Lasso
+  1413	        algorithm are typically in congruence with the solution of the
+  1414	        coordinate descent Lasso estimator.
+  1415	        As a consequence using LassoLarsIC only makes sense for problems where
+  1416	        a sparse solution is expected and/or reached.
+  1417	
+  1418	
+  1419	    Attributes
+  1420	    ----------
+  1421	    coef_ : array, shape (n_features,)
+  1422	        parameter vector (w in the formulation formula)
+  1423	
+  1424	    intercept_ : float
+  1425	        independent term in decision function.
+  1426	
+  1427	    alpha_ : float
+  1428	        the alpha parameter chosen by the information criterion
+  1429	
+  1430	    n_iter_ : int
+  1431	        number of iterations run by lars_path to find the grid of
+  1432	        alphas.
+  1433	
+  1434	    criterion_ : array, shape (n_alphas,)
+  1435	        The value of the information criteria ('aic', 'bic') across all
+  1436	        alphas. The alpha which has the smallest information criterion is
+  1437	        chosen. This value is larger by a factor of ``n_samples`` compared to
+  1438	        Eqns. 2.15 and 2.16 in (Zou et al, 2007).
+  1439	
+  1440	
+  1441	    Examples
+  1442	    --------
+  1443	    >>> from sklearn import linear_model
+  1444	    >>> reg = linear_model.LassoLarsIC(criterion='bic')
+  1445	    >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1.1111, 0, -1.1111])
+  1446	    ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+  1447	    LassoLarsIC(copy_X=True, criterion='bic', eps=..., fit_intercept=True,
+  1448	          max_iter=500, normalize=True, positive=False, precompute='auto',
+  1449	          verbose=False)
+  1450	    >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+  1451	    [ 0.  -1.11...]
+  1452	
+  1453	    Notes
+  1454	    -----
+  1455	    The estimation of the number of degrees of freedom is given by:
+  1456	
+  1457	    "On the degrees of freedom of the lasso"
+  1458	    Hui Zou, Trevor Hastie, and Robert Tibshirani
+  1459	    Ann. Statist. Volume 35, Number 5 (2007), 2173-2192.
+  1460	
+  1461	    https://en.wikipedia.org/wiki/Akaike_information_criterion
+  1462	    https://en.wikipedia.org/wiki/Bayesian_information_criterion
+  1463	
+  1464	    See also
+  1465	    --------
+  1466	    lars_path, LassoLars, LassoLarsCV
+  1467	    """
+  1468	    def __init__(self, criterion='aic', fit_intercept=True, verbose=False,
+  1469	                 normalize=True, precompute='auto', max_iter=500,
+  1470	                 eps=np.finfo(np.float).eps, copy_X=True, positive=False):
+  1471	        self.criterion = criterion
+  1472	        self.fit_intercept = fit_intercept
+  1473	        self.positive = positive
+  1474	        self.max_iter = max_iter
+  1475	        self.verbose = verbose
+  1476	        self.normalize = normalize
+  1477	        self.copy_X = copy_X
+  1478	        self.precompute = precompute
+  1479	        self.eps = eps
+  1480	        self.fit_path = True
+  1481	
+  1482	    def fit(self, X, y, copy_X=True):
+  1483	        """Fit the model using X, y as training data.
+  1484	
+  1485	        Parameters
+  1486	        ----------
+  1487	        X : array-like, shape (n_samples, n_features)
+  1488	            training data.
+  1489	
+  1490	        y : array-like, shape (n_samples,)
+  1491	            target values. Will be cast to X's dtype if necessary
+  1492	
+  1493	        copy_X : boolean, optional, default True
+  1494	            If ``True``, X will be copied; else, it may be overwritten.
+  1495	
+  1496	        Returns
+  1497	        -------
+  1498	        self : object
+  1499	            returns an instance of self.
+  1500	        """
+
+
+2026-01-22 01:07:41,794 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 12 =========================
+2026-01-22 01:07:41,811 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:07:41,895 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:08:02,109 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044061-KXliv6ekcWNczhTt6vBZ', created=1769044061, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content="Now that we've located the `LassoLarsIC` class and its `fit` method, we can see the issue described in the PR description. The `copy_X` parameter is defined both in the class initialization (`__init__`) and the `fit` method, which can lead to conflicts.\n\n### Proposed Fix\nThe PR suggests modifying the `fit` method to only overwrite the `copy_X` value if explicitly provided by the user (i.e., not `None`). Here's how we can implement this:\n\n1. **Current Behavior**:\n   - The `fit` method has a default `copy_X=True`, which can silently override the value set during initialization.\n\n2. **Desired Behavior**:\n   - The `fit` method should only overwrite `copy_X` if the user explicitly passes a value (i.e., not `None`).\n\n### Implementation\nWe need to modify the `fit` method to check if `copy_X` is `None` and, if so, use the value from the class initialization.\n\nLet's proceed with the changes:", role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{"command": "str_replace", "path": "/testbed/sklearn/linear_model/least_angle.py", "old_str": "    def fit(self, X, y, copy_X=True):\\n        \\"\\"\\"Fit the model using X, y as training data.\\n\\n        Parameters\\n        ----------\\n        X : array-like, shape (n_samples, n_features)\\n            training data.\\n\\n        y : array-like, shape (n_samples,)\\n            target values. Will be cast to X\'s dtype if necessary\\n\\n        copy_X : boolean, optional, default True\\n            If ``True``, X will be copied; else, it may be overwritten.\\n\\n        Returns\\n        -------\\n        self : object\\n            returns an instance of self.\\n        \\"\\"\\"", "new_str": "    def fit(self, X, y, copy_X=None):\\n        \\"\\"\\"Fit the model using X, y as training data.\\n\\n        Parameters\\n        ----------\\n        X : array-like, shape (n_samples, n_features)\\n            training data.\\n\\n        y : array-like, shape (n_samples,)\\n            target values. Will be cast to X\'s dtype if necessary\\n\\n        copy_X : boolean, optional, default None\\n            If ``True``, X will be copied; else, it may be overwritten.\\n            If None, the value from initialization is used.\\n\\n        Returns\\n        -------\\n        self : object\\n            returns an instance of self.\\n        \\"\\"\\"\\n        if copy_X is None:\\n            copy_X = self.copy_X"}', name='str_replace_editor'), id='call_utkfnbeoorzth0ov8devpo91', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=594, prompt_tokens=14868, total_tokens=15462, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0067194, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0059472, 'upstream_inference_completions_cost': 0.0007722}), provider='Novita')
+2026-01-22 01:08:02,115 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=15,153, output_tokens=220, instance_cost=0.01, cost=0.00
+2026-01-22 01:08:02,115 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=99,246, total_tokens_received=981, total_cost=10.28, total_api_calls=12
+2026-01-22 01:08:02,120 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+Now that we've located the `LassoLarsIC` class and its `fit` method, we can see the issue described in the PR description. The `copy_X` parameter is defined both in the class initialization (`__init__`) and the `fit` method, which can lead to conflicts.
+
+### Proposed Fix
+The PR suggests modifying the `fit` method to only overwrite the `copy_X` value if explicitly provided by the user (i.e., not `None`). Here's how we can implement this:
+
+1. **Current Behavior**:
+   - The `fit` method has a default `copy_X=True`, which can silently override the value set during initialization.
+
+2. **Desired Behavior**:
+   - The `fit` method should only overwrite `copy_X` if the user explicitly passes a value (i.e., not `None`).
+
+### Implementation
+We need to modify the `fit` method to check if `copy_X` is `None` and, if so, use the value from the class initialization.
+
+Let's proceed with the changes:
+
+🎬 ACTION
+str_replace_editor str_replace /testbed/sklearn/linear_model/least_angle.py   --old_str '    def fit(self, X, y, copy_X=True):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            training data.
+
+        y : array-like, shape (n_samples,)
+            target values. Will be cast to X'"'"'s dtype if necessary
+
+        copy_X : boolean, optional, default True
+            If ``True``, X will be copied; else, it may be overwritten.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """' --new_str '    def fit(self, X, y, copy_X=None):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            training data.
+
+        y : array-like, shape (n_samples,)
+            target values. Will be cast to X'"'"'s dtype if necessary
+
+        copy_X : boolean, optional, default None
+            If ``True``, X will be copied; else, it may be overwritten.
+            If None, the value from initialization is used.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """
+        if copy_X is None:
+            copy_X = self.copy_X'
+2026-01-22 01:08:02,547 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:08:02,550 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+The file /testbed/sklearn/linear_model/least_angle.py has been edited. Here's the result of running `cat -n` on a snippet of /testbed/sklearn/linear_model/least_angle.py:
+  1477	        self.copy_X = copy_X
+  1478	        self.precompute = precompute
+  1479	        self.eps = eps
+  1480	        self.fit_path = True
+  1481	
+  1482	    def fit(self, X, y, copy_X=None):
+  1483	        """Fit the model using X, y as training data.
+  1484	
+  1485	        Parameters
+  1486	        ----------
+  1487	        X : array-like, shape (n_samples, n_features)
+  1488	            training data.
+  1489	
+  1490	        y : array-like, shape (n_samples,)
+  1491	            target values. Will be cast to X's dtype if necessary
+  1492	
+  1493	        copy_X : boolean, optional, default None
+  1494	            If ``True``, X will be copied; else, it may be overwritten.
+  1495	            If None, the value from initialization is used.
+  1496	
+  1497	        Returns
+  1498	        -------
+  1499	        self : object
+  1500	            returns an instance of self.
+  1501	        """
+  1502	        if copy_X is None:
+  1503	            copy_X = self.copy_X
+  1504	        X, y = check_X_y(X, y, y_numeric=True)
+  1505	
+  1506	        X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+Review the changes and make sure they are as expected. Edit the file again if necessary.
+
+2026-01-22 01:08:02,589 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 13 =========================
+2026-01-22 01:08:02,593 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:08:02,628 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:08:09,988 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044082-hNDAe9Ut8jalo0JJWM9f', created=1769044082, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='stop', index=0, message=Message(content="The changes look correct and match the requirements from the PR description. Here's what was implemented:\n\n1. Changed the `copy_X` parameter in the `fit()` method from `default=True` to `default=None`\n2. Updated the docstring to explain that when `copy_X` is None, it will use the value from initialization\n3. Added the logic at the start of the `fit()` method to handle the None case by falling back to `self.copy_X`\n\nThis resolves the issue where:\n- There were two potentially conflicting `copy_X` parameters (in initialization and fit)\n- The fit parameter could silently override the initialization parameter\n- Now preserves backward compatibility while making behavior more intuitive\n\nThe implementation matches the PR proposal to make `fit()` take a default of None and only overwrite if explicitly passed. Would you like me to proceed with any additional changes or verification steps?", role='assistant', tool_calls=None, function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'stop'})], usage=Usage(completion_tokens=181, prompt_tokens=15870, total_tokens=16051, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=1216, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0065833, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.006348, 'upstream_inference_completions_cost': 0.0002353}), provider='Novita')
+2026-01-22 01:08:10,007 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=16,150, output_tokens=179, instance_cost=0.02, cost=0.00
+2026-01-22 01:08:10,012 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=115,396, total_tokens_received=1,160, total_cost=10.28, total_api_calls=13
+2026-01-22 01:08:10,018 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Requerying model after FunctionCallingFormatError (1th requery)
+2026-01-22 01:08:10,065 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2026-01-22 01:08:10,101 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:08:10,144 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:08:13,582 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044090-SBpsSqRKHNmCss0dvnF2', created=1769044090, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content='', role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{}', name='submit'), id='call_h15rq73ix7sgdqzpl1cqi829', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=13, prompt_tokens=15775, total_tokens=15788, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0063269, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.00631, 'upstream_inference_completions_cost': 1.69e-05}), provider='Novita')
+2026-01-22 01:08:13,585 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=16,444, output_tokens=0, instance_cost=0.02, cost=0.00
+2026-01-22 01:08:13,586 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=131,840, total_tokens_received=1,160, total_cost=10.28, total_api_calls=14
+2026-01-22 01:08:13,586 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2026-01-22 01:08:14,000 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:08:14,005 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+  If the reproduction script is failing, please revisit your changes and make sure they are correct.
+  If you have already removed your reproduction script, please ignore this step.
+2. Remove your reproduction script (if you haven't done so already).
+3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+  You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+4. Run the submit command again to confirm.
+
+Here is a list of all of your changes:
+
+<diff>
+diff --git a/sklearn/linear_model/least_angle.py b/sklearn/linear_model/least_angle.py
+index 03b34a0dc..3c66096e4 100644
+--- a/sklearn/linear_model/least_angle.py
++++ b/sklearn/linear_model/least_angle.py
+@@ -1479,7 +1479,7 @@ class LassoLarsIC(LassoLars):
+         self.eps = eps
+         self.fit_path = True
+ 
+-    def fit(self, X, y, copy_X=True):
++    def fit(self, X, y, copy_X=None):
+         """Fit the model using X, y as training data.
+ 
+         Parameters
+@@ -1490,14 +1490,17 @@ class LassoLarsIC(LassoLars):
+         y : array-like, shape (n_samples,)
+             target values. Will be cast to X's dtype if necessary
+ 
+-        copy_X : boolean, optional, default True
++        copy_X : boolean, optional, default None
+             If ``True``, X will be copied; else, it may be overwritten.
++            If None, the value from initialization is used.
+ 
+         Returns
+         -------
+         self : object
+             returns an instance of self.
+         """
++        if copy_X is None:
++            copy_X = self.copy_X
+         X, y = check_X_y(X, y, y_numeric=True)
+ 
+         X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+
+</diff>
+
+
+2026-01-22 01:08:14,065 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 15 =========================
+2026-01-22 01:08:14,069 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:08:14,138 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:08:26,206 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044094-XH4pj9CEtbFveaWK2hpY', created=1769044094, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='stop', index=0, message=Message(content="The changes made to the `LassoLarsIC` class in `least_angle.py` align perfectly with the requirements specified in the PR description. Here's a summary of the changes:\n\n1. **Modified `fit` Method**:\n   - Changed the default value of `copy_X` from `True` to `None`.\n   - Added a check to use the `copy_X` value from the class initialization if `copy_X` is `None` in the `fit` method.\n\n2. **Updated Documentation**:\n   - Updated the docstring to reflect the new behavior of the `copy_X` parameter.\n\n### Verification\n- The fix ensures that the `copy_X` parameter in the `fit` method does not silently override the value set during initialization unless explicitly provided by the user.\n- This change is backward-compatible, as existing code will continue to work as before if `copy_X` is explicitly passed to `fit`.\n\n### Next Steps\nIf you're satisfied with the changes, you can proceed to submit the updated file. Let me know if you'd like to proceed or if there are any additional adjustments needed.", role='assistant', tool_calls=None, function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'stop'})], usage=Usage(completion_tokens=231, prompt_tokens=16009, total_tokens=16240, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0067039, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.0064036, 'upstream_inference_completions_cost': 0.0003003}), provider='Novita')
+2026-01-22 01:08:26,211 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=16,682, output_tokens=229, instance_cost=0.02, cost=0.00
+2026-01-22 01:08:26,211 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=148,522, total_tokens_received=1,389, total_cost=10.29, total_api_calls=15
+2026-01-22 01:08:26,212 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Requerying model after FunctionCallingFormatError (1th requery)
+2026-01-22 01:08:26,251 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2026-01-22 01:08:26,287 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - n_cache_control: 2
+2026-01-22 01:08:26,331 - DEBUG - config-scikit-learn__scikit-learn-12973 - Choosing API key 0 for thread ThreadPoolExecutor-3_2 (idx 0)
+2026-01-22 01:08:29,105 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - Response: ModelResponse(id='gen-1769044106-dqMdaxVfgFJHM6qDId7q', created=1769044106, model='deepseek/deepseek-chat', object='chat.completion', system_fingerprint='', choices=[Choices(finish_reason='tool_calls', index=0, message=Message(content='', role='assistant', tool_calls=[ChatCompletionMessageToolCall(index=0, function=Function(arguments='{}', name='submit'), id='call_rn5senqjblgha4aavrg037pk', type='function')], function_call=None, provider_specific_fields={'refusal': None, 'reasoning': None}), provider_specific_fields={'native_finish_reason': 'tool_calls'})], usage=Usage(completion_tokens=13, prompt_tokens=16350, total_tokens=16363, completion_tokens_details=CompletionTokensDetailsWrapper(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None, text_tokens=None, image_tokens=0), prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=0, cached_tokens=0, text_tokens=None, image_tokens=None, video_tokens=0), cost=0.0065569, is_byok=False, cost_details={'upstream_inference_cost': None, 'upstream_inference_prompt_cost': 0.00654, 'upstream_inference_completions_cost': 1.69e-05}), provider='Novita')
+2026-01-22 01:08:29,110 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - input_tokens=17,026, output_tokens=0, instance_cost=0.02, cost=0.00
+2026-01-22 01:08:29,110 - DEBUG - swea-lm-scikit-learn__scikit-learn-12973 - total_tokens_sent=165,548, total_tokens_received=1,389, total_cost=10.29, total_api_calls=16
+2026-01-22 01:08:29,111 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2026-01-22 01:08:29,522 - DEBUG - swea-tools-scikit-learn__scikit-learn-12973 - Retrieved state from environment: {'working_dir': '/testbed'}
+2026-01-22 01:08:29,534 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Found submission: diff --git a/sklearn/linear_model/least_angle.py b/sklearn/linear_model/least_angle.py
+index 03b34a0dc..3c66096e4 100644
+--- a/sklearn/linear_model/least_angle.py
++++ b/sklearn/linear_model/least_angle.py
+@@ -1479,7 +1479,7 @@ class LassoLarsIC(LassoLars):
+         self.eps = eps
+         self.fit_path = True
+ 
+-    def fit(self, X, y, copy_X=True):
++    def fit(self, X, y, copy_X=None):
+         """Fit the model using X, y as training data.
+ 
+         Parameters
+@@ -1490,14 +1490,17 @@ class LassoLarsIC(LassoLars):
+         y : array-like, shape (n_samples,)
+             target values. Will be cast to X's dtype if necessary
+ 
+-        copy_X : boolean, optional, default True
++        copy_X : boolean, optional, default None
+             If ``True``, X will be copied; else, it may be overwritten.
++            If None, the value from initialization is used.
+ 
+         Returns
+         -------
+         self : object
+             returns an instance of self.
+         """
++        if copy_X is None:
++            copy_X = self.copy_X
+         X, y = check_X_y(X, y, y_numeric=True)
+ 
+         X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+
+2026-01-22 01:08:29,537 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+diff --git a/sklearn/linear_model/least_angle.py b/sklearn/linear_model/least_angle.py
+index 03b34a0dc..3c66096e4 100644
+--- a/sklearn/linear_model/least_angle.py
++++ b/sklearn/linear_model/least_angle.py
+@@ -1479,7 +1479,7 @@ class LassoLarsIC(LassoLars):
+         self.eps = eps
+         self.fit_path = True
+ 
+-    def fit(self, X, y, copy_X=True):
++    def fit(self, X, y, copy_X=None):
+         """Fit the model using X, y as training data.
+ 
+         Parameters
+@@ -1490,14 +1490,17 @@ class LassoLarsIC(LassoLars):
+         y : array-like, shape (n_samples,)
+             target values. Will be cast to X's dtype if necessary
+ 
+-        copy_X : boolean, optional, default True
++        copy_X : boolean, optional, default None
+             If ``True``, X will be copied; else, it may be overwritten.
++            If None, the value from initialization is used.
+ 
+         Returns
+         -------
+         self : object
+             returns an instance of self.
+         """
++        if copy_X is None:
++            copy_X = self.copy_X
+         X, y = check_X_y(X, y, y_numeric=True)
+ 
+         X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+
+2026-01-22 01:08:29,619 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Trajectory saved to all_instances/scikit-learn__scikit-learn-12973/scikit-learn__scikit-learn-12973.traj
+2026-01-22 01:08:29,630 - INFO - swea-env-scikit-learn__scikit-learn-12973 - Beginning environment shutdown...
+2026-01-22 01:08:30,010 - DEBUG - rex-deploy-scikit-learn__scikit-learn-12973 - Ensuring deployment is stopped because object is deleted

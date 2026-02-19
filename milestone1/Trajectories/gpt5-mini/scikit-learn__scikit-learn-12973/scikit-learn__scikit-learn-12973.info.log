@@ -1,0 +1,2973 @@
+2025-12-06 20:19:17,297 - WARNING - swea-lm-scikit-learn__scikit-learn-12973 - Model openrouter/openai/gpt-5-mini does not support function calling. If your model does not support function calling, you can use `parse_function='thought_action'` instead. See https://swe-agent.com/latest/faq/ for more information.
+2025-12-06 20:19:17,421 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Pulling image 'docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973:latest'
+2025-12-06 20:19:30,754 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Building image docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973:latest to install a standalone python to /root. This might take a while (but you only have to do it once). To skip this step, set `python_standalone_dir` to None.
+2025-12-06 20:20:37,044 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Starting container docker.ioswebenchsweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973latest-8f6d1950-f632-48ea-9ea4-e2639f312652 with image docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973:latest serving on port 52261
+2025-12-06 20:20:37,046 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Starting runtime at 52261
+2025-12-06 20:20:39,612 - INFO - rex-deploy-scikit-learn__scikit-learn-12973 - Runtime started in 2.56s
+2025-12-06 20:20:40,693 - INFO - swea-env-scikit-learn__scikit-learn-12973 - Environment Initialized
+2025-12-06 20:20:41,420 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Setting up agent for instance scikit-learn__scikit-learn-12973
+2025-12-06 20:20:41,420 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Trajectory will be saved to GPT/scikit-learn__scikit-learn-12973/scikit-learn__scikit-learn-12973.traj
+2025-12-06 20:20:47,444 - INFO - swea-tools-scikit-learn__scikit-learn-12973 - Resetting tools
+2025-12-06 20:20:48,061 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - SYSTEM (main)
+You are a helpful assistant that can interact with a computer to solve tasks.
+2025-12-06 20:20:48,302 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+<uploaded_files>
+/testbed
+</uploaded_files>
+I've uploaded a python code repository in the directory /testbed. Consider the following PR description:
+
+<pr_description>
+LassoLarsIC: unintuitive copy_X behaviour
+Hi, I would like to report what seems to be a bug in the treatment of the `copy_X` parameter of the `LassoLarsIC` class. Because it's a simple bug, it's much easier to see in the code directly than in the execution, so I am not posting steps to reproduce it.
+
+As you can see here, LassoLarsIC accepts a copy_X parameter.
+https://github.com/scikit-learn/scikit-learn/blob/7389dbac82d362f296dc2746f10e43ffa1615660/sklearn/linear_model/least_angle.py#L1487
+
+However, it also takes a copy_X parameter a few lines below, in the definition of ```fit```.
+    ```def fit(self, X, y, copy_X=True):```
+
+Now there are two values (potentially contradicting each other) for copy_X and each one is used once. Therefore ```fit``` can have a mixed behaviour. Even worse, this can be completely invisible to the user, since copy_X has a default value of True. Let's assume that I'd like it to be False, and have set it to False in the initialization, `my_lasso = LassoLarsIC(copy_X=False)`. I then call ```my_lasso.fit(X, y)``` and my choice will be silently overwritten. 
+
+Ideally I think that copy_X should be removed as an argument in ```fit```. No other estimator seems to have a duplication in class parameters and fit arguments (I've checked more than ten in the linear models module). However, this would break existing code. Therefore I propose that ```fit``` takes a default value of `None` and only overwrites the existing value if the user has explicitly passed it as an argument to ```fit```. I will submit a PR to that effect.
+
+</pr_description>
+
+Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
+Your task is to make the minimal changes to non-tests files in the /testbed directory to ensure the <pr_description> is satisfied.
+Follow these steps to resolve the issue:
+1. As a first step, it might be a good idea to find and read code relevant to the <pr_description>
+2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to confirm the error
+3. Edit the sourcecode of the repo to resolve the issue
+4. Rerun your reproduce script and confirm that the error is fixed!
+5. Think about edgecases and make sure your fix handles them as well
+Your thinking should be thorough and so it's fine if it's very long.
+2025-12-06 20:20:48,302 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 1 =========================
+2025-12-06 20:20:50,224 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed --file_text '' --view_range  --old_str '' --new_str '' --insert_line 0
+2025-12-06 20:20:50,656 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+usage: str_replace_editor [-h] [--file_text FILE_TEXT]
+                          [--view_range VIEW_RANGE VIEW_RANGE]
+                          [--old_str OLD_STR] [--new_str NEW_STR]
+                          [--insert_line INSERT_LINE]
+                          command path
+str_replace_editor: error: argument --view_range: expected 2 arguments
+
+2025-12-06 20:20:50,658 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 2 =========================
+2025-12-06 20:20:53,997 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed --file_text '' --view_range 1 -1 --old_str '' --new_str '' --insert_line 0
+2025-12-06 20:20:54,413 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+The `view_range` parameter is not allowed when `path` points to a directory.
+
+2025-12-06 20:20:54,414 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 3 =========================
+2025-12-06 20:20:59,227 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed --file_text '' --view_range  --old_str '' --new_str '' --insert_line 0
+2025-12-06 20:20:59,630 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+usage: str_replace_editor [-h] [--file_text FILE_TEXT]
+                          [--view_range VIEW_RANGE VIEW_RANGE]
+                          [--old_str OLD_STR] [--new_str NEW_STR]
+                          [--insert_line INSERT_LINE]
+                          command path
+str_replace_editor: error: argument --view_range: expected 2 arguments
+
+2025-12-06 20:20:59,632 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 4 =========================
+2025-12-06 20:21:00,640 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+ls -la /testbed
+2025-12-06 20:21:00,947 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+total 148
+drwxrwxrwx  1 root root 4096 Sep 10 15:18 .
+drwxr-xr-x  1 root root 4096 Dec  7 02:20 ..
+drwxrwxrwx  2 root root 4096 Sep 10 15:13 .circleci
+-rw-r--r--  1 root root  672 Sep 10 15:13 .codecov.yml
+-rw-r--r--  1 root root  126 Sep 10 15:13 .coveragerc
+drwxrwxrwx  1 root root 4096 Dec  7 02:20 .git
+-rw-r--r--  1 root root   31 Sep 10 15:13 .gitattributes
+-rw-r--r--  1 root root  733 Sep 10 15:13 .gitignore
+-rw-r--r--  1 root root   86 Sep 10 15:13 .landscape.yml
+-rw-r--r--  1 root root 7263 Sep 10 15:13 .mailmap
+-rw-r--r--  1 root root 3058 Sep 10 15:13 .travis.yml
+-rw-r--r--  1 root root 2107 Sep 10 15:13 CONTRIBUTING.md
+-rw-r--r--  1 root root 1559 Sep 10 15:13 COPYING
+-rw-r--r--  1 root root 1860 Sep 10 15:13 ISSUE_TEMPLATE.md
+-rw-r--r--  1 root root  243 Sep 10 15:13 MANIFEST.in
+-rw-r--r--  1 root root 1390 Sep 10 15:13 Makefile
+-rw-r--r--  1 root root 1198 Sep 10 15:13 PULL_REQUEST_TEMPLATE.md
+-rw-r--r--  1 root root 5783 Sep 10 15:13 README.rst
+-rw-r--r--  1 root root 4166 Sep 10 15:13 appveyor.yml
+drwxrwxrwx  2 root root 4096 Sep 10 15:13 benchmarks
+drwxr-xr-x  3 root root 4096 Sep 10 15:18 build
+drwxrwxrwx  6 root root 4096 Sep 10 15:13 build_tools
+-rw-r--r--  1 root root 2327 Sep 10 15:13 conftest.py
+drwxrwxrwx 14 root root 4096 Sep 10 15:13 doc
+drwxrwxrwx 28 root root 4096 Sep 10 15:13 examples
+drwxr-xr-x  2 root root 4096 Sep 10 15:18 scikit_learn.egg-info
+-rw-r--r--  1 root root  564 Sep 10 15:13 setup.cfg
+-rwxr-xr-x  1 root root 9339 Sep 10 15:13 setup.py
+-rw-r--r--  1 root root  292 Sep 10 15:13 site.cfg
+drwxrwxrwx 30 root root 4096 Sep 10 15:20 sklearn
+
+2025-12-06 20:21:00,949 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 5 =========================
+2025-12-06 20:21:01,929 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1,240p' sklearn/linear_model/least_angle.py
+2025-12-06 20:21:02,269 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+"""
+Least Angle Regression algorithm. See the documentation on the
+Generalized Linear Model for a complete discussion.
+"""
+from __future__ import print_function
+
+# Author: Fabian Pedregosa <fabian.pedregosa@inria.fr>
+#         Alexandre Gramfort <alexandre.gramfort@inria.fr>
+#         Gael Varoquaux
+#
+# License: BSD 3 clause
+
+from math import log
+import sys
+import warnings
+
+import numpy as np
+from scipy import linalg, interpolate
+from scipy.linalg.lapack import get_lapack_funcs
+
+from .base import LinearModel
+from ..base import RegressorMixin
+from ..utils import arrayfuncs, as_float_array, check_X_y
+from ..model_selection import check_cv
+from ..exceptions import ConvergenceWarning
+from ..utils._joblib import Parallel, delayed
+
+solve_triangular_args = {'check_finite': False}
+
+
+def lars_path(X, y, Xy=None, Gram=None, max_iter=500,
+              alpha_min=0, method='lar', copy_X=True,
+              eps=np.finfo(np.float).eps,
+              copy_Gram=True, verbose=0, return_path=True,
+              return_n_iter=False, positive=False):
+    """Compute Least Angle Regression or Lasso path using LARS algorithm [1]
+
+    The optimization objective for the case method='lasso' is::
+
+    (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+
+    in the case of method='lars', the objective function is only known in
+    the form of an implicit equation (see discussion in [1])
+
+    Read more in the :ref:`User Guide <least_angle_regression>`.
+
+    Parameters
+    -----------
+    X : array, shape: (n_samples, n_features)
+        Input data.
+
+    y : array, shape: (n_samples)
+        Input targets.
+
+    Xy : array-like, shape (n_samples,) or (n_samples, n_targets), \
+            optional
+        Xy = np.dot(X.T, y) that can be precomputed. It is useful
+        only when the Gram matrix is precomputed.
+
+    Gram : None, 'auto', array, shape: (n_features, n_features), optional
+        Precomputed Gram matrix (X' * X), if ``'auto'``, the Gram
+        matrix is precomputed from the given X, if there are more samples
+        than features.
+
+    max_iter : integer, optional (default=500)
+        Maximum number of iterations to perform, set to infinity for no limit.
+
+    alpha_min : float, optional (default=0)
+        Minimum correlation along the path. It corresponds to the
+        regularization parameter alpha parameter in the Lasso.
+
+    method : {'lar', 'lasso'}, optional (default='lar')
+        Specifies the returned model. Select ``'lar'`` for Least Angle
+        Regression, ``'lasso'`` for the Lasso.
+
+    copy_X : bool, optional (default=True)
+        If ``False``, ``X`` is overwritten.
+
+    eps : float, optional (default=``np.finfo(np.float).eps``)
+        The machine-precision regularization in the computation of the
+        Cholesky diagonal factors. Increase this for very ill-conditioned
+        systems.
+
+    copy_Gram : bool, optional (default=True)
+        If ``False``, ``Gram`` is overwritten.
+
+    verbose : int (default=0)
+        Controls output verbosity.
+
+    return_path : bool, optional (default=True)
+        If ``return_path==True`` returns the entire path, else returns only the
+        last point of the path.
+
+    return_n_iter : bool, optional (default=False)
+        Whether to return the number of iterations.
+
+    positive : boolean (default=False)
+        Restrict coefficients to be >= 0.
+        This option is only allowed with method 'lasso'. Note that the model
+        coefficients will not converge to the ordinary-least-squares solution
+        for small values of alpha. Only coefficients up to the smallest alpha
+        value (``alphas_[alphas_ > 0.].min()`` when fit_path=True) reached by
+        the stepwise Lars-Lasso algorithm are typically in congruence with the
+        solution of the coordinate descent lasso_path function.
+
+    Returns
+    --------
+    alphas : array, shape: [n_alphas + 1]
+        Maximum of covariances (in absolute value) at each iteration.
+        ``n_alphas`` is either ``max_iter``, ``n_features`` or the
+        number of nodes in the path with ``alpha >= alpha_min``, whichever
+        is smaller.
+
+    active : array, shape [n_alphas]
+        Indices of active variables at the end of the path.
+
+    coefs : array, shape (n_features, n_alphas + 1)
+        Coefficients along the path
+
+    n_iter : int
+        Number of iterations run. Returned only if return_n_iter is set
+        to True.
+
+    See also
+    --------
+    lasso_path
+    LassoLars
+    Lars
+    LassoLarsCV
+    LarsCV
+    sklearn.decomposition.sparse_encode
+
+    References
+    ----------
+    .. [1] "Least Angle Regression", Effron et al.
+           https://statweb.stanford.edu/~tibs/ftp/lars.pdf
+
+    .. [2] `Wikipedia entry on the Least-angle regression
+           <https://en.wikipedia.org/wiki/Least-angle_regression>`_
+
+    .. [3] `Wikipedia entry on the Lasso
+           <https://en.wikipedia.org/wiki/Lasso_(statistics)>`_
+
+    """
+    if method == 'lar' and positive:
+        warnings.warn('positive option is broken for Least'
+                      ' Angle Regression (LAR). Use method="lasso".'
+                      ' This option will be removed in version 0.22.',
+                      DeprecationWarning)
+
+    n_features = X.shape[1]
+    n_samples = y.size
+    max_features = min(max_iter, n_features)
+
+    if return_path:
+        coefs = np.zeros((max_features + 1, n_features))
+        alphas = np.zeros(max_features + 1)
+    else:
+        coef, prev_coef = np.zeros(n_features), np.zeros(n_features)
+        alpha, prev_alpha = np.array([0.]), np.array([0.])  # better ideas?
+
+    n_iter, n_active = 0, 0
+    active, indices = list(), np.arange(n_features)
+    # holds the sign of covariance
+    sign_active = np.empty(max_features, dtype=np.int8)
+    drop = False
+
+    # will hold the cholesky factorization. Only lower part is
+    # referenced.
+    L = np.empty((max_features, max_features), dtype=X.dtype)
+    swap, nrm2 = linalg.get_blas_funcs(('swap', 'nrm2'), (X,))
+    solve_cholesky, = get_lapack_funcs(('potrs',), (X,))
+
+    if Gram is None or Gram is False:
+        Gram = None
+        if copy_X:
+            # force copy. setting the array to be fortran-ordered
+            # speeds up the calculation of the (partial) Gram matrix
+            # and allows to easily swap columns
+            X = X.copy('F')
+
+    elif isinstance(Gram, str) and Gram == 'auto' or Gram is True:
+        if Gram is True or X.shape[0] > X.shape[1]:
+            Gram = np.dot(X.T, X)
+        else:
+            Gram = None
+    elif copy_Gram:
+        Gram = Gram.copy()
+
+    if Xy is None:
+        Cov = np.dot(X.T, y)
+    else:
+        Cov = Xy.copy()
+
+    if verbose:
+        if verbose > 1:
+            print("Step\t\tAdded\t\tDropped\t\tActive set size\t\tC")
+        else:
+            sys.stdout.write('.')
+            sys.stdout.flush()
+
+    tiny32 = np.finfo(np.float32).tiny  # to avoid division by 0 warning
+    equality_tolerance = np.finfo(np.float32).eps
+
+    while True:
+        if Cov.size:
+            if positive:
+                C_idx = np.argmax(Cov)
+            else:
+                C_idx = np.argmax(np.abs(Cov))
+
+            C_ = Cov[C_idx]
+
+            if positive:
+                C = C_
+            else:
+                C = np.fabs(C_)
+        else:
+            C = 0.
+
+        if return_path:
+            alpha = alphas[n_iter, np.newaxis]
+            coef = coefs[n_iter]
+            prev_alpha = alphas[n_iter - 1, np.newaxis]
+            prev_coef = coefs[n_iter - 1]
+
+        alpha[0] = C / n_samples
+        if alpha[0] <= alpha_min + equality_tolerance:  # early stopping
+            if abs(alpha[0] - alpha_min) > equality_tolerance:
+                # interpolation factor 0 <= ss < 1
+                if n_iter > 0:
+                    # In the first iteration, all alphas are zero, the formula
+                    # below would make ss a NaN
+                    ss = ((prev_alpha[0] - alpha_min) /
+                          (prev_alpha[0] - alpha[0]))
+                    coef[:] = prev_coef + ss * (coef - prev_coef)
+                alpha[0] = alpha_min
+            if return_path:
+                coefs[n_iter] = coef
+            break
+
+2025-12-06 20:21:02,274 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 6 =========================
+2025-12-06 20:21:03,304 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '240,520p' sklearn/linear_model/least_angle.py
+2025-12-06 20:21:03,601 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+            break
+
+        if n_iter >= max_iter or n_active >= n_features:
+            break
+
+        if not drop:
+
+            ##########################################################
+            # Append x_j to the Cholesky factorization of (Xa * Xa') #
+            #                                                        #
+            #            ( L   0 )                                   #
+            #     L  ->  (       )  , where L * w = Xa' x_j          #
+            #            ( w   z )    and z = ||x_j||                #
+            #                                                        #
+            ##########################################################
+
+            if positive:
+                sign_active[n_active] = np.ones_like(C_)
+            else:
+                sign_active[n_active] = np.sign(C_)
+            m, n = n_active, C_idx + n_active
+
+            Cov[C_idx], Cov[0] = swap(Cov[C_idx], Cov[0])
+            indices[n], indices[m] = indices[m], indices[n]
+            Cov_not_shortened = Cov
+            Cov = Cov[1:]  # remove Cov[0]
+
+            if Gram is None:
+                X.T[n], X.T[m] = swap(X.T[n], X.T[m])
+                c = nrm2(X.T[n_active]) ** 2
+                L[n_active, :n_active] = \
+                    np.dot(X.T[n_active], X.T[:n_active].T)
+            else:
+                # swap does only work inplace if matrix is fortran
+                # contiguous ...
+                Gram[m], Gram[n] = swap(Gram[m], Gram[n])
+                Gram[:, m], Gram[:, n] = swap(Gram[:, m], Gram[:, n])
+                c = Gram[n_active, n_active]
+                L[n_active, :n_active] = Gram[n_active, :n_active]
+
+            # Update the cholesky decomposition for the Gram matrix
+            if n_active:
+                linalg.solve_triangular(L[:n_active, :n_active],
+                                        L[n_active, :n_active],
+                                        trans=0, lower=1,
+                                        overwrite_b=True,
+                                        **solve_triangular_args)
+
+            v = np.dot(L[n_active, :n_active], L[n_active, :n_active])
+            diag = max(np.sqrt(np.abs(c - v)), eps)
+            L[n_active, n_active] = diag
+
+            if diag < 1e-7:
+                # The system is becoming too ill-conditioned.
+                # We have degenerate vectors in our active set.
+                # We'll 'drop for good' the last regressor added.
+
+                # Note: this case is very rare. It is no longer triggered by
+                # the test suite. The `equality_tolerance` margin added in 0.16
+                # to get early stopping to work consistently on all versions of
+                # Python including 32 bit Python under Windows seems to make it
+                # very difficult to trigger the 'drop for good' strategy.
+                warnings.warn('Regressors in active set degenerate. '
+                              'Dropping a regressor, after %i iterations, '
+                              'i.e. alpha=%.3e, '
+                              'with an active set of %i regressors, and '
+                              'the smallest cholesky pivot element being %.3e.'
+                              ' Reduce max_iter or increase eps parameters.'
+                              % (n_iter, alpha, n_active, diag),
+                              ConvergenceWarning)
+
+                # XXX: need to figure a 'drop for good' way
+                Cov = Cov_not_shortened
+                Cov[0] = 0
+                Cov[C_idx], Cov[0] = swap(Cov[C_idx], Cov[0])
+                continue
+
+            active.append(indices[n_active])
+            n_active += 1
+
+            if verbose > 1:
+                print("%s\t\t%s\t\t%s\t\t%s\t\t%s" % (n_iter, active[-1], '',
+                                                      n_active, C))
+
+        if method == 'lasso' and n_iter > 0 and prev_alpha[0] < alpha[0]:
+            # alpha is increasing. This is because the updates of Cov are
+            # bringing in too much numerical error that is greater than
+            # than the remaining correlation with the
+            # regressors. Time to bail out
+            warnings.warn('Early stopping the lars path, as the residues '
+                          'are small and the current value of alpha is no '
+                          'longer well controlled. %i iterations, alpha=%.3e, '
+                          'previous alpha=%.3e, with an active set of %i '
+                          'regressors.'
+                          % (n_iter, alpha, prev_alpha, n_active),
+                          ConvergenceWarning)
+            break
+
+        # least squares solution
+        least_squares, info = solve_cholesky(L[:n_active, :n_active],
+                                             sign_active[:n_active],
+                                             lower=True)
+
+        if least_squares.size == 1 and least_squares == 0:
+            # This happens because sign_active[:n_active] = 0
+            least_squares[...] = 1
+            AA = 1.
+        else:
+            # is this really needed ?
+            AA = 1. / np.sqrt(np.sum(least_squares * sign_active[:n_active]))
+
+            if not np.isfinite(AA):
+                # L is too ill-conditioned
+                i = 0
+                L_ = L[:n_active, :n_active].copy()
+                while not np.isfinite(AA):
+                    L_.flat[::n_active + 1] += (2 ** i) * eps
+                    least_squares, info = solve_cholesky(
+                        L_, sign_active[:n_active], lower=True)
+                    tmp = max(np.sum(least_squares * sign_active[:n_active]),
+                              eps)
+                    AA = 1. / np.sqrt(tmp)
+                    i += 1
+            least_squares *= AA
+
+        if Gram is None:
+            # equiangular direction of variables in the active set
+            eq_dir = np.dot(X.T[:n_active].T, least_squares)
+            # correlation between each unactive variables and
+            # eqiangular vector
+            corr_eq_dir = np.dot(X.T[n_active:], eq_dir)
+        else:
+            # if huge number of features, this takes 50% of time, I
+            # think could be avoided if we just update it using an
+            # orthogonal (QR) decomposition of X
+            corr_eq_dir = np.dot(Gram[:n_active, n_active:].T,
+                                 least_squares)
+
+        g1 = arrayfuncs.min_pos((C - Cov) / (AA - corr_eq_dir + tiny32))
+        if positive:
+            gamma_ = min(g1, C / AA)
+        else:
+            g2 = arrayfuncs.min_pos((C + Cov) / (AA + corr_eq_dir + tiny32))
+            gamma_ = min(g1, g2, C / AA)
+
+        # TODO: better names for these variables: z
+        drop = False
+        z = -coef[active] / (least_squares + tiny32)
+        z_pos = arrayfuncs.min_pos(z)
+        if z_pos < gamma_:
+            # some coefficients have changed sign
+            idx = np.where(z == z_pos)[0][::-1]
+
+            # update the sign, important for LAR
+            sign_active[idx] = -sign_active[idx]
+
+            if method == 'lasso':
+                gamma_ = z_pos
+            drop = True
+
+        n_iter += 1
+
+        if return_path:
+            if n_iter >= coefs.shape[0]:
+                del coef, alpha, prev_alpha, prev_coef
+                # resize the coefs and alphas array
+                add_features = 2 * max(1, (max_features - n_active))
+                coefs = np.resize(coefs, (n_iter + add_features, n_features))
+                coefs[-add_features:] = 0
+                alphas = np.resize(alphas, n_iter + add_features)
+                alphas[-add_features:] = 0
+            coef = coefs[n_iter]
+            prev_coef = coefs[n_iter - 1]
+        else:
+            # mimic the effect of incrementing n_iter on the array references
+            prev_coef = coef
+            prev_alpha[0] = alpha[0]
+            coef = np.zeros_like(coef)
+
+        coef[active] = prev_coef[active] + gamma_ * least_squares
+
+        # update correlations
+        Cov -= gamma_ * corr_eq_dir
+
+        # See if any coefficient has changed sign
+        if drop and method == 'lasso':
+
+            # handle the case when idx is not length of 1
+            [arrayfuncs.cholesky_delete(L[:n_active, :n_active], ii) for ii in
+                idx]
+
+            n_active -= 1
+            # handle the case when idx is not length of 1
+            drop_idx = [active.pop(ii) for ii in idx]
+
+            if Gram is None:
+                # propagate dropped variable
+                for ii in idx:
+                    for i in range(ii, n_active):
+                        X.T[i], X.T[i + 1] = swap(X.T[i], X.T[i + 1])
+                        # yeah this is stupid
+                        indices[i], indices[i + 1] = indices[i + 1], indices[i]
+
+                # TODO: this could be updated
+                residual = y - np.dot(X[:, :n_active], coef[active])
+                temp = np.dot(X.T[n_active], residual)
+
+                Cov = np.r_[temp, Cov]
+            else:
+                for ii in idx:
+                    for i in range(ii, n_active):
+                        indices[i], indices[i + 1] = indices[i + 1], indices[i]
+                        Gram[i], Gram[i + 1] = swap(Gram[i], Gram[i + 1])
+                        Gram[:, i], Gram[:, i + 1] = swap(Gram[:, i],
+                                                          Gram[:, i + 1])
+
+                # Cov_n = Cov_j + x_j * X + increment(betas) TODO:
+                # will this still work with multiple drops ?
+
+                # recompute covariance. Probably could be done better
+                # wrong as Xy is not swapped with the rest of variables
+
+                # TODO: this could be updated
+                residual = y - np.dot(X, coef)
+                temp = np.dot(X.T[drop_idx], residual)
+                Cov = np.r_[temp, Cov]
+
+            sign_active = np.delete(sign_active, idx)
+            sign_active = np.append(sign_active, 0.)  # just to maintain size
+            if verbose > 1:
+                print("%s\t\t%s\t\t%s\t\t%s\t\t%s" % (n_iter, '', drop_idx,
+                                                      n_active, abs(temp)))
+
+    if return_path:
+        # resize coefs in case of early stop
+        alphas = alphas[:n_iter + 1]
+        coefs = coefs[:n_iter + 1]
+
+        if return_n_iter:
+            return alphas, active, coefs.T, n_iter
+        else:
+            return alphas, active, coefs.T
+    else:
+        if return_n_iter:
+            return alpha, active, coef, n_iter
+        else:
+            return alpha, active, coef
+
+
+###############################################################################
+# Estimator classes
+
+class Lars(LinearModel, RegressorMixin):
+    """Least Angle Regression model a.k.a. LAR
+
+    Read more in the :ref:`User Guide <least_angle_regression>`.
+
+    Parameters
+    ----------
+    fit_intercept : boolean
+        Whether to calculate the intercept for this model. If set
+        to false, no intercept will be used in calculations
+        (e.g. data is expected to be already centered).
+
+    verbose : boolean or integer, optional
+        Sets the verbosity amount
+
+    normalize : boolean, optional, default True
+        This parameter is ignored when ``fit_intercept`` is set to False.
+        If True, the regressors X will be normalized before regression by
+        subtracting the mean and dividing by the l2-norm.
+        If you wish to standardize, please use
+        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+        on an estimator with ``normalize=False``.
+
+    precompute : True | False | 'auto' | array-like
+        Whether to use a precomputed Gram matrix to speed up
+        calculations. If set to ``'auto'`` let us decide. The Gram
+        matrix can also be passed as argument.
+
+    n_nonzero_coefs : int, optional
+
+2025-12-06 20:21:03,605 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 7 =========================
+2025-12-06 20:21:04,762 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '520,1040p' sklearn/linear_model/least_angle.py
+2025-12-06 20:21:05,092 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+    n_nonzero_coefs : int, optional
+        Target number of non-zero coefficients. Use ``np.inf`` for no limit.
+
+    eps : float, optional
+        The machine-precision regularization in the computation of the
+        Cholesky diagonal factors. Increase this for very ill-conditioned
+        systems. Unlike the ``tol`` parameter in some iterative
+        optimization-based algorithms, this parameter does not control
+        the tolerance of the optimization.
+
+    copy_X : boolean, optional, default True
+        If ``True``, X will be copied; else, it may be overwritten.
+
+    fit_path : boolean
+        If True the full path is stored in the ``coef_path_`` attribute.
+        If you compute the solution for a large problem or many targets,
+        setting ``fit_path`` to ``False`` will lead to a speedup, especially
+        with a small alpha.
+
+    positive : boolean (default=False)
+        Restrict coefficients to be >= 0. Be aware that you might want to
+        remove fit_intercept which is set True by default.
+
+        .. deprecated:: 0.20
+
+            The option is broken and deprecated. It will be removed in v0.22.
+
+    Attributes
+    ----------
+    alphas_ : array, shape (n_alphas + 1,) | list of n_targets such arrays
+        Maximum of covariances (in absolute value) at each iteration. \
+        ``n_alphas`` is either ``n_nonzero_coefs`` or ``n_features``, \
+        whichever is smaller.
+
+    active_ : list, length = n_alphas | list of n_targets such lists
+        Indices of active variables at the end of the path.
+
+    coef_path_ : array, shape (n_features, n_alphas + 1) \
+        | list of n_targets such arrays
+        The varying values of the coefficients along the path. It is not
+        present if the ``fit_path`` parameter is ``False``.
+
+    coef_ : array, shape (n_features,) or (n_targets, n_features)
+        Parameter vector (w in the formulation formula).
+
+    intercept_ : float | array, shape (n_targets,)
+        Independent term in decision function.
+
+    n_iter_ : array-like or int
+        The number of iterations taken by lars_path to find the
+        grid of alphas for each target.
+
+    Examples
+    --------
+    >>> from sklearn import linear_model
+    >>> reg = linear_model.Lars(n_nonzero_coefs=1)
+    >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1.1111, 0, -1.1111])
+    ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+    Lars(copy_X=True, eps=..., fit_intercept=True, fit_path=True,
+       n_nonzero_coefs=1, normalize=True, positive=False, precompute='auto',
+       verbose=False)
+    >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+    [ 0. -1.11...]
+
+    See also
+    --------
+    lars_path, LarsCV
+    sklearn.decomposition.sparse_encode
+
+    """
+    method = 'lar'
+
+    def __init__(self, fit_intercept=True, verbose=False, normalize=True,
+                 precompute='auto', n_nonzero_coefs=500,
+                 eps=np.finfo(np.float).eps, copy_X=True, fit_path=True,
+                 positive=False):
+        self.fit_intercept = fit_intercept
+        self.verbose = verbose
+        self.normalize = normalize
+        self.precompute = precompute
+        self.n_nonzero_coefs = n_nonzero_coefs
+        self.positive = positive
+        self.eps = eps
+        self.copy_X = copy_X
+        self.fit_path = fit_path
+
+    @staticmethod
+    def _get_gram(precompute, X, y):
+        if (not hasattr(precompute, '__array__')) and (
+                (precompute is True) or
+                (precompute == 'auto' and X.shape[0] > X.shape[1]) or
+                (precompute == 'auto' and y.shape[1] > 1)):
+            precompute = np.dot(X.T, X)
+
+        return precompute
+
+    def _fit(self, X, y, max_iter, alpha, fit_path, Xy=None):
+        """Auxiliary method to fit the model using X, y as training data"""
+        n_features = X.shape[1]
+
+        X, y, X_offset, y_offset, X_scale = self._preprocess_data(
+            X, y, self.fit_intercept, self.normalize, self.copy_X)
+
+        if y.ndim == 1:
+            y = y[:, np.newaxis]
+
+        n_targets = y.shape[1]
+
+        Gram = self._get_gram(self.precompute, X, y)
+
+        self.alphas_ = []
+        self.n_iter_ = []
+        self.coef_ = np.empty((n_targets, n_features))
+
+        if fit_path:
+            self.active_ = []
+            self.coef_path_ = []
+            for k in range(n_targets):
+                this_Xy = None if Xy is None else Xy[:, k]
+                alphas, active, coef_path, n_iter_ = lars_path(
+                    X, y[:, k], Gram=Gram, Xy=this_Xy, copy_X=self.copy_X,
+                    copy_Gram=True, alpha_min=alpha, method=self.method,
+                    verbose=max(0, self.verbose - 1), max_iter=max_iter,
+                    eps=self.eps, return_path=True,
+                    return_n_iter=True, positive=self.positive)
+                self.alphas_.append(alphas)
+                self.active_.append(active)
+                self.n_iter_.append(n_iter_)
+                self.coef_path_.append(coef_path)
+                self.coef_[k] = coef_path[:, -1]
+
+            if n_targets == 1:
+                self.alphas_, self.active_, self.coef_path_, self.coef_ = [
+                    a[0] for a in (self.alphas_, self.active_, self.coef_path_,
+                                   self.coef_)]
+                self.n_iter_ = self.n_iter_[0]
+        else:
+            for k in range(n_targets):
+                this_Xy = None if Xy is None else Xy[:, k]
+                alphas, _, self.coef_[k], n_iter_ = lars_path(
+                    X, y[:, k], Gram=Gram, Xy=this_Xy, copy_X=self.copy_X,
+                    copy_Gram=True, alpha_min=alpha, method=self.method,
+                    verbose=max(0, self.verbose - 1), max_iter=max_iter,
+                    eps=self.eps, return_path=False, return_n_iter=True,
+                    positive=self.positive)
+                self.alphas_.append(alphas)
+                self.n_iter_.append(n_iter_)
+            if n_targets == 1:
+                self.alphas_ = self.alphas_[0]
+                self.n_iter_ = self.n_iter_[0]
+
+        self._set_intercept(X_offset, y_offset, X_scale)
+        return self
+
+    def fit(self, X, y, Xy=None):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            Training data.
+
+        y : array-like, shape (n_samples,) or (n_samples, n_targets)
+            Target values.
+
+        Xy : array-like, shape (n_samples,) or (n_samples, n_targets), \
+                optional
+            Xy = np.dot(X.T, y) that can be precomputed. It is useful
+            only when the Gram matrix is precomputed.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """
+        X, y = check_X_y(X, y, y_numeric=True, multi_output=True)
+
+        alpha = getattr(self, 'alpha', 0.)
+        if hasattr(self, 'n_nonzero_coefs'):
+            alpha = 0.  # n_nonzero_coefs parametrization takes priority
+            max_iter = self.n_nonzero_coefs
+        else:
+            max_iter = self.max_iter
+
+        self._fit(X, y, max_iter=max_iter, alpha=alpha, fit_path=self.fit_path,
+                  Xy=Xy)
+
+        return self
+
+
+class LassoLars(Lars):
+    """Lasso model fit with Least Angle Regression a.k.a. Lars
+
+    It is a Linear Model trained with an L1 prior as regularizer.
+
+    The optimization objective for Lasso is::
+
+    (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+
+    Read more in the :ref:`User Guide <least_angle_regression>`.
+
+    Parameters
+    ----------
+    alpha : float
+        Constant that multiplies the penalty term. Defaults to 1.0.
+        ``alpha = 0`` is equivalent to an ordinary least square, solved
+        by :class:`LinearRegression`. For numerical reasons, using
+        ``alpha = 0`` with the LassoLars object is not advised and you
+        should prefer the LinearRegression object.
+
+    fit_intercept : boolean
+        whether to calculate the intercept for this model. If set
+        to false, no intercept will be used in calculations
+        (e.g. data is expected to be already centered).
+
+    verbose : boolean or integer, optional
+        Sets the verbosity amount
+
+    normalize : boolean, optional, default True
+        This parameter is ignored when ``fit_intercept`` is set to False.
+        If True, the regressors X will be normalized before regression by
+        subtracting the mean and dividing by the l2-norm.
+        If you wish to standardize, please use
+        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+        on an estimator with ``normalize=False``.
+
+    precompute : True | False | 'auto' | array-like
+        Whether to use a precomputed Gram matrix to speed up
+        calculations. If set to ``'auto'`` let us decide. The Gram
+        matrix can also be passed as argument.
+
+    max_iter : integer, optional
+        Maximum number of iterations to perform.
+
+    eps : float, optional
+        The machine-precision regularization in the computation of the
+        Cholesky diagonal factors. Increase this for very ill-conditioned
+        systems. Unlike the ``tol`` parameter in some iterative
+        optimization-based algorithms, this parameter does not control
+        the tolerance of the optimization.
+
+    copy_X : boolean, optional, default True
+        If True, X will be copied; else, it may be overwritten.
+
+    fit_path : boolean
+        If ``True`` the full path is stored in the ``coef_path_`` attribute.
+        If you compute the solution for a large problem or many targets,
+        setting ``fit_path`` to ``False`` will lead to a speedup, especially
+        with a small alpha.
+
+    positive : boolean (default=False)
+        Restrict coefficients to be >= 0. Be aware that you might want to
+        remove fit_intercept which is set True by default.
+        Under the positive restriction the model coefficients will not converge
+        to the ordinary-least-squares solution for small values of alpha.
+        Only coefficients up to the smallest alpha value (``alphas_[alphas_ >
+        0.].min()`` when fit_path=True) reached by the stepwise Lars-Lasso
+        algorithm are typically in congruence with the solution of the
+        coordinate descent Lasso estimator.
+
+    Attributes
+    ----------
+    alphas_ : array, shape (n_alphas + 1,) | list of n_targets such arrays
+        Maximum of covariances (in absolute value) at each iteration. \
+        ``n_alphas`` is either ``max_iter``, ``n_features``, or the number of \
+        nodes in the path with correlation greater than ``alpha``, whichever \
+        is smaller.
+
+    active_ : list, length = n_alphas | list of n_targets such lists
+        Indices of active variables at the end of the path.
+
+    coef_path_ : array, shape (n_features, n_alphas + 1) or list
+        If a list is passed it's expected to be one of n_targets such arrays.
+        The varying values of the coefficients along the path. It is not
+        present if the ``fit_path`` parameter is ``False``.
+
+    coef_ : array, shape (n_features,) or (n_targets, n_features)
+        Parameter vector (w in the formulation formula).
+
+    intercept_ : float | array, shape (n_targets,)
+        Independent term in decision function.
+
+    n_iter_ : array-like or int.
+        The number of iterations taken by lars_path to find the
+        grid of alphas for each target.
+
+    Examples
+    --------
+    >>> from sklearn import linear_model
+    >>> reg = linear_model.LassoLars(alpha=0.01)
+    >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1, 0, -1])
+    ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+    LassoLars(alpha=0.01, copy_X=True, eps=..., fit_intercept=True,
+         fit_path=True, max_iter=500, normalize=True, positive=False,
+         precompute='auto', verbose=False)
+    >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+    [ 0.         -0.963257...]
+
+    See also
+    --------
+    lars_path
+    lasso_path
+    Lasso
+    LassoCV
+    LassoLarsCV
+    LassoLarsIC
+    sklearn.decomposition.sparse_encode
+
+    """
+    method = 'lasso'
+
+    def __init__(self, alpha=1.0, fit_intercept=True, verbose=False,
+                 normalize=True, precompute='auto', max_iter=500,
+                 eps=np.finfo(np.float).eps, copy_X=True, fit_path=True,
+                 positive=False):
+        self.alpha = alpha
+        self.fit_intercept = fit_intercept
+        self.max_iter = max_iter
+        self.verbose = verbose
+        self.normalize = normalize
+        self.positive = positive
+        self.precompute = precompute
+        self.copy_X = copy_X
+        self.eps = eps
+        self.fit_path = fit_path
+
+
+###############################################################################
+# Cross-validated estimator classes
+
+def _check_copy_and_writeable(array, copy=False):
+    if copy or not array.flags.writeable:
+        return array.copy()
+    return array
+
+
+def _lars_path_residues(X_train, y_train, X_test, y_test, Gram=None,
+                        copy=True, method='lars', verbose=False,
+                        fit_intercept=True, normalize=True, max_iter=500,
+                        eps=np.finfo(np.float).eps, positive=False):
+    """Compute the residues on left-out data for a full LARS path
+
+    Parameters
+    -----------
+    X_train : array, shape (n_samples, n_features)
+        The data to fit the LARS on
+
+    y_train : array, shape (n_samples)
+        The target variable to fit LARS on
+
+    X_test : array, shape (n_samples, n_features)
+        The data to compute the residues on
+
+    y_test : array, shape (n_samples)
+        The target variable to compute the residues on
+
+    Gram : None, 'auto', array, shape: (n_features, n_features), optional
+        Precomputed Gram matrix (X' * X), if ``'auto'``, the Gram
+        matrix is precomputed from the given X, if there are more samples
+        than features
+
+    copy : boolean, optional
+        Whether X_train, X_test, y_train and y_test should be copied;
+        if False, they may be overwritten.
+
+    method : 'lar' | 'lasso'
+        Specifies the returned model. Select ``'lar'`` for Least Angle
+        Regression, ``'lasso'`` for the Lasso.
+
+    verbose : integer, optional
+        Sets the amount of verbosity
+
+    fit_intercept : boolean
+        whether to calculate the intercept for this model. If set
+        to false, no intercept will be used in calculations
+        (e.g. data is expected to be already centered).
+
+    positive : boolean (default=False)
+        Restrict coefficients to be >= 0. Be aware that you might want to
+        remove fit_intercept which is set True by default.
+        See reservations for using this option in combination with method
+        'lasso' for expected small values of alpha in the doc of LassoLarsCV
+        and LassoLarsIC.
+
+    normalize : boolean, optional, default True
+        This parameter is ignored when ``fit_intercept`` is set to False.
+        If True, the regressors X will be normalized before regression by
+        subtracting the mean and dividing by the l2-norm.
+        If you wish to standardize, please use
+        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+        on an estimator with ``normalize=False``.
+
+    max_iter : integer, optional
+        Maximum number of iterations to perform.
+
+    eps : float, optional
+        The machine-precision regularization in the computation of the
+        Cholesky diagonal factors. Increase this for very ill-conditioned
+        systems. Unlike the ``tol`` parameter in some iterative
+        optimization-based algorithms, this parameter does not control
+        the tolerance of the optimization.
+
+
+    Returns
+    --------
+    alphas : array, shape (n_alphas,)
+        Maximum of covariances (in absolute value) at each iteration.
+        ``n_alphas`` is either ``max_iter`` or ``n_features``, whichever
+        is smaller.
+
+    active : list
+        Indices of active variables at the end of the path.
+
+    coefs : array, shape (n_features, n_alphas)
+        Coefficients along the path
+
+    residues : array, shape (n_alphas, n_samples)
+        Residues of the prediction on the test data
+    """
+    X_train = _check_copy_and_writeable(X_train, copy)
+    y_train = _check_copy_and_writeable(y_train, copy)
+    X_test = _check_copy_and_writeable(X_test, copy)
+    y_test = _check_copy_and_writeable(y_test, copy)
+
+    if fit_intercept:
+        X_mean = X_train.mean(axis=0)
+        X_train -= X_mean
+        X_test -= X_mean
+        y_mean = y_train.mean(axis=0)
+        y_train = as_float_array(y_train, copy=False)
+        y_train -= y_mean
+        y_test = as_float_array(y_test, copy=False)
+        y_test -= y_mean
+
+    if normalize:
+        norms = np.sqrt(np.sum(X_train ** 2, axis=0))
+        nonzeros = np.flatnonzero(norms)
+        X_train[:, nonzeros] /= norms[nonzeros]
+
+    alphas, active, coefs = lars_path(
+        X_train, y_train, Gram=Gram, copy_X=False, copy_Gram=False,
+        method=method, verbose=max(0, verbose - 1), max_iter=max_iter, eps=eps,
+        positive=positive)
+    if normalize:
+        coefs[nonzeros] /= norms[nonzeros][:, np.newaxis]
+    residues = np.dot(X_test, coefs) - y_test[:, np.newaxis]
+    return alphas, active, coefs, residues.T
+
+
+class LarsCV(Lars):
+    """Cross-validated Least Angle Regression model.
+
+    See glossary entry for :term:`cross-validation estimator`.
+
+    Read more in the :ref:`User Guide <least_angle_regression>`.
+
+    Parameters
+    ----------
+    fit_intercept : boolean
+        whether to calculate the intercept for this model. If set
+        to false, no intercept will be used in calculations
+        (e.g. data is expected to be already centered).
+
+    verbose : boolean or integer, optional
+        Sets the verbosity amount
+
+    max_iter : integer, optional
+        Maximum number of iterations to perform.
+
+    normalize : boolean, optional, default True
+        This parameter is ignored when ``fit_intercept`` is set to False.
+        If True, the regressors X will be normalized before regression by
+        subtracting the mean and dividing by the l2-norm.
+        If you wish to standardize, please use
+        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+        on an estimator with ``normalize=False``.
+
+    precompute : True | False | 'auto' | array-like
+        Whether to use a precomputed Gram matrix to speed up
+        calculations. If set to ``'auto'`` let us decide. The Gram matrix
+        cannot be passed as argument since we will use only subsets of X.
+
+    cv : int, cross-validation generator or an iterable, optional
+        Determines the cross-validation splitting strategy.
+        Possible inputs for cv are:
+
+        - None, to use the default 3-fold cross-validation,
+        - integer, to specify the number of folds.
+        - :term:`CV splitter`,
+        - An iterable yielding (train, test) splits as arrays of indices.
+
+        For integer/None inputs, :class:`KFold` is used.
+
+        Refer :ref:`User Guide <cross_validation>` for the various
+        cross-validation strategies that can be used here.
+
+        .. versionchanged:: 0.20
+            ``cv`` default value if None will change from 3-fold to 5-fold
+            in v0.22.
+
+    max_n_alphas : integer, optional
+        The maximum number of points on the path used to compute the
+        residuals in the cross-validation
+
+    n_jobs : int or None, optional (default=None)
+        Number of CPUs to use during the cross validation.
+        ``None`` means 1 unless in a :obj:`joblib.parallel_backend` context.
+        ``-1`` means using all processors. See :term:`Glossary <n_jobs>`
+        for more details.
+
+    eps : float, optional
+        The machine-precision regularization in the computation of the
+        Cholesky diagonal factors. Increase this for very ill-conditioned
+        systems.
+
+    copy_X : boolean, optional, default True
+        If ``True``, X will be copied; else, it may be overwritten.
+
+    positive : boolean (default=False)
+        Restrict coefficients to be >= 0. Be aware that you might want to
+        remove fit_intercept which is set True by default.
+
+2025-12-06 20:21:05,100 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 8 =========================
+2025-12-06 20:21:06,281 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1040,2080p' sklearn/linear_model/least_angle.py
+2025-12-06 20:21:06,583 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+        remove fit_intercept which is set True by default.
+
+        .. deprecated:: 0.20
+            The option is broken and deprecated. It will be removed in v0.22.
+
+    Attributes
+    ----------
+    coef_ : array, shape (n_features,)
+        parameter vector (w in the formulation formula)
+
+    intercept_ : float
+        independent term in decision function
+
+    coef_path_ : array, shape (n_features, n_alphas)
+        the varying values of the coefficients along the path
+
+    alpha_ : float
+        the estimated regularization parameter alpha
+
+    alphas_ : array, shape (n_alphas,)
+        the different values of alpha along the path
+
+    cv_alphas_ : array, shape (n_cv_alphas,)
+        all the values of alpha along the path for the different folds
+
+    mse_path_ : array, shape (n_folds, n_cv_alphas)
+        the mean square error on left-out for each fold along the path
+        (alpha values given by ``cv_alphas``)
+
+    n_iter_ : array-like or int
+        the number of iterations run by Lars with the optimal alpha.
+
+    Examples
+    --------
+    >>> from sklearn.linear_model import LarsCV
+    >>> from sklearn.datasets import make_regression
+    >>> X, y = make_regression(n_samples=200, noise=4.0, random_state=0)
+    >>> reg = LarsCV(cv=5).fit(X, y)
+    >>> reg.score(X, y) # doctest: +ELLIPSIS
+    0.9996...
+    >>> reg.alpha_
+    0.0254...
+    >>> reg.predict(X[:1,])
+    array([154.0842...])
+
+    See also
+    --------
+    lars_path, LassoLars, LassoLarsCV
+    """
+
+    method = 'lar'
+
+    def __init__(self, fit_intercept=True, verbose=False, max_iter=500,
+                 normalize=True, precompute='auto', cv='warn',
+                 max_n_alphas=1000, n_jobs=None, eps=np.finfo(np.float).eps,
+                 copy_X=True, positive=False):
+        self.max_iter = max_iter
+        self.cv = cv
+        self.max_n_alphas = max_n_alphas
+        self.n_jobs = n_jobs
+        super().__init__(fit_intercept=fit_intercept,
+                         verbose=verbose, normalize=normalize,
+                         precompute=precompute,
+                         n_nonzero_coefs=500,
+                         eps=eps, copy_X=copy_X, fit_path=True,
+                         positive=positive)
+
+    def fit(self, X, y):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            Training data.
+
+        y : array-like, shape (n_samples,)
+            Target values.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """
+        X, y = check_X_y(X, y, y_numeric=True)
+        X = as_float_array(X, copy=self.copy_X)
+        y = as_float_array(y, copy=self.copy_X)
+
+        # init cross-validation generator
+        cv = check_cv(self.cv, classifier=False)
+
+        # As we use cross-validation, the Gram matrix is not precomputed here
+        Gram = self.precompute
+        if hasattr(Gram, '__array__'):
+            warnings.warn("Parameter 'precompute' cannot be an array in "
+                          "%s. Automatically switch to 'auto' instead."
+                          % self.__class__.__name__)
+            Gram = 'auto'
+
+        cv_paths = Parallel(n_jobs=self.n_jobs, verbose=self.verbose)(
+            delayed(_lars_path_residues)(
+                X[train], y[train], X[test], y[test], Gram=Gram, copy=False,
+                method=self.method, verbose=max(0, self.verbose - 1),
+                normalize=self.normalize, fit_intercept=self.fit_intercept,
+                max_iter=self.max_iter, eps=self.eps, positive=self.positive)
+            for train, test in cv.split(X, y))
+        all_alphas = np.concatenate(list(zip(*cv_paths))[0])
+        # Unique also sorts
+        all_alphas = np.unique(all_alphas)
+        # Take at most max_n_alphas values
+        stride = int(max(1, int(len(all_alphas) / float(self.max_n_alphas))))
+        all_alphas = all_alphas[::stride]
+
+        mse_path = np.empty((len(all_alphas), len(cv_paths)))
+        for index, (alphas, active, coefs, residues) in enumerate(cv_paths):
+            alphas = alphas[::-1]
+            residues = residues[::-1]
+            if alphas[0] != 0:
+                alphas = np.r_[0, alphas]
+                residues = np.r_[residues[0, np.newaxis], residues]
+            if alphas[-1] != all_alphas[-1]:
+                alphas = np.r_[alphas, all_alphas[-1]]
+                residues = np.r_[residues, residues[-1, np.newaxis]]
+            this_residues = interpolate.interp1d(alphas,
+                                                 residues,
+                                                 axis=0)(all_alphas)
+            this_residues **= 2
+            mse_path[:, index] = np.mean(this_residues, axis=-1)
+
+        mask = np.all(np.isfinite(mse_path), axis=-1)
+        all_alphas = all_alphas[mask]
+        mse_path = mse_path[mask]
+        # Select the alpha that minimizes left-out error
+        i_best_alpha = np.argmin(mse_path.mean(axis=-1))
+        best_alpha = all_alphas[i_best_alpha]
+
+        # Store our parameters
+        self.alpha_ = best_alpha
+        self.cv_alphas_ = all_alphas
+        self.mse_path_ = mse_path
+
+        # Now compute the full model
+        # it will call a lasso internally when self if LassoLarsCV
+        # as self.method == 'lasso'
+        self._fit(X, y, max_iter=self.max_iter, alpha=best_alpha,
+                  Xy=None, fit_path=True)
+        return self
+
+
+class LassoLarsCV(LarsCV):
+    """Cross-validated Lasso, using the LARS algorithm.
+
+    See glossary entry for :term:`cross-validation estimator`.
+
+    The optimization objective for Lasso is::
+
+    (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+
+    Read more in the :ref:`User Guide <least_angle_regression>`.
+
+    Parameters
+    ----------
+    fit_intercept : boolean
+        whether to calculate the intercept for this model. If set
+        to false, no intercept will be used in calculations
+        (e.g. data is expected to be already centered).
+
+    verbose : boolean or integer, optional
+        Sets the verbosity amount
+
+    max_iter : integer, optional
+        Maximum number of iterations to perform.
+
+    normalize : boolean, optional, default True
+        This parameter is ignored when ``fit_intercept`` is set to False.
+        If True, the regressors X will be normalized before regression by
+        subtracting the mean and dividing by the l2-norm.
+        If you wish to standardize, please use
+        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+        on an estimator with ``normalize=False``.
+
+    precompute : True | False | 'auto'
+        Whether to use a precomputed Gram matrix to speed up
+        calculations. If set to ``'auto'`` let us decide. The Gram matrix
+        cannot be passed as argument since we will use only subsets of X.
+
+    cv : int, cross-validation generator or an iterable, optional
+        Determines the cross-validation splitting strategy.
+        Possible inputs for cv are:
+
+        - None, to use the default 3-fold cross-validation,
+        - integer, to specify the number of folds.
+        - :term:`CV splitter`,
+        - An iterable yielding (train, test) splits as arrays of indices.
+
+        For integer/None inputs, :class:`KFold` is used.
+
+        Refer :ref:`User Guide <cross_validation>` for the various
+        cross-validation strategies that can be used here.
+
+        .. versionchanged:: 0.20
+            ``cv`` default value if None will change from 3-fold to 5-fold
+            in v0.22.
+
+    max_n_alphas : integer, optional
+        The maximum number of points on the path used to compute the
+        residuals in the cross-validation
+
+    n_jobs : int or None, optional (default=None)
+        Number of CPUs to use during the cross validation.
+        ``None`` means 1 unless in a :obj:`joblib.parallel_backend` context.
+        ``-1`` means using all processors. See :term:`Glossary <n_jobs>`
+        for more details.
+
+    eps : float, optional
+        The machine-precision regularization in the computation of the
+        Cholesky diagonal factors. Increase this for very ill-conditioned
+        systems.
+
+    copy_X : boolean, optional, default True
+        If True, X will be copied; else, it may be overwritten.
+
+    positive : boolean (default=False)
+        Restrict coefficients to be >= 0. Be aware that you might want to
+        remove fit_intercept which is set True by default.
+        Under the positive restriction the model coefficients do not converge
+        to the ordinary-least-squares solution for small values of alpha.
+        Only coefficients up to the smallest alpha value (``alphas_[alphas_ >
+        0.].min()`` when fit_path=True) reached by the stepwise Lars-Lasso
+        algorithm are typically in congruence with the solution of the
+        coordinate descent Lasso estimator.
+        As a consequence using LassoLarsCV only makes sense for problems where
+        a sparse solution is expected and/or reached.
+
+    Attributes
+    ----------
+    coef_ : array, shape (n_features,)
+        parameter vector (w in the formulation formula)
+
+    intercept_ : float
+        independent term in decision function.
+
+    coef_path_ : array, shape (n_features, n_alphas)
+        the varying values of the coefficients along the path
+
+    alpha_ : float
+        the estimated regularization parameter alpha
+
+    alphas_ : array, shape (n_alphas,)
+        the different values of alpha along the path
+
+    cv_alphas_ : array, shape (n_cv_alphas,)
+        all the values of alpha along the path for the different folds
+
+    mse_path_ : array, shape (n_folds, n_cv_alphas)
+        the mean square error on left-out for each fold along the path
+        (alpha values given by ``cv_alphas``)
+
+    n_iter_ : array-like or int
+        the number of iterations run by Lars with the optimal alpha.
+
+    Examples
+    --------
+    >>> from sklearn.linear_model import LassoLarsCV
+    >>> from sklearn.datasets import make_regression
+    >>> X, y = make_regression(noise=4.0, random_state=0)
+    >>> reg = LassoLarsCV(cv=5).fit(X, y)
+    >>> reg.score(X, y) # doctest: +ELLIPSIS
+    0.9992...
+    >>> reg.alpha_
+    0.0484...
+    >>> reg.predict(X[:1,])
+    array([-77.8723...])
+
+    Notes
+    -----
+
+    The object solves the same problem as the LassoCV object. However,
+    unlike the LassoCV, it find the relevant alphas values by itself.
+    In general, because of this property, it will be more stable.
+    However, it is more fragile to heavily multicollinear datasets.
+
+    It is more efficient than the LassoCV if only a small number of
+    features are selected compared to the total number, for instance if
+    there are very few samples compared to the number of features.
+
+    See also
+    --------
+    lars_path, LassoLars, LarsCV, LassoCV
+    """
+
+    method = 'lasso'
+
+    def __init__(self, fit_intercept=True, verbose=False, max_iter=500,
+                 normalize=True, precompute='auto', cv='warn',
+                 max_n_alphas=1000, n_jobs=None, eps=np.finfo(np.float).eps,
+                 copy_X=True, positive=False):
+        self.fit_intercept = fit_intercept
+        self.verbose = verbose
+        self.max_iter = max_iter
+        self.normalize = normalize
+        self.precompute = precompute
+        self.cv = cv
+        self.max_n_alphas = max_n_alphas
+        self.n_jobs = n_jobs
+        self.eps = eps
+        self.copy_X = copy_X
+        self.positive = positive
+        # XXX : we don't use super().__init__
+        # to avoid setting n_nonzero_coefs
+
+
+class LassoLarsIC(LassoLars):
+    """Lasso model fit with Lars using BIC or AIC for model selection
+
+    The optimization objective for Lasso is::
+
+    (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+
+    AIC is the Akaike information criterion and BIC is the Bayes
+    Information criterion. Such criteria are useful to select the value
+    of the regularization parameter by making a trade-off between the
+    goodness of fit and the complexity of the model. A good model should
+    explain well the data while being simple.
+
+    Read more in the :ref:`User Guide <least_angle_regression>`.
+
+    Parameters
+    ----------
+    criterion : 'bic' | 'aic'
+        The type of criterion to use.
+
+    fit_intercept : boolean
+        whether to calculate the intercept for this model. If set
+        to false, no intercept will be used in calculations
+        (e.g. data is expected to be already centered).
+
+    verbose : boolean or integer, optional
+        Sets the verbosity amount
+
+    normalize : boolean, optional, default True
+        This parameter is ignored when ``fit_intercept`` is set to False.
+        If True, the regressors X will be normalized before regression by
+        subtracting the mean and dividing by the l2-norm.
+        If you wish to standardize, please use
+        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+        on an estimator with ``normalize=False``.
+
+    precompute : True | False | 'auto' | array-like
+        Whether to use a precomputed Gram matrix to speed up
+        calculations. If set to ``'auto'`` let us decide. The Gram
+        matrix can also be passed as argument.
+
+    max_iter : integer, optional
+        Maximum number of iterations to perform. Can be used for
+        early stopping.
+
+    eps : float, optional
+        The machine-precision regularization in the computation of the
+        Cholesky diagonal factors. Increase this for very ill-conditioned
+        systems. Unlike the ``tol`` parameter in some iterative
+        optimization-based algorithms, this parameter does not control
+        the tolerance of the optimization.
+
+    copy_X : boolean, optional, default True
+        If True, X will be copied; else, it may be overwritten.
+
+    positive : boolean (default=False)
+        Restrict coefficients to be >= 0. Be aware that you might want to
+        remove fit_intercept which is set True by default.
+        Under the positive restriction the model coefficients do not converge
+        to the ordinary-least-squares solution for small values of alpha.
+        Only coefficients up to the smallest alpha value (``alphas_[alphas_ >
+        0.].min()`` when fit_path=True) reached by the stepwise Lars-Lasso
+        algorithm are typically in congruence with the solution of the
+        coordinate descent Lasso estimator.
+        As a consequence using LassoLarsIC only makes sense for problems where
+        a sparse solution is expected and/or reached.
+
+
+    Attributes
+    ----------
+    coef_ : array, shape (n_features,)
+        parameter vector (w in the formulation formula)
+
+    intercept_ : float
+        independent term in decision function.
+
+    alpha_ : float
+        the alpha parameter chosen by the information criterion
+
+    n_iter_ : int
+        number of iterations run by lars_path to find the grid of
+        alphas.
+
+    criterion_ : array, shape (n_alphas,)
+        The value of the information criteria ('aic', 'bic') across all
+        alphas. The alpha which has the smallest information criterion is
+        chosen. This value is larger by a factor of ``n_samples`` compared to
+        Eqns. 2.15 and 2.16 in (Zou et al, 2007).
+
+
+    Examples
+    --------
+    >>> from sklearn import linear_model
+    >>> reg = linear_model.LassoLarsIC(criterion='bic')
+    >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1.1111, 0, -1.1111])
+    ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+    LassoLarsIC(copy_X=True, criterion='bic', eps=..., fit_intercept=True,
+          max_iter=500, normalize=True, positive=False, precompute='auto',
+          verbose=False)
+    >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+    [ 0.  -1.11...]
+
+    Notes
+    -----
+    The estimation of the number of degrees of freedom is given by:
+
+    "On the degrees of freedom of the lasso"
+    Hui Zou, Trevor Hastie, and Robert Tibshirani
+    Ann. Statist. Volume 35, Number 5 (2007), 2173-2192.
+
+    https://en.wikipedia.org/wiki/Akaike_information_criterion
+    https://en.wikipedia.org/wiki/Bayesian_information_criterion
+
+    See also
+    --------
+    lars_path, LassoLars, LassoLarsCV
+    """
+    def __init__(self, criterion='aic', fit_intercept=True, verbose=False,
+                 normalize=True, precompute='auto', max_iter=500,
+                 eps=np.finfo(np.float).eps, copy_X=True, positive=False):
+        self.criterion = criterion
+        self.fit_intercept = fit_intercept
+        self.positive = positive
+        self.max_iter = max_iter
+        self.verbose = verbose
+        self.normalize = normalize
+        self.copy_X = copy_X
+        self.precompute = precompute
+        self.eps = eps
+        self.fit_path = True
+
+    def fit(self, X, y, copy_X=True):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            training data.
+
+        y : array-like, shape (n_samples,)
+            target values. Will be cast to X's dtype if necessary
+
+        copy_X : boolean, optional, default True
+            If ``True``, X will be copied; else, it may be overwritten.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """
+        X, y = check_X_y(X, y, y_numeric=True)
+
+        X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+            X, y, self.fit_intercept, self.normalize, self.copy_X)
+        max_iter = self.max_iter
+
+        Gram = self.precompute
+
+        alphas_, active_, coef_path_, self.n_iter_ = lars_path(
+            X, y, Gram=Gram, copy_X=copy_X, copy_Gram=True, alpha_min=0.0,
+            method='lasso', verbose=self.verbose, max_iter=max_iter,
+            eps=self.eps, return_n_iter=True, positive=self.positive)
+
+        n_samples = X.shape[0]
+
+        if self.criterion == 'aic':
+            K = 2  # AIC
+        elif self.criterion == 'bic':
+            K = log(n_samples)  # BIC
+        else:
+            raise ValueError('criterion should be either bic or aic')
+
+        R = y[:, np.newaxis] - np.dot(X, coef_path_)  # residuals
+        mean_squared_error = np.mean(R ** 2, axis=0)
+        sigma2 = np.var(y)
+
+        df = np.zeros(coef_path_.shape[1], dtype=np.int)  # Degrees of freedom
+        for k, coef in enumerate(coef_path_.T):
+            mask = np.abs(coef) > np.finfo(coef.dtype).eps
+            if not np.any(mask):
+                continue
+            # get the number of degrees of freedom equal to:
+            # Xc = X[:, mask]
+            # Trace(Xc * inv(Xc.T, Xc) * Xc.T) ie the number of non-zero coefs
+            df[k] = np.sum(mask)
+
+        self.alphas_ = alphas_
+        eps64 = np.finfo('float64').eps
+        self.criterion_ = (n_samples * mean_squared_error / (sigma2 + eps64) +
+                           K * df)  # Eqns. 2.15--16 in (Zou et al, 2007)
+        n_best = np.argmin(self.criterion_)
+
+        self.alpha_ = alphas_[n_best]
+        self.coef_ = coef_path_[:, n_best]
+        self._set_intercept(Xmean, ymean, Xstd)
+        return self
+
+2025-12-06 20:21:06,590 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 9 =========================
+2025-12-06 20:21:12,968 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor str_replace /testbed/sklearn/linear_model/least_angle.py --file_text '' --view_range  --old_str '    def fit(self, X, y, copy_X=True):' --new_str '    def fit(self, X, y, copy_X=None):' --insert_line 0
+2025-12-06 20:21:13,396 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+usage: str_replace_editor [-h] [--file_text FILE_TEXT]
+                          [--view_range VIEW_RANGE VIEW_RANGE]
+                          [--old_str OLD_STR] [--new_str NEW_STR]
+                          [--insert_line INSERT_LINE]
+                          command path
+str_replace_editor: error: argument --view_range: expected 2 arguments
+
+2025-12-06 20:21:13,406 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 10 =========================
+2025-12-06 20:21:14,880 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py --file_text '' --view_range 1 200 --old_str '' --new_str '' --insert_line 0
+2025-12-06 20:21:15,322 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/sklearn/linear_model/least_angle.py:
+     1	"""
+     2	Least Angle Regression algorithm. See the documentation on the
+     3	Generalized Linear Model for a complete discussion.
+     4	"""
+     5	from __future__ import print_function
+     6	
+     7	# Author: Fabian Pedregosa <fabian.pedregosa@inria.fr>
+     8	#         Alexandre Gramfort <alexandre.gramfort@inria.fr>
+     9	#         Gael Varoquaux
+    10	#
+    11	# License: BSD 3 clause
+    12	
+    13	from math import log
+    14	import sys
+    15	import warnings
+    16	
+    17	import numpy as np
+    18	from scipy import linalg, interpolate
+    19	from scipy.linalg.lapack import get_lapack_funcs
+    20	
+    21	from .base import LinearModel
+    22	from ..base import RegressorMixin
+    23	from ..utils import arrayfuncs, as_float_array, check_X_y
+    24	from ..model_selection import check_cv
+    25	from ..exceptions import ConvergenceWarning
+    26	from ..utils._joblib import Parallel, delayed
+    27	
+    28	solve_triangular_args = {'check_finite': False}
+    29	
+    30	
+    31	def lars_path(X, y, Xy=None, Gram=None, max_iter=500,
+    32	              alpha_min=0, method='lar', copy_X=True,
+    33	              eps=np.finfo(np.float).eps,
+    34	              copy_Gram=True, verbose=0, return_path=True,
+    35	              return_n_iter=False, positive=False):
+    36	    """Compute Least Angle Regression or Lasso path using LARS algorithm [1]
+    37	
+    38	    The optimization objective for the case method='lasso' is::
+    39	
+    40	    (1 / (2 * n_samples)) * ||y - Xw||^2_2 + alpha * ||w||_1
+    41	
+    42	    in the case of method='lars', the objective function is only known in
+    43	    the form of an implicit equation (see discussion in [1])
+    44	
+    45	    Read more in the :ref:`User Guide <least_angle_regression>`.
+    46	
+    47	    Parameters
+    48	    -----------
+    49	    X : array, shape: (n_samples, n_features)
+    50	        Input data.
+    51	
+    52	    y : array, shape: (n_samples)
+    53	        Input targets.
+    54	
+    55	    Xy : array-like, shape (n_samples,) or (n_samples, n_targets), \
+    56	            optional
+    57	        Xy = np.dot(X.T, y) that can be precomputed. It is useful
+    58	        only when the Gram matrix is precomputed.
+    59	
+    60	    Gram : None, 'auto', array, shape: (n_features, n_features), optional
+    61	        Precomputed Gram matrix (X' * X), if ``'auto'``, the Gram
+    62	        matrix is precomputed from the given X, if there are more samples
+    63	        than features.
+    64	
+    65	    max_iter : integer, optional (default=500)
+    66	        Maximum number of iterations to perform, set to infinity for no limit.
+    67	
+    68	    alpha_min : float, optional (default=0)
+    69	        Minimum correlation along the path. It corresponds to the
+    70	        regularization parameter alpha parameter in the Lasso.
+    71	
+    72	    method : {'lar', 'lasso'}, optional (default='lar')
+    73	        Specifies the returned model. Select ``'lar'`` for Least Angle
+    74	        Regression, ``'lasso'`` for the Lasso.
+    75	
+    76	    copy_X : bool, optional (default=True)
+    77	        If ``False``, ``X`` is overwritten.
+    78	
+    79	    eps : float, optional (default=``np.finfo(np.float).eps``)
+    80	        The machine-precision regularization in the computation of the
+    81	        Cholesky diagonal factors. Increase this for very ill-conditioned
+    82	        systems.
+    83	
+    84	    copy_Gram : bool, optional (default=True)
+    85	        If ``False``, ``Gram`` is overwritten.
+    86	
+    87	    verbose : int (default=0)
+    88	        Controls output verbosity.
+    89	
+    90	    return_path : bool, optional (default=True)
+    91	        If ``return_path==True`` returns the entire path, else returns only the
+    92	        last point of the path.
+    93	
+    94	    return_n_iter : bool, optional (default=False)
+    95	        Whether to return the number of iterations.
+    96	
+    97	    positive : boolean (default=False)
+    98	        Restrict coefficients to be >= 0.
+    99	        This option is only allowed with method 'lasso'. Note that the model
+   100	        coefficients will not converge to the ordinary-least-squares solution
+   101	        for small values of alpha. Only coefficients up to the smallest alpha
+   102	        value (``alphas_[alphas_ > 0.].min()`` when fit_path=True) reached by
+   103	        the stepwise Lars-Lasso algorithm are typically in congruence with the
+   104	        solution of the coordinate descent lasso_path function.
+   105	
+   106	    Returns
+   107	    --------
+   108	    alphas : array, shape: [n_alphas + 1]
+   109	        Maximum of covariances (in absolute value) at each iteration.
+   110	        ``n_alphas`` is either ``max_iter``, ``n_features`` or the
+   111	        number of nodes in the path with ``alpha >= alpha_min``, whichever
+   112	        is smaller.
+   113	
+   114	    active : array, shape [n_alphas]
+   115	        Indices of active variables at the end of the path.
+   116	
+   117	    coefs : array, shape (n_features, n_alphas + 1)
+   118	        Coefficients along the path
+   119	
+   120	    n_iter : int
+   121	        Number of iterations run. Returned only if return_n_iter is set
+   122	        to True.
+   123	
+   124	    See also
+   125	    --------
+   126	    lasso_path
+   127	    LassoLars
+   128	    Lars
+   129	    LassoLarsCV
+   130	    LarsCV
+   131	    sklearn.decomposition.sparse_encode
+   132	
+   133	    References
+   134	    ----------
+   135	    .. [1] "Least Angle Regression", Effron et al.
+   136	           https://statweb.stanford.edu/~tibs/ftp/lars.pdf
+   137	
+   138	    .. [2] `Wikipedia entry on the Least-angle regression
+   139	           <https://en.wikipedia.org/wiki/Least-angle_regression>`_
+   140	
+   141	    .. [3] `Wikipedia entry on the Lasso
+   142	           <https://en.wikipedia.org/wiki/Lasso_(statistics)>`_
+   143	
+   144	    """
+   145	    if method == 'lar' and positive:
+   146	        warnings.warn('positive option is broken for Least'
+   147	                      ' Angle Regression (LAR). Use method="lasso".'
+   148	                      ' This option will be removed in version 0.22.',
+   149	                      DeprecationWarning)
+   150	
+   151	    n_features = X.shape[1]
+   152	    n_samples = y.size
+   153	    max_features = min(max_iter, n_features)
+   154	
+   155	    if return_path:
+   156	        coefs = np.zeros((max_features + 1, n_features))
+   157	        alphas = np.zeros(max_features + 1)
+   158	    else:
+   159	        coef, prev_coef = np.zeros(n_features), np.zeros(n_features)
+   160	        alpha, prev_alpha = np.array([0.]), np.array([0.])  # better ideas?
+   161	
+   162	    n_iter, n_active = 0, 0
+   163	    active, indices = list(), np.arange(n_features)
+   164	    # holds the sign of covariance
+   165	    sign_active = np.empty(max_features, dtype=np.int8)
+   166	    drop = False
+   167	
+   168	    # will hold the cholesky factorization. Only lower part is
+   169	    # referenced.
+   170	    L = np.empty((max_features, max_features), dtype=X.dtype)
+   171	    swap, nrm2 = linalg.get_blas_funcs(('swap', 'nrm2'), (X,))
+   172	    solve_cholesky, = get_lapack_funcs(('potrs',), (X,))
+   173	
+   174	    if Gram is None or Gram is False:
+   175	        Gram = None
+   176	        if copy_X:
+   177	            # force copy. setting the array to be fortran-ordered
+   178	            # speeds up the calculation of the (partial) Gram matrix
+   179	            # and allows to easily swap columns
+   180	            X = X.copy('F')
+   181	
+   182	    elif isinstance(Gram, str) and Gram == 'auto' or Gram is True:
+   183	        if Gram is True or X.shape[0] > X.shape[1]:
+   184	            Gram = np.dot(X.T, X)
+   185	        else:
+   186	            Gram = None
+   187	    elif copy_Gram:
+   188	        Gram = Gram.copy()
+   189	
+   190	    if Xy is None:
+   191	        Cov = np.dot(X.T, y)
+   192	    else:
+   193	        Cov = Xy.copy()
+   194	
+   195	    if verbose:
+   196	        if verbose > 1:
+   197	            print("Step\t\tAdded\t\tDropped\t\tActive set size\t\tC")
+   198	        else:
+   199	            sys.stdout.write('.')
+   200	            sys.stdout.flush()
+
+
+2025-12-06 20:21:15,331 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 11 =========================
+2025-12-06 20:21:24,928 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py --file_text '' --view_range 1880 2030 --old_str '' --new_str '' --insert_line 0
+2025-12-06 20:21:25,328 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Invalid `view_range`: [1880, 2030]. Its first element `1880` should be within the range of lines of the file: [1, 1547]
+
+2025-12-06 20:21:25,355 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 12 =========================
+2025-12-06 20:21:27,694 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed/sklearn/linear_model/least_angle.py --file_text '' --view_range 1360 1547 --old_str '' --new_str '' --insert_line 0
+2025-12-06 20:21:28,108 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/sklearn/linear_model/least_angle.py:
+  1360	    of the regularization parameter by making a trade-off between the
+  1361	    goodness of fit and the complexity of the model. A good model should
+  1362	    explain well the data while being simple.
+  1363	
+  1364	    Read more in the :ref:`User Guide <least_angle_regression>`.
+  1365	
+  1366	    Parameters
+  1367	    ----------
+  1368	    criterion : 'bic' | 'aic'
+  1369	        The type of criterion to use.
+  1370	
+  1371	    fit_intercept : boolean
+  1372	        whether to calculate the intercept for this model. If set
+  1373	        to false, no intercept will be used in calculations
+  1374	        (e.g. data is expected to be already centered).
+  1375	
+  1376	    verbose : boolean or integer, optional
+  1377	        Sets the verbosity amount
+  1378	
+  1379	    normalize : boolean, optional, default True
+  1380	        This parameter is ignored when ``fit_intercept`` is set to False.
+  1381	        If True, the regressors X will be normalized before regression by
+  1382	        subtracting the mean and dividing by the l2-norm.
+  1383	        If you wish to standardize, please use
+  1384	        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+  1385	        on an estimator with ``normalize=False``.
+  1386	
+  1387	    precompute : True | False | 'auto' | array-like
+  1388	        Whether to use a precomputed Gram matrix to speed up
+  1389	        calculations. If set to ``'auto'`` let us decide. The Gram
+  1390	        matrix can also be passed as argument.
+  1391	
+  1392	    max_iter : integer, optional
+  1393	        Maximum number of iterations to perform. Can be used for
+  1394	        early stopping.
+  1395	
+  1396	    eps : float, optional
+  1397	        The machine-precision regularization in the computation of the
+  1398	        Cholesky diagonal factors. Increase this for very ill-conditioned
+  1399	        systems. Unlike the ``tol`` parameter in some iterative
+  1400	        optimization-based algorithms, this parameter does not control
+  1401	        the tolerance of the optimization.
+  1402	
+  1403	    copy_X : boolean, optional, default True
+  1404	        If True, X will be copied; else, it may be overwritten.
+  1405	
+  1406	    positive : boolean (default=False)
+  1407	        Restrict coefficients to be >= 0. Be aware that you might want to
+  1408	        remove fit_intercept which is set True by default.
+  1409	        Under the positive restriction the model coefficients do not converge
+  1410	        to the ordinary-least-squares solution for small values of alpha.
+  1411	        Only coefficients up to the smallest alpha value (``alphas_[alphas_ >
+  1412	        0.].min()`` when fit_path=True) reached by the stepwise Lars-Lasso
+  1413	        algorithm are typically in congruence with the solution of the
+  1414	        coordinate descent Lasso estimator.
+  1415	        As a consequence using LassoLarsIC only makes sense for problems where
+  1416	        a sparse solution is expected and/or reached.
+  1417	
+  1418	
+  1419	    Attributes
+  1420	    ----------
+  1421	    coef_ : array, shape (n_features,)
+  1422	        parameter vector (w in the formulation formula)
+  1423	
+  1424	    intercept_ : float
+  1425	        independent term in decision function.
+  1426	
+  1427	    alpha_ : float
+  1428	        the alpha parameter chosen by the information criterion
+  1429	
+  1430	    n_iter_ : int
+  1431	        number of iterations run by lars_path to find the grid of
+  1432	        alphas.
+  1433	
+  1434	    criterion_ : array, shape (n_alphas,)
+  1435	        The value of the information criteria ('aic', 'bic') across all
+  1436	        alphas. The alpha which has the smallest information criterion is
+  1437	        chosen. This value is larger by a factor of ``n_samples`` compared to
+  1438	        Eqns. 2.15 and 2.16 in (Zou et al, 2007).
+  1439	
+  1440	
+  1441	    Examples
+  1442	    --------
+  1443	    >>> from sklearn import linear_model
+  1444	    >>> reg = linear_model.LassoLarsIC(criterion='bic')
+  1445	    >>> reg.fit([[-1, 1], [0, 0], [1, 1]], [-1.1111, 0, -1.1111])
+  1446	    ... # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+  1447	    LassoLarsIC(copy_X=True, criterion='bic', eps=..., fit_intercept=True,
+  1448	          max_iter=500, normalize=True, positive=False, precompute='auto',
+  1449	          verbose=False)
+  1450	    >>> print(reg.coef_) # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+  1451	    [ 0.  -1.11...]
+  1452	
+  1453	    Notes
+  1454	    -----
+  1455	    The estimation of the number of degrees of freedom is given by:
+  1456	
+  1457	    "On the degrees of freedom of the lasso"
+  1458	    Hui Zou, Trevor Hastie, and Robert Tibshirani
+  1459	    Ann. Statist. Volume 35, Number 5 (2007), 2173-2192.
+  1460	
+  1461	    https://en.wikipedia.org/wiki/Akaike_information_criterion
+  1462	    https://en.wikipedia.org/wiki/Bayesian_information_criterion
+  1463	
+  1464	    See also
+  1465	    --------
+  1466	    lars_path, LassoLars, LassoLarsCV
+  1467	    """
+  1468	    def __init__(self, criterion='aic', fit_intercept=True, verbose=False,
+  1469	                 normalize=True, precompute='auto', max_iter=500,
+  1470	                 eps=np.finfo(np.float).eps, copy_X=True, positive=False):
+  1471	        self.criterion = criterion
+  1472	        self.fit_intercept = fit_intercept
+  1473	        self.positive = positive
+  1474	        self.max_iter = max_iter
+  1475	        self.verbose = verbose
+  1476	        self.normalize = normalize
+  1477	        self.copy_X = copy_X
+  1478	        self.precompute = precompute
+  1479	        self.eps = eps
+  1480	        self.fit_path = True
+  1481	
+  1482	    def fit(self, X, y, copy_X=True):
+  1483	        """Fit the model using X, y as training data.
+  1484	
+  1485	        Parameters
+  1486	        ----------
+  1487	        X : array-like, shape (n_samples, n_features)
+  1488	            training data.
+  1489	
+  1490	        y : array-like, shape (n_samples,)
+  1491	            target values. Will be cast to X's dtype if necessary
+  1492	
+  1493	        copy_X : boolean, optional, default True
+  1494	            If ``True``, X will be copied; else, it may be overwritten.
+  1495	
+  1496	        Returns
+  1497	        -------
+  1498	        self : object
+  1499	            returns an instance of self.
+  1500	        """
+  1501	        X, y = check_X_y(X, y, y_numeric=True)
+  1502	
+  1503	        X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+  1504	            X, y, self.fit_intercept, self.normalize, self.copy_X)
+  1505	        max_iter = self.max_iter
+  1506	
+  1507	        Gram = self.precompute
+  1508	
+  1509	        alphas_, active_, coef_path_, self.n_iter_ = lars_path(
+  1510	            X, y, Gram=Gram, copy_X=copy_X, copy_Gram=True, alpha_min=0.0,
+  1511	            method='lasso', verbose=self.verbose, max_iter=max_iter,
+  1512	            eps=self.eps, return_n_iter=True, positive=self.positive)
+  1513	
+  1514	        n_samples = X.shape[0]
+  1515	
+  1516	        if self.criterion == 'aic':
+  1517	            K = 2  # AIC
+  1518	        elif self.criterion == 'bic':
+  1519	            K = log(n_samples)  # BIC
+  1520	        else:
+  1521	            raise ValueError('criterion should be either bic or aic')
+  1522	
+  1523	        R = y[:, np.newaxis] - np.dot(X, coef_path_)  # residuals
+  1524	        mean_squared_error = np.mean(R ** 2, axis=0)
+  1525	        sigma2 = np.var(y)
+  1526	
+  1527	        df = np.zeros(coef_path_.shape[1], dtype=np.int)  # Degrees of freedom
+  1528	        for k, coef in enumerate(coef_path_.T):
+  1529	            mask = np.abs(coef) > np.finfo(coef.dtype).eps
+  1530	            if not np.any(mask):
+  1531	                continue
+  1532	            # get the number of degrees of freedom equal to:
+  1533	            # Xc = X[:, mask]
+  1534	            # Trace(Xc * inv(Xc.T, Xc) * Xc.T) ie the number of non-zero coefs
+  1535	            df[k] = np.sum(mask)
+  1536	
+  1537	        self.alphas_ = alphas_
+  1538	        eps64 = np.finfo('float64').eps
+  1539	        self.criterion_ = (n_samples * mean_squared_error / (sigma2 + eps64) +
+  1540	                           K * df)  # Eqns. 2.15--16 in (Zou et al, 2007)
+  1541	        n_best = np.argmin(self.criterion_)
+  1542	
+  1543	        self.alpha_ = alphas_[n_best]
+  1544	        self.coef_ = coef_path_[:, n_best]
+  1545	        self._set_intercept(Xmean, ymean, Xstd)
+  1546	        return self
+  1547	
+
+
+2025-12-06 20:21:28,120 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 13 =========================
+2025-12-06 20:21:33,110 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+grep -n "def _preprocess_data" -n sklearn -R
+2025-12-06 20:21:33,594 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+sklearn/linear_model/base.py:93:def _preprocess_data(X, y, fit_intercept, normalize=False, copy=True,
+
+2025-12-06 20:21:33,614 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 14 =========================
+2025-12-06 20:21:35,069 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1,260p' sklearn/linear_model/base.py
+2025-12-06 20:21:35,371 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+"""
+Generalized Linear models.
+"""
+
+# Author: Alexandre Gramfort <alexandre.gramfort@inria.fr>
+# Fabian Pedregosa <fabian.pedregosa@inria.fr>
+# Olivier Grisel <olivier.grisel@ensta.org>
+#         Vincent Michel <vincent.michel@inria.fr>
+#         Peter Prettenhofer <peter.prettenhofer@gmail.com>
+#         Mathieu Blondel <mathieu@mblondel.org>
+#         Lars Buitinck
+#         Maryan Morel <maryan.morel@polytechnique.edu>
+#         Giorgio Patrini <giorgio.patrini@anu.edu.au>
+# License: BSD 3 clause
+
+from __future__ import division
+from abc import ABCMeta, abstractmethod
+import numbers
+import warnings
+
+import numpy as np
+import scipy.sparse as sp
+from scipy import linalg
+from scipy import sparse
+from scipy.special import expit
+
+from ..utils._joblib import Parallel, delayed
+from ..base import BaseEstimator, ClassifierMixin, RegressorMixin
+from ..utils import check_array, check_X_y
+from ..utils.validation import FLOAT_DTYPES
+from ..utils import check_random_state
+from ..utils.extmath import safe_sparse_dot
+from ..utils.sparsefuncs import mean_variance_axis, inplace_column_scale
+from ..utils.fixes import sparse_lsqr
+from ..utils.seq_dataset import ArrayDataset, CSRDataset
+from ..utils.validation import check_is_fitted
+from ..exceptions import NotFittedError
+from ..preprocessing.data import normalize as f_normalize
+
+# TODO: bayesian_ridge_regression and bayesian_regression_ard
+# should be squashed into its respective objects.
+
+SPARSE_INTERCEPT_DECAY = 0.01
+# For sparse data intercept updates are scaled by this decay factor to avoid
+# intercept oscillation.
+
+
+def make_dataset(X, y, sample_weight, random_state=None):
+    """Create ``Dataset`` abstraction for sparse and dense inputs.
+
+    This also returns the ``intercept_decay`` which is different
+    for sparse datasets.
+
+    Parameters
+    ----------
+    X : array_like, shape (n_samples, n_features)
+        Training data
+
+    y : array_like, shape (n_samples, )
+        Target values.
+
+    sample_weight : numpy array of shape (n_samples,)
+        The weight of each sample
+
+    random_state : int, RandomState instance or None (default)
+        Determines random number generation for dataset shuffling and noise.
+        Pass an int for reproducible output across multiple function calls.
+        See :term:`Glossary <random_state>`.
+
+    Returns
+    -------
+    dataset
+        The ``Dataset`` abstraction
+    intercept_decay
+        The intercept decay
+    """
+
+    rng = check_random_state(random_state)
+    # seed should never be 0 in SequentialDataset
+    seed = rng.randint(1, np.iinfo(np.int32).max)
+
+    if sp.issparse(X):
+        dataset = CSRDataset(X.data, X.indptr, X.indices, y, sample_weight,
+                             seed=seed)
+        intercept_decay = SPARSE_INTERCEPT_DECAY
+    else:
+        dataset = ArrayDataset(X, y, sample_weight, seed=seed)
+        intercept_decay = 1.0
+
+    return dataset, intercept_decay
+
+
+def _preprocess_data(X, y, fit_intercept, normalize=False, copy=True,
+                     sample_weight=None, return_mean=False, check_input=True):
+    """
+    Centers data to have mean zero along axis 0. If fit_intercept=False or if
+    the X is a sparse matrix, no centering is done, but normalization can still
+    be applied. The function returns the statistics necessary to reconstruct
+    the input data, which are X_offset, y_offset, X_scale, such that the output
+
+        X = (X - X_offset) / X_scale
+
+    X_scale is the L2 norm of X - X_offset. If sample_weight is not None,
+    then the weighted mean of X and y is zero, and not the mean itself. If
+    return_mean=True, the mean, eventually weighted, is returned, independently
+    of whether X was centered (option used for optimization with sparse data in
+    coordinate_descend).
+
+    This is here because nearly all linear models will want their data to be
+    centered. This function also systematically makes y consistent with X.dtype
+    """
+
+    if isinstance(sample_weight, numbers.Number):
+        sample_weight = None
+
+    if check_input:
+        X = check_array(X, copy=copy, accept_sparse=['csr', 'csc'],
+                        dtype=FLOAT_DTYPES)
+    elif copy:
+        if sp.issparse(X):
+            X = X.copy()
+        else:
+            X = X.copy(order='K')
+
+    y = np.asarray(y, dtype=X.dtype)
+
+    if fit_intercept:
+        if sp.issparse(X):
+            X_offset, X_var = mean_variance_axis(X, axis=0)
+            if not return_mean:
+                X_offset[:] = X.dtype.type(0)
+
+            if normalize:
+
+                # TODO: f_normalize could be used here as well but the function
+                # inplace_csr_row_normalize_l2 must be changed such that it
+                # can return also the norms computed internally
+
+                # transform variance to norm in-place
+                X_var *= X.shape[0]
+                X_scale = np.sqrt(X_var, X_var)
+                del X_var
+                X_scale[X_scale == 0] = 1
+                inplace_column_scale(X, 1. / X_scale)
+            else:
+                X_scale = np.ones(X.shape[1], dtype=X.dtype)
+
+        else:
+            X_offset = np.average(X, axis=0, weights=sample_weight)
+            X -= X_offset
+            if normalize:
+                X, X_scale = f_normalize(X, axis=0, copy=False,
+                                         return_norm=True)
+            else:
+                X_scale = np.ones(X.shape[1], dtype=X.dtype)
+        y_offset = np.average(y, axis=0, weights=sample_weight)
+        y = y - y_offset
+    else:
+        X_offset = np.zeros(X.shape[1], dtype=X.dtype)
+        X_scale = np.ones(X.shape[1], dtype=X.dtype)
+        if y.ndim == 1:
+            y_offset = X.dtype.type(0)
+        else:
+            y_offset = np.zeros(y.shape[1], dtype=X.dtype)
+
+    return X, y, X_offset, y_offset, X_scale
+
+
+# TODO: _rescale_data should be factored into _preprocess_data.
+# Currently, the fact that sag implements its own way to deal with
+# sample_weight makes the refactoring tricky.
+
+def _rescale_data(X, y, sample_weight):
+    """Rescale data so as to support sample_weight"""
+    n_samples = X.shape[0]
+    sample_weight = np.full(n_samples, sample_weight,
+                            dtype=np.array(sample_weight).dtype)
+    sample_weight = np.sqrt(sample_weight)
+    sw_matrix = sparse.dia_matrix((sample_weight, 0),
+                                  shape=(n_samples, n_samples))
+    X = safe_sparse_dot(sw_matrix, X)
+    y = safe_sparse_dot(sw_matrix, y)
+    return X, y
+
+
+class LinearModel(BaseEstimator, metaclass=ABCMeta):
+    """Base class for Linear Models"""
+
+    @abstractmethod
+    def fit(self, X, y):
+        """Fit model."""
+
+    def _decision_function(self, X):
+        check_is_fitted(self, "coef_")
+
+        X = check_array(X, accept_sparse=['csr', 'csc', 'coo'])
+        return safe_sparse_dot(X, self.coef_.T,
+                               dense_output=True) + self.intercept_
+
+    def predict(self, X):
+        """Predict using the linear model
+
+        Parameters
+        ----------
+        X : array_like or sparse matrix, shape (n_samples, n_features)
+            Samples.
+
+        Returns
+        -------
+        C : array, shape (n_samples,)
+            Returns predicted values.
+        """
+        return self._decision_function(X)
+
+    _preprocess_data = staticmethod(_preprocess_data)
+
+    def _set_intercept(self, X_offset, y_offset, X_scale):
+        """Set the intercept_
+        """
+        if self.fit_intercept:
+            self.coef_ = self.coef_ / X_scale
+            self.intercept_ = y_offset - np.dot(X_offset, self.coef_.T)
+        else:
+            self.intercept_ = 0.
+
+
+# XXX Should this derive from LinearModel? It should be a mixin, not an ABC.
+# Maybe the n_features checking can be moved to LinearModel.
+class LinearClassifierMixin(ClassifierMixin):
+    """Mixin for linear classifiers.
+
+    Handles prediction for sparse and dense X.
+    """
+
+    def decision_function(self, X):
+        """Predict confidence scores for samples.
+
+        The confidence score for a sample is the signed distance of that
+        sample to the hyperplane.
+
+        Parameters
+        ----------
+        X : array_like or sparse matrix, shape (n_samples, n_features)
+            Samples.
+
+        Returns
+        -------
+        array, shape=(n_samples,) if n_classes == 2 else (n_samples, n_classes)
+            Confidence scores per (sample, class) combination. In the binary
+            case, confidence score for self.classes_[1] where >0 means this
+            class would be predicted.
+        """
+        if not hasattr(self, 'coef_') or self.coef_ is None:
+            raise NotFittedError("This %(name)s instance is not fitted "
+                                 "yet" % {'name': type(self).__name__})
+
+        X = check_array(X, accept_sparse='csr')
+
+        n_features = self.coef_.shape[1]
+        if X.shape[1] != n_features:
+
+2025-12-06 20:21:35,386 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 15 =========================
+2025-12-06 20:21:48,468 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor str_replace /testbed/sklearn/linear_model/least_angle.py --file_text '' --view_range 1 200 --old_str '    def fit(self, X, y, copy_X=True):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            training data.
+
+        y : array-like, shape (n_samples,)
+            target values. Will be cast to X'"'"'s dtype if necessary
+
+        copy_X : boolean, optional, default True
+            If ``True``, X will be copied; else, it may be overwritten.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """
+        X, y = check_X_y(X, y, y_numeric=True)
+
+        X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+            X, y, self.fit_intercept, self.normalize, self.copy_X)
+        max_iter = self.max_iter
+
+        Gram = self.precompute
+
+        alphas_, active_, coef_path_, self.n_iter_ = lars_path(
+            X, y, Gram=Gram, copy_X=copy_X, copy_Gram=True, alpha_min=0.0,
+            method='"'"'lasso'"'"', verbose=self.verbose, max_iter=max_iter,
+            eps=self.eps, return_n_iter=True, positive=self.positive)' --new_str '    def fit(self, X, y, copy_X=None):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            training data.
+
+        y : array-like, shape (n_samples,)
+            target values. Will be cast to X'"'"'s dtype if necessary
+
+        copy_X : boolean, optional, default None
+            Whether to copy X. If None, the value passed at estimator
+            initialization (self.copy_X) is used. If True, X will be
+            copied; else, it may be overwritten.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """
+        X, y = check_X_y(X, y, y_numeric=True)
+
+        # If copy_X is not provided, use the value given at initialization
+        if copy_X is None:
+            copy_X = self.copy_X
+
+        X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+            X, y, self.fit_intercept, self.normalize, copy_X)
+        max_iter = self.max_iter
+
+        Gram = self.precompute
+
+        alphas_, active_, coef_path_, self.n_iter_ = lars_path(
+            X, y, Gram=Gram, copy_X=copy_X, copy_Gram=True, alpha_min=0.0,
+            method='"'"'lasso'"'"', verbose=self.verbose, max_iter=max_iter,
+            eps=self.eps, return_n_iter=True, positive=self.positive)' --insert_line 0
+2025-12-06 20:21:49,209 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+The file /testbed/sklearn/linear_model/least_angle.py has been edited. Here's the result of running `cat -n` on a snippet of /testbed/sklearn/linear_model/least_angle.py:
+  1477	        self.copy_X = copy_X
+  1478	        self.precompute = precompute
+  1479	        self.eps = eps
+  1480	        self.fit_path = True
+  1481	
+  1482	    def fit(self, X, y, copy_X=None):
+  1483	        """Fit the model using X, y as training data.
+  1484	
+  1485	        Parameters
+  1486	        ----------
+  1487	        X : array-like, shape (n_samples, n_features)
+  1488	            training data.
+  1489	
+  1490	        y : array-like, shape (n_samples,)
+  1491	            target values. Will be cast to X's dtype if necessary
+  1492	
+  1493	        copy_X : boolean, optional, default None
+  1494	            Whether to copy X. If None, the value passed at estimator
+  1495	            initialization (self.copy_X) is used. If True, X will be
+  1496	            copied; else, it may be overwritten.
+  1497	
+  1498	        Returns
+  1499	        -------
+  1500	        self : object
+  1501	            returns an instance of self.
+  1502	        """
+  1503	        X, y = check_X_y(X, y, y_numeric=True)
+  1504	
+  1505	        # If copy_X is not provided, use the value given at initialization
+  1506	        if copy_X is None:
+  1507	            copy_X = self.copy_X
+  1508	
+  1509	        X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+  1510	            X, y, self.fit_intercept, self.normalize, copy_X)
+  1511	        max_iter = self.max_iter
+  1512	
+  1513	        Gram = self.precompute
+  1514	
+  1515	        alphas_, active_, coef_path_, self.n_iter_ = lars_path(
+  1516	            X, y, Gram=Gram, copy_X=copy_X, copy_Gram=True, alpha_min=0.0,
+  1517	            method='lasso', verbose=self.verbose, max_iter=max_iter,
+  1518	            eps=self.eps, return_n_iter=True, positive=self.positive)
+  1519	
+  1520	        n_samples = X.shape[0]
+  1521	
+Review the changes and make sure they are as expected. Edit the file again if necessary.
+
+2025-12-06 20:21:49,235 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 16 =========================
+2025-12-06 20:21:50,718 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1460,1530p' sklearn/linear_model/least_angle.py
+2025-12-06 20:21:51,010 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+
+    https://en.wikipedia.org/wiki/Akaike_information_criterion
+    https://en.wikipedia.org/wiki/Bayesian_information_criterion
+
+    See also
+    --------
+    lars_path, LassoLars, LassoLarsCV
+    """
+    def __init__(self, criterion='aic', fit_intercept=True, verbose=False,
+                 normalize=True, precompute='auto', max_iter=500,
+                 eps=np.finfo(np.float).eps, copy_X=True, positive=False):
+        self.criterion = criterion
+        self.fit_intercept = fit_intercept
+        self.positive = positive
+        self.max_iter = max_iter
+        self.verbose = verbose
+        self.normalize = normalize
+        self.copy_X = copy_X
+        self.precompute = precompute
+        self.eps = eps
+        self.fit_path = True
+
+    def fit(self, X, y, copy_X=None):
+        """Fit the model using X, y as training data.
+
+        Parameters
+        ----------
+        X : array-like, shape (n_samples, n_features)
+            training data.
+
+        y : array-like, shape (n_samples,)
+            target values. Will be cast to X's dtype if necessary
+
+        copy_X : boolean, optional, default None
+            Whether to copy X. If None, the value passed at estimator
+            initialization (self.copy_X) is used. If True, X will be
+            copied; else, it may be overwritten.
+
+        Returns
+        -------
+        self : object
+            returns an instance of self.
+        """
+        X, y = check_X_y(X, y, y_numeric=True)
+
+        # If copy_X is not provided, use the value given at initialization
+        if copy_X is None:
+            copy_X = self.copy_X
+
+        X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+            X, y, self.fit_intercept, self.normalize, copy_X)
+        max_iter = self.max_iter
+
+        Gram = self.precompute
+
+        alphas_, active_, coef_path_, self.n_iter_ = lars_path(
+            X, y, Gram=Gram, copy_X=copy_X, copy_Gram=True, alpha_min=0.0,
+            method='lasso', verbose=self.verbose, max_iter=max_iter,
+            eps=self.eps, return_n_iter=True, positive=self.positive)
+
+        n_samples = X.shape[0]
+
+        if self.criterion == 'aic':
+            K = 2  # AIC
+        elif self.criterion == 'bic':
+            K = log(n_samples)  # BIC
+        else:
+            raise ValueError('criterion should be either bic or aic')
+
+        R = y[:, np.newaxis] - np.dot(X, coef_path_)  # residuals
+        mean_squared_error = np.mean(R ** 2, axis=0)
+
+2025-12-06 20:21:51,050 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 17 =========================
+2025-12-06 20:22:00,840 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+cat > /testbed/repro_lassollarsic.py << 'PY'
+import numpy as np
+from sklearn.linear_model import LassoLarsIC
+
+# Create data
+X = np.array([[1.0, 2.0], [3.0, 4.0]], dtype=float)
+X_orig = X.copy()
+y = np.array([1.0, 2.0])
+
+# instantiate with copy_X=False and call fit without specifying copy_X
+est = LassoLarsIC(copy_X=False)
+est.fit(X, y)
+
+print('Estimator copy_X:', est.copy_X)
+print('X was modified by fit?' , not np.allclose(X, X_orig))
+print('X after fit:\n', X)
+
+# now instantiate with copy_X=True and call fit without specifying copy_X
+X2 = X_orig.copy()
+est2 = LassoLarsIC(copy_X=True)
+est2.fit(X2, y)
+print('Estimator2 copy_X:', est2.copy_X)
+print('X2 was modified by fit?' , not np.allclose(X2, X_orig))
+print('X2 after fit:\n', X2)
+
+# explicitly pass copy_X to fit overriding estimator
+X3 = X_orig.copy()
+est3 = LassoLarsIC(copy_X=False)
+est3.fit(X3, y, copy_X=True)
+print('Estimator3 copy_X:', est3.copy_X)
+print('X3 was modified by fit(copy_X=True)?' , not np.allclose(X3, X_orig))
+print('X3 after fit:\n', X3)
+PY
+2025-12-06 20:22:01,245 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+Your command ran successfully and did not produce any output.
+2025-12-06 20:22:01,281 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 18 =========================
+2025-12-06 20:22:02,854 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+python /testbed/repro_lassollarsic.py
+2025-12-06 20:22:06,167 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Estimator copy_X: False
+X was modified by fit? True
+X after fit:
+ [[-0.70710678 -0.70710678]
+ [ 0.70710678  0.70710678]]
+Estimator2 copy_X: True
+X2 was modified by fit? False
+X2 after fit:
+ [[1. 2.]
+ [3. 4.]]
+Estimator3 copy_X: False
+X3 was modified by fit(copy_X=True)? False
+X3 after fit:
+ [[1. 2.]
+ [3. 4.]]
+
+2025-12-06 20:22:06,191 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 19 =========================
+2025-12-06 20:22:15,416 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+grep -n "def fit(.*copy_X" -R sklearn | sed -n '1,200p'
+2025-12-06 20:22:15,995 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+sklearn/linear_model/least_angle.py:1482:    def fit(self, X, y, copy_X=None):
+
+2025-12-06 20:22:16,036 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 20 =========================
+2025-12-06 20:22:28,768 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Requerying model after FunctionCallingFormatError (1th requery)
+2025-12-06 20:22:28,799 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2025-12-06 20:22:32,527 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2025-12-06 20:22:32,933 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+  If the reproduction script is failing, please revisit your changes and make sure they are correct.
+  If you have already removed your reproduction script, please ignore this step.
+2. Remove your reproduction script (if you haven't done so already).
+3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+  You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+4. Run the submit command again to confirm.
+
+Here is a list of all of your changes:
+
+<diff>
+diff --git a/repro_lassollarsic.py b/repro_lassollarsic.py
+new file mode 100644
+index 000000000..30b53d321
+--- /dev/null
++++ b/repro_lassollarsic.py
+@@ -0,0 +1,31 @@
++import numpy as np
++from sklearn.linear_model import LassoLarsIC
++
++# Create data
++X = np.array([[1.0, 2.0], [3.0, 4.0]], dtype=float)
++X_orig = X.copy()
++y = np.array([1.0, 2.0])
++
++# instantiate with copy_X=False and call fit without specifying copy_X
++est = LassoLarsIC(copy_X=False)
++est.fit(X, y)
++
++print('Estimator copy_X:', est.copy_X)
++print('X was modified by fit?' , not np.allclose(X, X_orig))
++print('X after fit:\n', X)
++
++# now instantiate with copy_X=True and call fit without specifying copy_X
++X2 = X_orig.copy()
++est2 = LassoLarsIC(copy_X=True)
++est2.fit(X2, y)
++print('Estimator2 copy_X:', est2.copy_X)
++print('X2 was modified by fit?' , not np.allclose(X2, X_orig))
++print('X2 after fit:\n', X2)
++
++# explicitly pass copy_X to fit overriding estimator
++X3 = X_orig.copy()
++est3 = LassoLarsIC(copy_X=False)
++est3.fit(X3, y, copy_X=True)
++print('Estimator3 copy_X:', est3.copy_X)
++print('X3 was modified by fit(copy_X=True)?' , not np.allclose(X3, X_orig))
++print('X3 after fit:\n', X3)
+diff --git a/sklearn/linear_model/least_angle.py b/sklearn/linear_model/least_angle.py
+index 03b34a0dc..b312ad947 100644
+--- a/sklearn/linear_model/least_angle.py
++++ b/sklearn/linear_model/least_angle.py
+@@ -1479,7 +1479,7 @@ class LassoLarsIC(LassoLars):
+         self.eps = eps
+         self.fit_path = True
+ 
+-    def fit(self, X, y, copy_X=True):
++    def fit(self, X, y, copy_X=None):
+         """Fit the model using X, y as training data.
+ 
+         Parameters
+@@ -1490,8 +1490,10 @@ class LassoLarsIC(LassoLars):
+         y : array-like, shape (n_samples,)
+             target values. Will be cast to X's dtype if necessary
+ 
+-        copy_X : boolean, optional, default True
+-            If ``True``, X will be copied; else, it may be overwritten.
++        copy_X : boolean, optional, default None
++            Whether to copy X. If None, the value passed at estimator
++            initialization (self.copy_X) is used. If True, X will be
++            copied; else, it may be overwritten.
+ 
+         Returns
+         -------
+@@ -1500,8 +1502,12 @@ class LassoLarsIC(LassoLars):
+         """
+         X, y = check_X_y(X, y, y_numeric=True)
+ 
++        # If copy_X is not provided, use the value given at initialization
++        if copy_X is None:
++            copy_X = self.copy_X
++
+         X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+-            X, y, self.fit_intercept, self.normalize, self.copy_X)
++            X, y, self.fit_intercept, self.normalize, copy_X)
+         max_iter = self.max_iter
+ 
+         Gram = self.precompute
+
+</diff>
+
+
+2025-12-06 20:22:32,960 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 22 =========================
+2025-12-06 20:22:41,697 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+python /testbed/repro_lassollarsic.py
+2025-12-06 20:22:42,968 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+Estimator copy_X: False
+X was modified by fit? True
+X after fit:
+ [[-0.70710678 -0.70710678]
+ [ 0.70710678  0.70710678]]
+Estimator2 copy_X: True
+X2 was modified by fit? False
+X2 after fit:
+ [[1. 2.]
+ [3. 4.]]
+Estimator3 copy_X: False
+X3 was modified by fit(copy_X=True)? False
+X3 after fit:
+ [[1. 2.]
+ [3. 4.]]
+
+2025-12-06 20:22:42,995 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 23 =========================
+2025-12-06 20:23:01,750 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+rm /testbed/repro_lassollarsic.py && ls -la /testbed | sed -n '1,120p'
+2025-12-06 20:23:02,023 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+total 152
+drwxrwxrwx  1 root root 4096 Dec  7 02:23 .
+drwxr-xr-x  1 root root 4096 Dec  7 02:20 ..
+drwxrwxrwx  2 root root 4096 Sep 10 15:13 .circleci
+-rw-r--r--  1 root root  672 Sep 10 15:13 .codecov.yml
+-rw-r--r--  1 root root  126 Sep 10 15:13 .coveragerc
+drwxrwxrwx  1 root root 4096 Dec  7 02:22 .git
+-rw-r--r--  1 root root   31 Sep 10 15:13 .gitattributes
+-rw-r--r--  1 root root  733 Sep 10 15:13 .gitignore
+-rw-r--r--  1 root root   86 Sep 10 15:13 .landscape.yml
+-rw-r--r--  1 root root 7263 Sep 10 15:13 .mailmap
+-rw-r--r--  1 root root 3058 Sep 10 15:13 .travis.yml
+-rw-r--r--  1 root root 2107 Sep 10 15:13 CONTRIBUTING.md
+-rw-r--r--  1 root root 1559 Sep 10 15:13 COPYING
+-rw-r--r--  1 root root 1860 Sep 10 15:13 ISSUE_TEMPLATE.md
+-rw-r--r--  1 root root  243 Sep 10 15:13 MANIFEST.in
+-rw-r--r--  1 root root 1390 Sep 10 15:13 Makefile
+-rw-r--r--  1 root root 1198 Sep 10 15:13 PULL_REQUEST_TEMPLATE.md
+-rw-r--r--  1 root root 5783 Sep 10 15:13 README.rst
+-rw-r--r--  1 root root 4166 Sep 10 15:13 appveyor.yml
+drwxrwxrwx  2 root root 4096 Sep 10 15:13 benchmarks
+drwxr-xr-x  3 root root 4096 Sep 10 15:18 build
+drwxrwxrwx  6 root root 4096 Sep 10 15:13 build_tools
+-rw-r--r--  1 root root 2327 Sep 10 15:13 conftest.py
+drwxrwxrwx 14 root root 4096 Sep 10 15:13 doc
+drwxrwxrwx 28 root root 4096 Sep 10 15:13 examples
+drwxr-xr-x  2 root root 4096 Sep 10 15:18 scikit_learn.egg-info
+-rw-r--r--  1 root root  564 Sep 10 15:13 setup.cfg
+-rwxr-xr-x  1 root root 9339 Sep 10 15:13 setup.py
+-rw-r--r--  1 root root  292 Sep 10 15:13 site.cfg
+drwxrwxrwx  1 root root 4096 Sep 10 15:20 sklearn
+
+2025-12-06 20:23:02,200 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - ========================= STEP 24 =========================
+2025-12-06 20:23:17,741 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Requerying model after FunctionCallingFormatError (1th requery)
+2025-12-06 20:23:17,785 - WARNING - swea-agent-scikit-learn__scikit-learn-12973 - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2025-12-06 20:23:21,724 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2025-12-06 20:23:22,114 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Found submission: diff --git a/sklearn/linear_model/least_angle.py b/sklearn/linear_model/least_angle.py
+index 03b34a0dc..b312ad947 100644
+--- a/sklearn/linear_model/least_angle.py
++++ b/sklearn/linear_model/least_angle.py
+@@ -1479,7 +1479,7 @@ class LassoLarsIC(LassoLars):
+         self.eps = eps
+         self.fit_path = True
+ 
+-    def fit(self, X, y, copy_X=True):
++    def fit(self, X, y, copy_X=None):
+         """Fit the model using X, y as training data.
+ 
+         Parameters
+@@ -1490,8 +1490,10 @@ class LassoLarsIC(LassoLars):
+         y : array-like, shape (n_samples,)
+             target values. Will be cast to X's dtype if necessary
+ 
+-        copy_X : boolean, optional, default True
+-            If ``True``, X will be copied; else, it may be overwritten.
++        copy_X : boolean, optional, default None
++            Whether to copy X. If None, the value passed at estimator
++            initialization (self.copy_X) is used. If True, X will be
++            copied; else, it may be overwritten.
+ 
+         Returns
+         -------
+@@ -1500,8 +1502,12 @@ class LassoLarsIC(LassoLars):
+         """
+         X, y = check_X_y(X, y, y_numeric=True)
+ 
++        # If copy_X is not provided, use the value given at initialization
++        if copy_X is None:
++            copy_X = self.copy_X
++
+         X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+-            X, y, self.fit_intercept, self.normalize, self.copy_X)
++            X, y, self.fit_intercept, self.normalize, copy_X)
+         max_iter = self.max_iter
+ 
+         Gram = self.precompute
+
+2025-12-06 20:23:22,115 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - 🤖 MODEL INPUT
+OBSERVATION:
+diff --git a/sklearn/linear_model/least_angle.py b/sklearn/linear_model/least_angle.py
+index 03b34a0dc..b312ad947 100644
+--- a/sklearn/linear_model/least_angle.py
++++ b/sklearn/linear_model/least_angle.py
+@@ -1479,7 +1479,7 @@ class LassoLarsIC(LassoLars):
+         self.eps = eps
+         self.fit_path = True
+ 
+-    def fit(self, X, y, copy_X=True):
++    def fit(self, X, y, copy_X=None):
+         """Fit the model using X, y as training data.
+ 
+         Parameters
+@@ -1490,8 +1490,10 @@ class LassoLarsIC(LassoLars):
+         y : array-like, shape (n_samples,)
+             target values. Will be cast to X's dtype if necessary
+ 
+-        copy_X : boolean, optional, default True
+-            If ``True``, X will be copied; else, it may be overwritten.
++        copy_X : boolean, optional, default None
++            Whether to copy X. If None, the value passed at estimator
++            initialization (self.copy_X) is used. If True, X will be
++            copied; else, it may be overwritten.
+ 
+         Returns
+         -------
+@@ -1500,8 +1502,12 @@ class LassoLarsIC(LassoLars):
+         """
+         X, y = check_X_y(X, y, y_numeric=True)
+ 
++        # If copy_X is not provided, use the value given at initialization
++        if copy_X is None:
++            copy_X = self.copy_X
++
+         X, y, Xmean, ymean, Xstd = LinearModel._preprocess_data(
+-            X, y, self.fit_intercept, self.normalize, self.copy_X)
++            X, y, self.fit_intercept, self.normalize, copy_X)
+         max_iter = self.max_iter
+ 
+         Gram = self.precompute
+
+2025-12-06 20:23:22,177 - INFO - swea-agent-scikit-learn__scikit-learn-12973 - Trajectory saved to GPT/scikit-learn__scikit-learn-12973/scikit-learn__scikit-learn-12973.traj
+2025-12-06 20:23:22,198 - INFO - swea-env-scikit-learn__scikit-learn-12973 - Beginning environment shutdown...

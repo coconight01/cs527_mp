@@ -1,0 +1,18 @@
+diff --git a/sphinx/ext/napoleon/docstring.py b/sphinx/ext/napoleon/docstring.py
+index b3daa06f1..526f63542 100644
+--- a/sphinx/ext/napoleon/docstring.py
++++ b/sphinx/ext/napoleon/docstring.py
+@@ -256,6 +256,13 @@ class GoogleDocstring:
+             if match:
+                 _name = match.group(1)
+                 _type = match.group(2)
++            else:
++                # Handle numpy-style multiple parameters (e.g., "x1, x2 : array_like")
++                if ':' in before:
++                    parts = [p.strip() for p in before.split(':', 1)]
++                    if len(parts) == 2:
++                        _name = parts[0]
++                        _type = parts[1]
+ 
+         _name = self._escape_args_and_kwargs(_name)
+ 

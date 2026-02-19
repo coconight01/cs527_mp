@@ -1,0 +1,2889 @@
+2025-12-05 22:50:09,396 - WARNING - swea-lm-astropy__astropy-7166 - Model openrouter/openai/gpt-5-mini does not support function calling. If your model does not support function calling, you can use `parse_function='thought_action'` instead. See https://swe-agent.com/latest/faq/ for more information.
+2025-12-05 22:50:09,465 - INFO - rex-deploy-astropy__astropy-7166 - Pulling image 'docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-7166:latest'
+2025-12-05 22:51:23,455 - INFO - rex-deploy-astropy__astropy-7166 - Building image docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-7166:latest to install a standalone python to /root. This might take a while (but you only have to do it once). To skip this step, set `python_standalone_dir` to None.
+2025-12-05 22:52:36,188 - INFO - rex-deploy-astropy__astropy-7166 - Starting container docker.ioswebenchsweb.eval.x86_64.astropy_1776_astropy-7166latest-7c394fcd-f928-4005-a6a2-c4a8cd1154a3 with image docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-7166:latest serving on port 32935
+2025-12-05 22:52:36,189 - INFO - rex-deploy-astropy__astropy-7166 - Starting runtime at 32935
+2025-12-05 22:52:38,224 - INFO - rex-deploy-astropy__astropy-7166 - Runtime started in 2.03s
+2025-12-05 22:52:39,148 - INFO - swea-env-astropy__astropy-7166 - Environment Initialized
+2025-12-05 22:52:42,277 - INFO - swea-agent-astropy__astropy-7166 - Setting up agent for instance astropy__astropy-7166
+2025-12-05 22:52:42,277 - INFO - swea-agent-astropy__astropy-7166 - Trajectory will be saved to GPT/astropy__astropy-7166/astropy__astropy-7166.traj
+2025-12-05 22:52:57,958 - INFO - swea-tools-astropy__astropy-7166 - Resetting tools
+2025-12-05 22:52:58,312 - INFO - swea-agent-astropy__astropy-7166 - SYSTEM (main)
+You are a helpful assistant that can interact with a computer to solve tasks.
+2025-12-05 22:52:58,480 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+<uploaded_files>
+/testbed
+</uploaded_files>
+I've uploaded a python code repository in the directory /testbed. Consider the following PR description:
+
+<pr_description>
+InheritDocstrings metaclass doesn't work for properties
+Inside the InheritDocstrings metaclass it uses `inspect.isfunction` which returns `False` for properties.
+
+</pr_description>
+
+Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
+Your task is to make the minimal changes to non-tests files in the /testbed directory to ensure the <pr_description> is satisfied.
+Follow these steps to resolve the issue:
+1. As a first step, it might be a good idea to find and read code relevant to the <pr_description>
+2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to confirm the error
+3. Edit the sourcecode of the repo to resolve the issue
+4. Rerun your reproduce script and confirm that the error is fixed!
+5. Think about edgecases and make sure your fix handles them as well
+Your thinking should be thorough and so it's fine if it's very long.
+2025-12-05 22:52:58,481 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 1 =========================
+2025-12-05 23:05:30,468 - WARNING - swea-agent-astropy__astropy-7166 - Requerying model after FunctionCallingFormatError (1th requery)
+2025-12-05 23:05:30,478 - WARNING - swea-agent-astropy__astropy-7166 - Your action could not be parsed properly: Tool call arguments are not valid JSON..
+
+2025-12-05 23:05:34,111 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+ls -la /testbed && ls -la /testbed | sed -n '1,200p'
+2025-12-05 23:05:34,453 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+total 508
+drwxrwxrwx  1 root root   4096 Sep 10 09:34 .
+drwxr-xr-x  1 root root   4096 Dec  6 04:52 ..
+-rw-r--r--  1 root root      0 Sep 10 09:33 .astropy-root
+drwxrwxrwx  2 root root   4096 Sep 10 09:33 .circleci
+drwxrwxrwx  1 root root   4096 Dec  6 04:52 .git
+-rw-r--r--  1 root root     73 Sep 10 09:33 .gitattributes
+-rw-r--r--  1 root root    766 Sep 10 09:33 .gitignore
+-rw-r--r--  1 root root    108 Sep 10 09:33 .gitmodules
+-rw-r--r--  1 root root   7645 Sep 10 09:33 .mailmap
+-rw-r--r--  1 root root    646 Sep 10 09:33 .rtd-environment.yml
+-rw-r--r--  1 root root   7548 Sep 10 09:33 .travis.yml
+-rw-r--r--  1 root root 300394 Sep 10 09:33 CHANGES.rst
+-rw-r--r--  1 root root   1973 Sep 10 09:33 CITATION
+-rw-r--r--  1 root root     96 Sep 10 09:33 CODE_OF_CONDUCT.md
+-rw-r--r--  1 root root   6401 Sep 10 09:33 CONTRIBUTING.md
+-rw-r--r--  1 root root   1496 Sep 10 09:33 LICENSE.rst
+-rw-r--r--  1 root root   1627 Sep 10 09:33 MANIFEST.in
+-rw-r--r--  1 root root   2507 Sep 10 09:33 README.rst
+drwxr-xr-x  2 root root   4096 Sep 10 09:34 __pycache__
+-rw-r--r--  1 root root  35725 Sep 10 09:33 ah_bootstrap.py
+-rw-r--r--  1 root root   1117 Sep 10 09:33 appveyor.yml
+drwxrwxrwx 22 root root   4096 Sep 10 09:36 astropy
+drwxr-xr-x  2 root root   4096 Sep 10 09:34 astropy.egg-info
+drwxr-xr-x  6 root root   4096 Sep 10 09:34 astropy_helpers
+drwxr-xr-x  3 root root   4096 Sep 10 09:34 build
+drwxrwxrwx  6 root root   4096 Sep 10 09:33 cextern
+-rw-r--r--  1 root root    159 Sep 10 09:33 conftest.py
+drwxrwxrwx 21 root root   4096 Sep 10 09:33 docs
+drwxr-xr-x  5 root root   4096 Sep 10 09:33 examples
+-rw-r--r--  1 root root  12537 Sep 10 09:33 ez_setup.py
+drwxrwxrwx  2 root root   4096 Sep 10 09:33 licenses
+-rw-r--r--  1 root root     26 Sep 10 09:33 pip-requirements
+-rw-r--r--  1 root root    234 Sep 10 09:33 pip-requirements-dev
+-rw-r--r--  1 root root     67 Sep 10 09:33 pip-requirements-doc
+-rw-r--r--  1 root root     89 Sep 10 09:33 readthedocs.yml
+-rw-r--r--  1 root root    742 Sep 10 09:33 setup.cfg
+-rwxr-xr-x  1 root root   4268 Sep 10 09:33 setup.py
+drwxr-xr-x  2 root root   4096 Sep 10 09:33 static
+total 508
+drwxrwxrwx  1 root root   4096 Sep 10 09:34 .
+drwxr-xr-x  1 root root   4096 Dec  6 04:52 ..
+-rw-r--r--  1 root root      0 Sep 10 09:33 .astropy-root
+drwxrwxrwx  2 root root   4096 Sep 10 09:33 .circleci
+drwxrwxrwx  1 root root   4096 Dec  6 04:52 .git
+-rw-r--r--  1 root root     73 Sep 10 09:33 .gitattributes
+-rw-r--r--  1 root root    766 Sep 10 09:33 .gitignore
+-rw-r--r--  1 root root    108 Sep 10 09:33 .gitmodules
+-rw-r--r--  1 root root   7645 Sep 10 09:33 .mailmap
+-rw-r--r--  1 root root    646 Sep 10 09:33 .rtd-environment.yml
+-rw-r--r--  1 root root   7548 Sep 10 09:33 .travis.yml
+-rw-r--r--  1 root root 300394 Sep 10 09:33 CHANGES.rst
+-rw-r--r--  1 root root   1973 Sep 10 09:33 CITATION
+-rw-r--r--  1 root root     96 Sep 10 09:33 CODE_OF_CONDUCT.md
+-rw-r--r--  1 root root   6401 Sep 10 09:33 CONTRIBUTING.md
+-rw-r--r--  1 root root   1496 Sep 10 09:33 LICENSE.rst
+-rw-r--r--  1 root root   1627 Sep 10 09:33 MANIFEST.in
+-rw-r--r--  1 root root   2507 Sep 10 09:33 README.rst
+drwxr-xr-x  2 root root   4096 Sep 10 09:34 __pycache__
+-rw-r--r--  1 root root  35725 Sep 10 09:33 ah_bootstrap.py
+-rw-r--r--  1 root root   1117 Sep 10 09:33 appveyor.yml
+drwxrwxrwx 22 root root   4096 Sep 10 09:36 astropy
+drwxr-xr-x  2 root root   4096 Sep 10 09:34 astropy.egg-info
+drwxr-xr-x  6 root root   4096 Sep 10 09:34 astropy_helpers
+drwxr-xr-x  3 root root   4096 Sep 10 09:34 build
+drwxrwxrwx  6 root root   4096 Sep 10 09:33 cextern
+-rw-r--r--  1 root root    159 Sep 10 09:33 conftest.py
+drwxrwxrwx 21 root root   4096 Sep 10 09:33 docs
+drwxr-xr-x  5 root root   4096 Sep 10 09:33 examples
+-rw-r--r--  1 root root  12537 Sep 10 09:33 ez_setup.py
+drwxrwxrwx  2 root root   4096 Sep 10 09:33 licenses
+-rw-r--r--  1 root root     26 Sep 10 09:33 pip-requirements
+-rw-r--r--  1 root root    234 Sep 10 09:33 pip-requirements-dev
+-rw-r--r--  1 root root     67 Sep 10 09:33 pip-requirements-doc
+-rw-r--r--  1 root root     89 Sep 10 09:33 readthedocs.yml
+-rw-r--r--  1 root root    742 Sep 10 09:33 setup.cfg
+-rwxr-xr-x  1 root root   4268 Sep 10 09:33 setup.py
+drwxr-xr-x  2 root root   4096 Sep 10 09:33 static
+
+2025-12-05 23:05:34,455 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 3 =========================
+2025-12-05 23:05:38,351 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+grep -R "InheritDocstrings" -n /testbed || true
+2025-12-05 23:05:39,349 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+grep: /testbed/.git/objects/pack/pack-5bd956a55974ad51e05a90555555f105be76d3b7.pack: binary file matches
+/testbed/astropy/coordinates/representation.py:24:from ..utils.misc import InheritDocstrings
+/testbed/astropy/coordinates/representation.py:427:class MetaBaseRepresentation(InheritDocstrings, abc.ABCMeta):
+/testbed/astropy/coordinates/representation.py:1934:class MetaBaseDifferential(InheritDocstrings, abc.ABCMeta):
+grep: /testbed/astropy/constants/__pycache__/constant.cpython-36.pyc: binary file matches
+/testbed/astropy/constants/constant.py:12:from ..utils.misc import InheritDocstrings
+/testbed/astropy/constants/constant.py:17:class ConstantMeta(InheritDocstrings):
+/testbed/astropy/io/votable/tree.py:24:from ...utils.misc import InheritDocstrings
+/testbed/astropy/io/votable/tree.py:406:class Element(metaclass=InheritDocstrings):
+grep: /testbed/astropy/units/__pycache__/core.cpython-36.pyc: binary file matches
+grep: /testbed/astropy/units/__pycache__/quantity.cpython-36.pyc: binary file matches
+/testbed/astropy/units/quantity.py:26:from ..utils.misc import isiterable, InheritDocstrings
+/testbed/astropy/units/quantity.py:200:class Quantity(np.ndarray, metaclass=InheritDocstrings):
+grep: /testbed/astropy/units/format/__pycache__/base.cpython-36.pyc: binary file matches
+/testbed/astropy/units/format/base.py:2:from ...utils.misc import InheritDocstrings
+/testbed/astropy/units/format/base.py:5:class _FormatterMeta(InheritDocstrings):
+/testbed/astropy/units/core.py:18:from ..utils.misc import isiterable, InheritDocstrings
+/testbed/astropy/units/core.py:486:class UnitBase(metaclass=InheritDocstrings):
+/testbed/astropy/units/core.py:1730:class _UnitMetaClass(InheritDocstrings):
+grep: /testbed/astropy/config/__pycache__/configuration.cpython-36.pyc: binary file matches
+/testbed/astropy/config/configuration.py:23:from ..utils.misc import InheritDocstrings
+/testbed/astropy/config/configuration.py:160:class ConfigItem(metaclass=InheritDocstrings):
+/testbed/astropy/utils/misc.py:33:           'JsonCustomEncoder', 'indent', 'InheritDocstrings',
+/testbed/astropy/utils/misc.py:497:class InheritDocstrings(type):
+/testbed/astropy/utils/misc.py:511:        >>> from astropy.utils.misc import InheritDocstrings
+/testbed/astropy/utils/misc.py:512:        >>> class A(metaclass=InheritDocstrings):
+grep: /testbed/astropy/utils/__pycache__/misc.cpython-36.pyc: binary file matches
+/testbed/astropy/utils/tests/test_misc.py:78:    class Base(metaclass=misc.InheritDocstrings):
+/testbed/astropy/modeling/core.py:39:                     InheritDocstrings, OrderedDescriptorContainer,
+/testbed/astropy/modeling/core.py:78:class _ModelMeta(OrderedDescriptorContainer, InheritDocstrings, abc.ABCMeta):
+/testbed/astropy/visualization/interval.py:12:from ..utils.misc import InheritDocstrings
+/testbed/astropy/visualization/interval.py:21:class BaseInterval(BaseTransform, metaclass=InheritDocstrings):
+/testbed/astropy/visualization/stretch.py:11:from ..utils.misc import InheritDocstrings
+/testbed/astropy/visualization/stretch.py:47:class BaseStretch(BaseTransform, metaclass=InheritDocstrings):
+
+2025-12-05 23:05:39,351 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 4 =========================
+2025-12-05 23:05:40,430 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1,260p' /testbed/astropy/utils/misc.py
+2025-12-05 23:05:40,751 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+# -*- coding: utf-8 -*-
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""
+A "grab bag" of relatively small general-purpose utilities that don't have
+a clear module/package to live in.
+"""
+
+
+
+import abc
+import contextlib
+import difflib
+import inspect
+import json
+import os
+import signal
+import sys
+import traceback
+import unicodedata
+import locale
+import threading
+import re
+import urllib.request
+
+from itertools import zip_longest
+from contextlib import contextmanager
+from collections import defaultdict, OrderedDict
+
+
+
+__all__ = ['isiterable', 'silence', 'format_exception', 'NumpyRNGContext',
+           'find_api_page', 'is_path_hidden', 'walk_skip_hidden',
+           'JsonCustomEncoder', 'indent', 'InheritDocstrings',
+           'OrderedDescriptor', 'OrderedDescriptorContainer', 'set_locale',
+           'ShapedLikeNDArray', 'check_broadcast', 'IncompatibleShapeError',
+           'dtype_bytes_or_chars']
+
+
+def isiterable(obj):
+    """Returns `True` if the given object is iterable."""
+
+    try:
+        iter(obj)
+        return True
+    except TypeError:
+        return False
+
+
+def indent(s, shift=1, width=4):
+    """Indent a block of text.  The indentation is applied to each line."""
+
+    indented = '\n'.join(' ' * (width * shift) + l if l else ''
+                         for l in s.splitlines())
+    if s[-1] == '\n':
+        indented += '\n'
+
+    return indented
+
+
+class _DummyFile:
+    """A noop writeable object."""
+
+    def write(self, s):
+        pass
+
+
+@contextlib.contextmanager
+def silence():
+    """A context manager that silences sys.stdout and sys.stderr."""
+
+    old_stdout = sys.stdout
+    old_stderr = sys.stderr
+    sys.stdout = _DummyFile()
+    sys.stderr = _DummyFile()
+    yield
+    sys.stdout = old_stdout
+    sys.stderr = old_stderr
+
+
+def format_exception(msg, *args, **kwargs):
+    """
+    Given an exception message string, uses new-style formatting arguments
+    ``{filename}``, ``{lineno}``, ``{func}`` and/or ``{text}`` to fill in
+    information about the exception that occurred.  For example:
+
+        try:
+            1/0
+        except:
+            raise ZeroDivisionError(
+                format_except('A divide by zero occurred in {filename} at '
+                              'line {lineno} of function {func}.'))
+
+    Any additional positional or keyword arguments passed to this function are
+    also used to format the message.
+
+    .. note::
+        This uses `sys.exc_info` to gather up the information needed to fill
+        in the formatting arguments. Since `sys.exc_info` is not carried
+        outside a handled exception, it's not wise to use this
+        outside of an ``except`` clause - if it is, this will substitute
+        '<unkown>' for the 4 formatting arguments.
+    """
+
+    tb = traceback.extract_tb(sys.exc_info()[2], limit=1)
+    if len(tb) > 0:
+        filename, lineno, func, text = tb[0]
+    else:
+        filename = lineno = func = text = '<unknown>'
+
+    return msg.format(*args, filename=filename, lineno=lineno, func=func,
+                      text=text, **kwargs)
+
+
+class NumpyRNGContext:
+    """
+    A context manager (for use with the ``with`` statement) that will seed the
+    numpy random number generator (RNG) to a specific value, and then restore
+    the RNG state back to whatever it was before.
+
+    This is primarily intended for use in the astropy testing suit, but it
+    may be useful in ensuring reproducibility of Monte Carlo simulations in a
+    science context.
+
+    Parameters
+    ----------
+    seed : int
+        The value to use to seed the numpy RNG
+
+    Examples
+    --------
+    A typical use case might be::
+
+        with NumpyRNGContext(<some seed value you pick>):
+            from numpy import random
+
+            randarr = random.randn(100)
+            ... run your test using `randarr` ...
+
+        #Any code using numpy.random at this indent level will act just as it
+        #would have if it had been before the with statement - e.g. whatever
+        #the default seed is.
+
+
+    """
+
+    def __init__(self, seed):
+        self.seed = seed
+
+    def __enter__(self):
+        from numpy import random
+
+        self.startstate = random.get_state()
+        random.seed(self.seed)
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        from numpy import random
+
+        random.set_state(self.startstate)
+
+
+def find_api_page(obj, version=None, openinbrowser=True, timeout=None):
+    """
+    Determines the URL of the API page for the specified object, and
+    optionally open that page in a web browser.
+
+    .. note::
+        You must be connected to the internet for this to function even if
+        ``openinbrowser`` is `False`, unless you provide a local version of
+        the documentation to ``version`` (e.g., ``file:///path/to/docs``).
+
+    Parameters
+    ----------
+    obj
+        The object to open the docs for or its fully-qualified name
+        (as a str).
+    version : str
+        The doc version - either a version number like '0.1', 'dev' for
+        the development/latest docs, or a URL to point to a specific
+        location that should be the *base* of the documentation. Defaults to
+        latest if you are on aren't on a release, otherwise, the version you
+        are on.
+    openinbrowser : bool
+        If `True`, the `webbrowser` package will be used to open the doc
+        page in a new web browser window.
+    timeout : number, optional
+        The number of seconds to wait before timing-out the query to
+        the astropy documentation.  If not given, the default python
+        stdlib timeout will be used.
+
+    Returns
+    -------
+    url : str
+        The loaded URL
+
+    Raises
+    ------
+    ValueError
+        If the documentation can't be found
+
+    """
+    import webbrowser
+
+    from zlib import decompress
+
+    if (not isinstance(obj, str) and
+            hasattr(obj, '__module__') and
+            hasattr(obj, '__name__')):
+        obj = obj.__module__ + '.' + obj.__name__
+    elif inspect.ismodule(obj):
+        obj = obj.__name__
+
+    if version is None:
+        from .. import version
+
+        if version.release:
+            version = 'v' + version.version
+        else:
+            version = 'dev'
+
+    if '://' in version:
+        if version.endswith('index.html'):
+            baseurl = version[:-10]
+        elif version.endswith('/'):
+            baseurl = version
+        else:
+            baseurl = version + '/'
+    elif version == 'dev' or version == 'latest':
+        baseurl = 'http://devdocs.astropy.org/'
+    else:
+        baseurl = 'http://docs.astropy.org/en/{vers}/'.format(vers=version)
+
+    if timeout is None:
+        uf = urllib.request.urlopen(baseurl + 'objects.inv')
+    else:
+        uf = urllib.request.urlopen(baseurl + 'objects.inv', timeout=timeout)
+
+    try:
+        oiread = uf.read()
+
+        # need to first read/remove the first four lines, which have info before
+        # the compressed section with the actual object inventory
+        idx = -1
+        headerlines = []
+        for _ in range(4):
+            oldidx = idx
+            idx = oiread.index(b'\n', oldidx + 1)
+            headerlines.append(oiread[(oldidx+1):idx].decode('utf-8'))
+
+        # intersphinx version line, project name, and project version
+        ivers, proj, vers, compr = headerlines
+        if 'The remainder of this file is compressed using zlib' not in compr:
+            raise ValueError('The file downloaded from {0} does not seem to be'
+                             'the usual Sphinx objects.inv format.  Maybe it '
+                             'has changed?'.format(baseurl + 'objects.inv'))
+
+        compressed = oiread[(idx+1):]
+    finally:
+        uf.close()
+
+    decompressed = decompress(compressed).decode('utf-8')
+
+2025-12-05 23:05:40,754 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 5 =========================
+2025-12-05 23:05:42,016 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '260,580p' /testbed/astropy/utils/misc.py
+2025-12-05 23:05:42,301 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+    decompressed = decompress(compressed).decode('utf-8')
+
+    resurl = None
+
+    for l in decompressed.strip().splitlines():
+        ls = l.split()
+        name = ls[0]
+        loc = ls[3]
+        if loc.endswith('$'):
+            loc = loc[:-1] + name
+
+        if name == obj:
+            resurl = baseurl + loc
+            break
+
+    if resurl is None:
+        raise ValueError('Could not find the docs for the object {obj}'.format(obj=obj))
+    elif openinbrowser:
+        webbrowser.open(resurl)
+
+    return resurl
+
+
+def signal_number_to_name(signum):
+    """
+    Given an OS signal number, returns a signal name.  If the signal
+    number is unknown, returns ``'UNKNOWN'``.
+    """
+    # Since these numbers and names are platform specific, we use the
+    # builtin signal module and build a reverse mapping.
+
+    signal_to_name_map = dict((k, v) for v, k in signal.__dict__.items()
+                              if v.startswith('SIG'))
+
+    return signal_to_name_map.get(signum, 'UNKNOWN')
+
+
+if sys.platform == 'win32':
+    import ctypes
+
+    def _has_hidden_attribute(filepath):
+        """
+        Returns True if the given filepath has the hidden attribute on
+        MS-Windows.  Based on a post here:
+        http://stackoverflow.com/questions/284115/cross-platform-hidden-file-detection
+        """
+        if isinstance(filepath, bytes):
+            filepath = filepath.decode(sys.getfilesystemencoding())
+        try:
+            attrs = ctypes.windll.kernel32.GetFileAttributesW(filepath)
+            result = bool(attrs & 2) and attrs != -1
+        except AttributeError:
+            result = False
+        return result
+else:
+    def _has_hidden_attribute(filepath):
+        return False
+
+
+def is_path_hidden(filepath):
+    """
+    Determines if a given file or directory is hidden.
+
+    Parameters
+    ----------
+    filepath : str
+        The path to a file or directory
+
+    Returns
+    -------
+    hidden : bool
+        Returns `True` if the file is hidden
+    """
+    name = os.path.basename(os.path.abspath(filepath))
+    if isinstance(name, bytes):
+        is_dotted = name.startswith(b'.')
+    else:
+        is_dotted = name.startswith('.')
+    return is_dotted or _has_hidden_attribute(filepath)
+
+
+def walk_skip_hidden(top, onerror=None, followlinks=False):
+    """
+    A wrapper for `os.walk` that skips hidden files and directories.
+
+    This function does not have the parameter ``topdown`` from
+    `os.walk`: the directories must always be recursed top-down when
+    using this function.
+
+    See also
+    --------
+    os.walk : For a description of the parameters
+    """
+    for root, dirs, files in os.walk(
+            top, topdown=True, onerror=onerror,
+            followlinks=followlinks):
+        # These lists must be updated in-place so os.walk will skip
+        # hidden directories
+        dirs[:] = [d for d in dirs if not is_path_hidden(d)]
+        files[:] = [f for f in files if not is_path_hidden(f)]
+        yield root, dirs, files
+
+
+class JsonCustomEncoder(json.JSONEncoder):
+    """Support for data types that JSON default encoder
+    does not do.
+
+    This includes:
+
+        * Numpy array or number
+        * Complex number
+        * Set
+        * Bytes
+        * astropy.UnitBase
+        * astropy.Quantity
+
+    Examples
+    --------
+    >>> import json
+    >>> import numpy as np
+    >>> from astropy.utils.misc import JsonCustomEncoder
+    >>> json.dumps(np.arange(3), cls=JsonCustomEncoder)
+    '[0, 1, 2]'
+
+    """
+
+    def default(self, obj):
+        from .. import units as u
+        import numpy as np
+        if isinstance(obj, u.Quantity):
+            return dict(value=obj.value, unit=obj.unit.to_string())
+        if isinstance(obj, (np.number, np.ndarray)):
+            return obj.tolist()
+        elif isinstance(obj, complex):
+            return [obj.real, obj.imag]
+        elif isinstance(obj, set):
+            return list(obj)
+        elif isinstance(obj, bytes):  # pragma: py3
+            return obj.decode()
+        elif isinstance(obj, (u.UnitBase, u.FunctionUnitBase)):
+            if obj == u.dimensionless_unscaled:
+                obj = 'dimensionless_unit'
+            else:
+                return obj.to_string()
+
+        return json.JSONEncoder.default(self, obj)
+
+
+def strip_accents(s):
+    """
+    Remove accents from a Unicode string.
+
+    This helps with matching "ångström" to "angstrom", for example.
+    """
+    return ''.join(
+        c for c in unicodedata.normalize('NFD', s)
+        if unicodedata.category(c) != 'Mn')
+
+
+def did_you_mean(s, candidates, n=3, cutoff=0.8, fix=None):
+    """
+    When a string isn't found in a set of candidates, we can be nice
+    to provide a list of alternatives in the exception.  This
+    convenience function helps to format that part of the exception.
+
+    Parameters
+    ----------
+    s : str
+
+    candidates : sequence of str or dict of str keys
+
+    n : int
+        The maximum number of results to include.  See
+        `difflib.get_close_matches`.
+
+    cutoff : float
+        In the range [0, 1]. Possibilities that don't score at least
+        that similar to word are ignored.  See
+        `difflib.get_close_matches`.
+
+    fix : callable
+        A callable to modify the results after matching.  It should
+        take a single string and return a sequence of strings
+        containing the fixed matches.
+
+    Returns
+    -------
+    message : str
+        Returns the string "Did you mean X, Y, or Z?", or the empty
+        string if no alternatives were found.
+    """
+    if isinstance(s, str):
+        s = strip_accents(s)
+    s_lower = s.lower()
+
+    # Create a mapping from the lower case name to all capitalization
+    # variants of that name.
+    candidates_lower = {}
+    for candidate in candidates:
+        candidate_lower = candidate.lower()
+        candidates_lower.setdefault(candidate_lower, [])
+        candidates_lower[candidate_lower].append(candidate)
+
+    # The heuristic here is to first try "singularizing" the word.  If
+    # that doesn't match anything use difflib to find close matches in
+    # original, lower and upper case.
+    if s_lower.endswith('s') and s_lower[:-1] in candidates_lower:
+        matches = [s_lower[:-1]]
+    else:
+        matches = difflib.get_close_matches(
+            s_lower, candidates_lower, n=n, cutoff=cutoff)
+
+    if len(matches):
+        capitalized_matches = set()
+        for match in matches:
+            capitalized_matches.update(candidates_lower[match])
+        matches = capitalized_matches
+
+        if fix is not None:
+            mapped_matches = []
+            for match in matches:
+                mapped_matches.extend(fix(match))
+            matches = mapped_matches
+
+        matches = list(set(matches))
+        matches = sorted(matches)
+
+        if len(matches) == 1:
+            matches = matches[0]
+        else:
+            matches = (', '.join(matches[:-1]) + ' or ' +
+                       matches[-1])
+        return 'Did you mean {0}?'.format(matches)
+
+    return ''
+
+
+class InheritDocstrings(type):
+    """
+    This metaclass makes methods of a class automatically have their
+    docstrings filled in from the methods they override in the base
+    class.
+
+    If the class uses multiple inheritance, the docstring will be
+    chosen from the first class in the bases list, in the same way as
+    methods are normally resolved in Python.  If this results in
+    selecting the wrong docstring, the docstring will need to be
+    explicitly included on the method.
+
+    For example::
+
+        >>> from astropy.utils.misc import InheritDocstrings
+        >>> class A(metaclass=InheritDocstrings):
+        ...     def wiggle(self):
+        ...         "Wiggle the thingamajig"
+        ...         pass
+        >>> class B(A):
+        ...     def wiggle(self):
+        ...         pass
+        >>> B.wiggle.__doc__
+        u'Wiggle the thingamajig'
+    """
+
+    def __init__(cls, name, bases, dct):
+        def is_public_member(key):
+            return (
+                (key.startswith('__') and key.endswith('__')
+                 and len(key) > 4) or
+                not key.startswith('_'))
+
+        for key, val in dct.items():
+            if (inspect.isfunction(val) and
+                is_public_member(key) and
+                val.__doc__ is None):
+                for base in cls.__mro__[1:]:
+                    super_method = getattr(base, key, None)
+                    if super_method is not None:
+                        val.__doc__ = super_method.__doc__
+                        break
+
+        super().__init__(name, bases, dct)
+
+
+class OrderedDescriptor(metaclass=abc.ABCMeta):
+    """
+    Base class for descriptors whose order in the class body should be
+    preserved.  Intended for use in concert with the
+    `OrderedDescriptorContainer` metaclass.
+
+    Subclasses of `OrderedDescriptor` must define a value for a class attribute
+    called ``_class_attribute_``.  This is the name of a class attribute on the
+    *container* class for these descriptors, which will be set to an
+    `~collections.OrderedDict` at class creation time.  This
+    `~collections.OrderedDict` will contain a mapping of all class attributes
+    that were assigned instances of the `OrderedDescriptor` subclass, to the
+    instances themselves.  See the documentation for
+    `OrderedDescriptorContainer` for a concrete example.
+
+    Optionally, subclasses of `OrderedDescriptor` may define a value for a
+    class attribute called ``_name_attribute_``.  This should be the name of
+    an attribute on instances of the subclass.  When specified, during
+    creation of a class containing these descriptors, the name attribute on
+    each instance will be set to the name of the class attribute it was
+    assigned to on the class.
+
+    .. note::
+
+        Although this class is intended for use with *descriptors* (i.e.
+        classes that define any of the ``__get__``, ``__set__``, or
+        ``__delete__`` magic methods), this base class is not itself a
+        descriptor, and technically this could be used for classes that are
+        not descriptors too.  However, use with descriptors is the original
+        intended purpose.
+    """
+
+    # This id increments for each OrderedDescriptor instance created, so they
+    # are always ordered in the order they were created.  Class bodies are
+    # guaranteed to be executed from top to bottom.  Not sure if this is
+    # thread-safe though.
+    _nextid = 1
+
+
+2025-12-05 23:05:42,304 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 6 =========================
+2025-12-05 23:05:47,634 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1,240p' /testbed/astropy/utils/tests/test_misc.py
+2025-12-05 23:05:47,953 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import json
+import os
+from datetime import datetime
+import locale
+
+import pytest
+import numpy as np
+
+from .. import data, misc
+
+
+def test_isiterable():
+    assert misc.isiterable(2) is False
+    assert misc.isiterable([2]) is True
+    assert misc.isiterable([1, 2, 3]) is True
+    assert misc.isiterable(np.array(2)) is False
+    assert misc.isiterable(np.array([1, 2, 3])) is True
+
+
+def test_signal_number_to_name_no_failure():
+    # Regression test for #5340: ensure signal_number_to_name throws no
+    # AttributeError (it used ".iteritems()" which was removed in Python3).
+    misc.signal_number_to_name(0)
+
+
+@pytest.mark.remote_data
+def test_api_lookup():
+    strurl = misc.find_api_page('astropy.utils.misc', 'dev', False, timeout=3)
+    objurl = misc.find_api_page(misc, 'dev', False, timeout=3)
+
+    assert strurl == objurl
+    assert strurl == 'http://devdocs.astropy.org/utils/index.html#module-astropy.utils.misc'
+
+
+def test_skip_hidden():
+    path = data._find_pkg_data_path('data')
+    for root, dirs, files in os.walk(path):
+        assert '.hidden_file.txt' in files
+        assert 'local.dat' in files
+        # break after the first level since the data dir contains some other
+        # subdirectories that don't have these files
+        break
+
+    for root, dirs, files in misc.walk_skip_hidden(path):
+        assert '.hidden_file.txt' not in files
+        assert 'local.dat' in files
+        break
+
+
+def test_JsonCustomEncoder():
+    from ... import units as u
+    assert json.dumps(np.arange(3), cls=misc.JsonCustomEncoder) == '[0, 1, 2]'
+    assert json.dumps(1+2j, cls=misc.JsonCustomEncoder) == '[1.0, 2.0]'
+    assert json.dumps(set([1, 2, 1]), cls=misc.JsonCustomEncoder) == '[1, 2]'
+    assert json.dumps(b'hello world \xc3\x85',
+                      cls=misc.JsonCustomEncoder) == '"hello world \\u00c5"'
+    assert json.dumps({1: 2},
+                      cls=misc.JsonCustomEncoder) == '{"1": 2}'  # default
+    assert json.dumps({1: u.m}, cls=misc.JsonCustomEncoder) == '{"1": "m"}'
+    # Quantities
+    tmp = json.dumps({'a': 5*u.cm}, cls=misc.JsonCustomEncoder)
+    newd = json.loads(tmp)
+    tmpd = {"a": {"unit": "cm", "value": 5.0}}
+    assert newd == tmpd
+    tmp2 = json.dumps({'a': np.arange(2)*u.cm}, cls=misc.JsonCustomEncoder)
+    newd = json.loads(tmp2)
+    tmpd = {"a": {"unit": "cm", "value": [0., 1.]}}
+    assert newd == tmpd
+    tmp3 = json.dumps({'a': np.arange(2)*u.erg/u.s}, cls=misc.JsonCustomEncoder)
+    newd = json.loads(tmp3)
+    tmpd = {"a": {"unit": "erg / s", "value": [0., 1.]}}
+    assert newd == tmpd
+
+
+def test_inherit_docstrings():
+    class Base(metaclass=misc.InheritDocstrings):
+        def __call__(self, *args):
+            "FOO"
+            pass
+
+    class Subclass(Base):
+        def __call__(self, *args):
+            pass
+
+    if Base.__call__.__doc__ is not None:
+        # TODO: Maybe if __doc__ is None this test should be skipped instead?
+        assert Subclass.__call__.__doc__ == "FOO"
+
+
+def test_set_locale():
+    # First, test if the required locales are available
+    current = locale.setlocale(locale.LC_ALL)
+    try:
+        locale.setlocale(locale.LC_ALL, str('en_US'))
+        locale.setlocale(locale.LC_ALL, str('de_DE'))
+    except locale.Error as e:
+        pytest.skip('Locale error: {}'.format(e))
+    finally:
+        locale.setlocale(locale.LC_ALL, current)
+
+    date = datetime(2000, 10, 1, 0, 0, 0)
+    day_mon = date.strftime('%a, %b')
+
+    with misc.set_locale('en_US'):
+        assert date.strftime('%a, %b') == 'Sun, Oct'
+
+    with misc.set_locale('de_DE'):
+        assert date.strftime('%a, %b') == 'So, Okt'
+
+    # Back to original
+    assert date.strftime('%a, %b') == day_mon
+
+    with misc.set_locale(current):
+        assert date.strftime('%a, %b') == day_mon
+
+
+def test_check_broadcast():
+    assert misc.check_broadcast((10, 1), (3,)) == (10, 3)
+    assert misc.check_broadcast((10, 1), (3,), (4, 1, 1, 3)) == (4, 1, 10, 3)
+    with pytest.raises(ValueError):
+        misc.check_broadcast((10, 2), (3,))
+
+    with pytest.raises(ValueError):
+        misc.check_broadcast((10, 1), (3,), (4, 1, 2, 3))
+
+
+def test_dtype_bytes_or_chars():
+    assert misc.dtype_bytes_or_chars(np.dtype(np.float64)) == 8
+    assert misc.dtype_bytes_or_chars(np.dtype(object)) is None
+    assert misc.dtype_bytes_or_chars(np.dtype(np.int32)) == 4
+    assert misc.dtype_bytes_or_chars(np.array(b'12345').dtype) == 5
+    assert misc.dtype_bytes_or_chars(np.array(u'12345').dtype) == 5
+
+2025-12-05 23:05:47,956 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 7 =========================
+2025-12-05 23:05:51,465 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+grep -R "property" -n /testbed/astropy/utils/tests || true
+2025-12-05 23:05:51,808 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+/testbed/astropy/utils/tests/test_decorators.py:10:                          sharedmethod, classproperty,
+/testbed/astropy/utils/tests/test_decorators.py:513:def test_classproperty_docstring():
+/testbed/astropy/utils/tests/test_decorators.py:518:    set __doc__ properly on instances of property subclasses.
+/testbed/astropy/utils/tests/test_decorators.py:523:        @classproperty
+/testbed/astropy/utils/tests/test_decorators.py:532:        # Use doc passed to classproperty constructor
+/testbed/astropy/utils/tests/test_decorators.py:535:        foo = classproperty(_get_foo, doc="The foo.")
+
+2025-12-05 23:05:51,813 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 8 =========================
+2025-12-05 23:05:53,739 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1,260p' /testbed/astropy/utils/tests/test_decorators.py
+2025-12-05 23:05:54,068 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import functools
+import inspect
+import pickle
+
+import pytest
+
+from ..decorators import (deprecated_attribute, deprecated, wraps,
+                          sharedmethod, classproperty,
+                          format_doc, deprecated_renamed_argument)
+from ..exceptions import AstropyDeprecationWarning, AstropyUserWarning
+from ...tests.helper import catch_warnings
+
+
+def test_wraps():
+    """
+    Tests the compatibility replacement for functools.wraps which supports
+    argument preservation across all supported Python versions.
+    """
+
+    def foo(a, b, c=1, d=2, e=3, **kwargs):
+        """A test function."""
+
+        return a, b, c, d, e, kwargs
+
+    @wraps(foo)
+    def bar(*args, **kwargs):
+        return ('test',) + foo(*args, **kwargs)
+
+    expected = ('test', 1, 2, 3, 4, 5, {'f': 6, 'g': 7})
+    assert bar(1, 2, 3, 4, 5, f=6, g=7) == expected
+    assert bar.__name__ == 'foo'
+
+    if foo.__doc__ is not None:
+        # May happen if using optimized opcode
+        assert bar.__doc__ == "A test function."
+
+    if hasattr(foo, '__qualname__'):
+        assert bar.__qualname__ == foo.__qualname__
+
+    argspec = inspect.getfullargspec(bar)
+    assert argspec.varkw == 'kwargs'
+
+    assert argspec.args == ['a', 'b', 'c', 'd', 'e']
+    assert argspec.defaults == (1, 2, 3)
+
+
+def test_wraps_exclude_names():
+    """
+    Test the optional ``exclude_names`` argument to the wraps decorator.
+    """
+
+    # This particular test demonstrates wrapping an instance method
+    # as a function and excluding the "self" argument:
+
+    class TestClass:
+        def method(self, a, b, c=1, d=2, **kwargs):
+            return (a, b, c, d, kwargs)
+
+    test = TestClass()
+
+    @wraps(test.method, exclude_args=('self',))
+    def func(*args, **kwargs):
+        return test.method(*args, **kwargs)
+
+    argspec = inspect.getfullargspec(func)
+    assert argspec.args == ['a', 'b', 'c', 'd']
+
+    assert func('a', 'b', e=3) == ('a', 'b', 1, 2, {'e': 3})
+
+
+def test_wraps_keep_orig_name():
+    """
+    Test that when __name__ is excluded from the ``assigned`` argument
+    to ``wrap`` that the function being wrapped keeps its original name.
+
+    Regression test for https://github.com/astropy/astropy/pull/4016
+    """
+
+    def foo():
+        pass
+
+    assigned = list(functools.WRAPPER_ASSIGNMENTS)
+    assigned.remove('__name__')
+
+    def bar():
+        pass
+
+    orig_bar = bar
+
+    bar = wraps(foo, assigned=assigned)(bar)
+
+    assert bar is not orig_bar
+    assert bar.__name__ == 'bar'
+
+
+def test_deprecated_attribute():
+    class DummyClass:
+        def __init__(self):
+            self._foo = 42
+
+        def set_private(self):
+            self._foo = 100
+
+        foo = deprecated_attribute('foo', '0.2')
+
+    dummy = DummyClass()
+
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        x = dummy.foo
+
+    assert len(w) == 1
+    assert str(w[0].message) == ("The foo attribute is deprecated and may be "
+                                 "removed in a future version.")
+
+    with catch_warnings() as w:
+        dummy.set_private()
+
+    assert len(w) == 0
+
+
+# This needs to be defined outside of the test function, because we
+# want to try to pickle it.
+@deprecated('100.0')
+class TA:
+    """
+    This is the class docstring.
+    """
+
+    def __init__(self):
+        """
+        This is the __init__ docstring
+        """
+        pass
+
+
+class TMeta(type):
+    metaclass_attr = 1
+
+
+@deprecated('100.0')
+class TB(metaclass=TMeta):
+    pass
+
+
+def test_deprecated_class():
+    orig_A = TA.__bases__[0]
+
+    # The only thing that should be different about the new class
+    # is __doc__, __init__, __bases__ and __subclasshook__.
+    # and __init_subclass__ for Python 3.6+.
+    for x in dir(orig_A):
+        if x not in ('__doc__', '__init__', '__bases__', '__dict__',
+                     '__subclasshook__', '__init_subclass__'):
+            assert getattr(TA, x) == getattr(orig_A, x)
+
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        TA()
+
+    assert len(w) == 1
+    if TA.__doc__ is not None:
+        assert 'function' not in TA.__doc__
+        assert 'deprecated' in TA.__doc__
+        assert 'function' not in TA.__init__.__doc__
+        assert 'deprecated' in TA.__init__.__doc__
+
+    # Make sure the object is picklable
+    pickle.dumps(TA)
+
+
+def test_deprecated_class_with_new_method():
+    """
+    Test that a class with __new__ method still works even if it accepts
+    additional arguments.
+    This previously failed because the deprecated decorator would wrap objects
+    __init__ which takes no arguments.
+    """
+    @deprecated('1.0')
+    class A:
+        def __new__(cls, a):
+            return super().__new__(cls)
+
+    # Creating an instance should work but raise a DeprecationWarning
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        A(1)
+    assert len(w) == 1
+
+    @deprecated('1.0')
+    class B:
+        def __new__(cls, a):
+            return super().__new__(cls)
+
+        def __init__(self, a):
+            pass
+
+    # Creating an instance should work but raise a DeprecationWarning
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        B(1)
+    assert len(w) == 1
+
+
+def test_deprecated_class_with_super():
+    """
+    Regression test for an issue where classes that used `super()` in their
+    ``__init__`` did not actually call the correct class's ``__init__`` in the
+    MRO.
+    """
+
+    @deprecated('100.0')
+    class TB:
+        def __init__(self, a, b):
+            super().__init__()
+
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        TB(1, 2)
+
+    assert len(w) == 1
+    if TB.__doc__ is not None:
+        assert 'function' not in TB.__doc__
+        assert 'deprecated' in TB.__doc__
+        assert 'function' not in TB.__init__.__doc__
+        assert 'deprecated' in TB.__init__.__doc__
+
+
+def test_deprecated_class_with_custom_metaclass():
+    """
+    Regression test for an issue where deprecating a class with a metaclass
+    other than type did not restore the metaclass properly.
+    """
+
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        TB()
+
+    assert len(w) == 1
+    assert type(TB) is TMeta
+    assert TB.metaclass_attr == 1
+
+
+def test_deprecated_static_and_classmethod():
+    """
+    Regression test for issue introduced by
+    https://github.com/astropy/astropy/pull/2811 and mentioned also here:
+    https://github.com/astropy/astropy/pull/2580#issuecomment-51049969
+    where it appears that deprecated staticmethods didn't work on Python 2.6.
+    """
+
+    class A:
+        """Docstring"""
+
+        @deprecated('1.0')
+        @staticmethod
+        def B():
+            pass
+
+        @deprecated('1.0')
+        @classmethod
+        def C(cls):
+            pass
+
+
+2025-12-05 23:05:54,072 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 9 =========================
+2025-12-05 23:05:55,492 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '260,600p' /testbed/astropy/utils/tests/test_decorators.py
+2025-12-05 23:05:55,812 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        A.B()
+
+    assert len(w) == 1
+    if A.__doc__ is not None:
+        assert 'deprecated' in A.B.__doc__
+
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        A.C()
+
+    assert len(w) == 1
+    if A.__doc__ is not None:
+        assert 'deprecated' in A.C.__doc__
+
+
+def test_deprecated_argument():
+    # Tests the decorator with function, method, staticmethod and classmethod.
+
+    class Test:
+
+        @classmethod
+        @deprecated_renamed_argument('clobber', 'overwrite', '1.3')
+        def test1(cls, overwrite):
+            return overwrite
+
+        @staticmethod
+        @deprecated_renamed_argument('clobber', 'overwrite', '1.3')
+        def test2(overwrite):
+            return overwrite
+
+        @deprecated_renamed_argument('clobber', 'overwrite', '1.3')
+        def test3(self, overwrite):
+            return overwrite
+
+    @deprecated_renamed_argument('clobber', 'overwrite', '1.3', relax=False)
+    def test1(overwrite):
+        return overwrite
+
+    for method in [Test().test1, Test().test2, Test().test3, test1]:
+        # As positional argument only
+        assert method(1) == 1
+
+        # As new keyword argument
+        assert method(overwrite=1) == 1
+
+        # Using the deprecated name
+        with catch_warnings(AstropyDeprecationWarning) as w:
+            assert method(clobber=1) == 1
+            assert len(w) == 1
+            assert '1.3' in str(w[0].message)
+            assert 'test_decorators.py' in str(w[0].filename)
+
+        # Using both. Both keyword
+        with pytest.raises(TypeError):
+            method(clobber=2, overwrite=1)
+        # One positional, one keyword
+        with pytest.raises(TypeError):
+            method(1, clobber=2)
+
+
+def test_deprecated_argument_in_kwargs():
+    # To rename an argument that is consumed by "kwargs" the "arg_in_kwargs"
+    # parameter is used.
+    @deprecated_renamed_argument('clobber', 'overwrite', '1.3',
+                                 arg_in_kwargs=True)
+    def test(**kwargs):
+        return kwargs['overwrite']
+
+    # As positional argument only
+    with pytest.raises(TypeError):
+        test(1)
+
+    # As new keyword argument
+    assert test(overwrite=1) == 1
+
+    # Using the deprecated name
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        assert test(clobber=1) == 1
+        assert len(w) == 1
+        assert '1.3' in str(w[0].message)
+        assert 'test_decorators.py' in str(w[0].filename)
+
+    # Using both. Both keyword
+    with pytest.raises(TypeError):
+        test(clobber=2, overwrite=1)
+    # One positional, one keyword
+    with pytest.raises(TypeError):
+        test(1, clobber=2)
+
+
+def test_deprecated_argument_relaxed():
+    # Relax turns the TypeError if both old and new keyword are used into
+    # a warning.
+    @deprecated_renamed_argument('clobber', 'overwrite', '1.3', relax=True)
+    def test(overwrite):
+        return overwrite
+
+    # As positional argument only
+    assert test(1) == 1
+
+    # As new keyword argument
+    assert test(overwrite=1) == 1
+
+    # Using the deprecated name
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        assert test(clobber=1) == 1
+        assert len(w) == 1
+        assert '1.3' in str(w[0].message)
+
+    # Using both. Both keyword
+    with catch_warnings(AstropyUserWarning) as w:
+        assert test(clobber=2, overwrite=1) == 1
+        assert len(w) == 1
+
+    # One positional, one keyword
+    with catch_warnings(AstropyUserWarning) as w:
+        assert test(1, clobber=2) == 1
+        assert len(w) == 1
+
+
+def test_deprecated_argument_pending():
+    # Relax turns the TypeError if both old and new keyword are used into
+    # a warning.
+    @deprecated_renamed_argument('clobber', 'overwrite', '1.3', pending=True)
+    def test(overwrite):
+        return overwrite
+
+    # As positional argument only
+    assert test(1) == 1
+
+    # As new keyword argument
+    assert test(overwrite=1) == 1
+
+    # Using the deprecated name
+    with catch_warnings(AstropyUserWarning, AstropyDeprecationWarning) as w:
+        assert test(clobber=1) == 1
+        assert len(w) == 0
+
+    # Using both. Both keyword
+    with catch_warnings(AstropyUserWarning, AstropyDeprecationWarning) as w:
+        assert test(clobber=2, overwrite=1) == 1
+        assert len(w) == 0
+
+    # One positional, one keyword
+    with catch_warnings(AstropyUserWarning, AstropyDeprecationWarning) as w:
+        assert test(1, clobber=2) == 1
+        assert len(w) == 0
+
+
+def test_deprecated_argument_multi_deprecation():
+    @deprecated_renamed_argument(['x', 'y', 'z'], ['a', 'b', 'c'],
+                                 [1.3, 1.2, 1.3], relax=True)
+    def test(a, b, c):
+        return a, b, c
+
+    with catch_warnings(AstropyDeprecationWarning) as w:
+        assert test(x=1, y=2, z=3) == (1, 2, 3)
+        assert len(w) == 3
+
+    # Make sure relax is valid for all arguments
+    with catch_warnings(AstropyUserWarning) as w:
+        assert test(x=1, y=2, z=3, b=3) == (1, 3, 3)
+        assert len(w) == 1
+
+    with catch_warnings(AstropyUserWarning) as w:
+        assert test(x=1, y=2, z=3, a=3) == (3, 2, 3)
+        assert len(w) == 1
+
+    with catch_warnings(AstropyUserWarning) as w:
+        assert test(x=1, y=2, z=3, c=5) == (1, 2, 5)
+        assert len(w) == 1
+
+
+def test_deprecated_argument_multi_deprecation_2():
+    @deprecated_renamed_argument(['x', 'y', 'z'], ['a', 'b', 'c'],
+                                 [1.3, 1.2, 1.3], relax=[True, True, False])
+    def test(a, b, c):
+        return a, b, c
+
+    with catch_warnings(AstropyUserWarning) as w:
+        assert test(x=1, y=2, z=3, b=3) == (1, 3, 3)
+        assert len(w) == 1
+
+    with catch_warnings(AstropyUserWarning) as w:
+        assert test(x=1, y=2, z=3, a=3) == (3, 2, 3)
+        assert len(w) == 1
+
+    with pytest.raises(TypeError):
+        assert test(x=1, y=2, z=3, c=5) == (1, 2, 5)
+
+
+def test_deprecated_argument_not_allowed_use():
+    # If the argument is supposed to be inside the kwargs one needs to set the
+    # arg_in_kwargs parameter. Without it it raises a TypeError.
+    with pytest.raises(TypeError):
+        @deprecated_renamed_argument('clobber', 'overwrite', '1.3')
+        def test1(**kwargs):
+            return kwargs['overwrite']
+
+    # Cannot replace "*args".
+    with pytest.raises(TypeError):
+        @deprecated_renamed_argument('overwrite', 'args', '1.3')
+        def test2(*args):
+            return args
+
+    # Cannot replace "**kwargs".
+    with pytest.raises(TypeError):
+        @deprecated_renamed_argument('overwrite', 'kwargs', '1.3')
+        def test3(**kwargs):
+            return kwargs
+
+
+def test_sharedmethod_reuse_on_subclasses():
+    """
+    Regression test for an issue where sharedmethod would bind to one class
+    for all time, causing the same method not to work properly on other
+    subclasses of that class.
+
+    It has the same problem when the same sharedmethod is called on different
+    instances of some class as well.
+    """
+
+    class AMeta(type):
+        def foo(cls):
+            return cls.x
+
+    class A:
+        x = 3
+
+        def __init__(self, x):
+            self.x = x
+
+        @sharedmethod
+        def foo(self):
+            return self.x
+
+    a1 = A(1)
+    a2 = A(2)
+
+    assert a1.foo() == 1
+    assert a2.foo() == 2
+
+    # Similar test now, but for multiple subclasses using the same sharedmethod
+    # as a classmethod
+    assert A.foo() == 3
+
+    class B(A):
+        x = 5
+
+    assert B.foo() == 5
+
+
+def test_classproperty_docstring():
+    """
+    Tests that the docstring is set correctly on classproperties.
+
+    This failed previously due to a bug in Python that didn't always
+    set __doc__ properly on instances of property subclasses.
+    """
+
+    class A:
+        # Inherits docstring from getter
+        @classproperty
+        def foo(cls):
+            """The foo."""
+
+            return 1
+
+    assert A.__dict__['foo'].__doc__ == "The foo."
+
+    class B:
+        # Use doc passed to classproperty constructor
+        def _get_foo(cls): return 1
+
+        foo = classproperty(_get_foo, doc="The foo.")
+
+    assert B.__dict__['foo'].__doc__ == "The foo."
+
+
+def test_format_doc_stringInput_simple():
+    # Simple tests with string input
+
+    docstring_fail = ''
+
+    # Raises an valueerror if input is empty
+    with pytest.raises(ValueError):
+        @format_doc(docstring_fail)
+        def testfunc_fail():
+            pass
+
+    docstring = 'test'
+
+    # A first test that replaces an empty docstring
+    @format_doc(docstring)
+    def testfunc_1():
+        pass
+    assert inspect.getdoc(testfunc_1) == docstring
+
+    # Test that it replaces an existing docstring
+    @format_doc(docstring)
+    def testfunc_2():
+        '''not test'''
+        pass
+    assert inspect.getdoc(testfunc_2) == docstring
+
+
+def test_format_doc_stringInput_format():
+    # Tests with string input and formatting
+
+    docstring = 'yes {0} no {opt}'
+
+    # Raises an indexerror if not given the formatted args and kwargs
+    with pytest.raises(IndexError):
+        @format_doc(docstring)
+        def testfunc1():
+            pass
+
+    # Test that the formatting is done right
+    @format_doc(docstring, '/', opt='= life')
+    def testfunc2():
+        pass
+    assert inspect.getdoc(testfunc2) == 'yes / no = life'
+
+    # Test that we can include the original docstring
+
+    docstring2 = 'yes {0} no {__doc__}'
+
+    @format_doc(docstring2, '/')
+    def testfunc3():
+        '''= 2 / 2 * life'''
+        pass
+    assert inspect.getdoc(testfunc3) == 'yes / no = 2 / 2 * life'
+
+
+def test_format_doc_objectInput_simple():
+    # Simple tests with object input
+
+    def docstring_fail():
+        pass
+
+
+2025-12-05 23:05:55,849 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 10 =========================
+2025-12-05 23:06:21,400 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed/astropy/utils/misc.py --file_text '' --view_range 480 540 --old_str '' --new_str '' --insert_line 0
+2025-12-05 23:06:21,775 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/astropy/utils/misc.py:
+   480	            for match in matches:
+   481	                mapped_matches.extend(fix(match))
+   482	            matches = mapped_matches
+   483	
+   484	        matches = list(set(matches))
+   485	        matches = sorted(matches)
+   486	
+   487	        if len(matches) == 1:
+   488	            matches = matches[0]
+   489	        else:
+   490	            matches = (', '.join(matches[:-1]) + ' or ' +
+   491	                       matches[-1])
+   492	        return 'Did you mean {0}?'.format(matches)
+   493	
+   494	    return ''
+   495	
+   496	
+   497	class InheritDocstrings(type):
+   498	    """
+   499	    This metaclass makes methods of a class automatically have their
+   500	    docstrings filled in from the methods they override in the base
+   501	    class.
+   502	
+   503	    If the class uses multiple inheritance, the docstring will be
+   504	    chosen from the first class in the bases list, in the same way as
+   505	    methods are normally resolved in Python.  If this results in
+   506	    selecting the wrong docstring, the docstring will need to be
+   507	    explicitly included on the method.
+   508	
+   509	    For example::
+   510	
+   511	        >>> from astropy.utils.misc import InheritDocstrings
+   512	        >>> class A(metaclass=InheritDocstrings):
+   513	        ...     def wiggle(self):
+   514	        ...         "Wiggle the thingamajig"
+   515	        ...         pass
+   516	        >>> class B(A):
+   517	        ...     def wiggle(self):
+   518	        ...         pass
+   519	        >>> B.wiggle.__doc__
+   520	        u'Wiggle the thingamajig'
+   521	    """
+   522	
+   523	    def __init__(cls, name, bases, dct):
+   524	        def is_public_member(key):
+   525	            return (
+   526	                (key.startswith('__') and key.endswith('__')
+   527	                 and len(key) > 4) or
+   528	                not key.startswith('_'))
+   529	
+   530	        for key, val in dct.items():
+   531	            if (inspect.isfunction(val) and
+   532	                is_public_member(key) and
+   533	                val.__doc__ is None):
+   534	                for base in cls.__mro__[1:]:
+   535	                    super_method = getattr(base, key, None)
+   536	                    if super_method is not None:
+   537	                        val.__doc__ = super_method.__doc__
+   538	                        break
+   539	
+   540	        super().__init__(name, bases, dct)
+
+
+2025-12-05 23:06:21,797 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 11 =========================
+2025-12-05 23:06:30,628 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '1,320p' /testbed/astropy/utils/decorators.py
+2025-12-05 23:06:30,907 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+# -*- coding: utf-8 -*-
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""Sundry function and class decorators."""
+
+
+
+import functools
+import inspect
+import textwrap
+import types
+import warnings
+from inspect import signature
+
+from .codegen import make_function_with_signature
+from .exceptions import (AstropyDeprecationWarning, AstropyUserWarning,
+                         AstropyPendingDeprecationWarning)
+
+
+__all__ = ['classproperty', 'deprecated', 'deprecated_attribute',
+           'deprecated_renamed_argument', 'format_doc',
+           'lazyproperty', 'sharedmethod', 'wraps']
+
+
+def deprecated(since, message='', name='', alternative='', pending=False,
+               obj_type=None):
+    """
+    Used to mark a function or class as deprecated.
+
+    To mark an attribute as deprecated, use `deprecated_attribute`.
+
+    Parameters
+    ------------
+    since : str
+        The release at which this API became deprecated.  This is
+        required.
+
+    message : str, optional
+        Override the default deprecation message.  The format
+        specifier ``func`` may be used for the name of the function,
+        and ``alternative`` may be used in the deprecation message
+        to insert the name of an alternative to the deprecated
+        function. ``obj_type`` may be used to insert a friendly name
+        for the type of object being deprecated.
+
+    name : str, optional
+        The name of the deprecated function or class; if not provided
+        the name is automatically determined from the passed in
+        function or class, though this is useful in the case of
+        renamed functions, where the new function is just assigned to
+        the name of the deprecated function.  For example::
+
+            def new_function():
+                ...
+            oldFunction = new_function
+
+    alternative : str, optional
+        An alternative function or class name that the user may use in
+        place of the deprecated object.  The deprecation warning will
+        tell the user about this alternative if provided.
+
+    pending : bool, optional
+        If True, uses a AstropyPendingDeprecationWarning instead of a
+        AstropyDeprecationWarning.
+
+    obj_type : str, optional
+        The type of this object, if the automatically determined one
+        needs to be overridden.
+    """
+
+    method_types = (classmethod, staticmethod, types.MethodType)
+
+    def deprecate_doc(old_doc, message):
+        """
+        Returns a given docstring with a deprecation message prepended
+        to it.
+        """
+        if not old_doc:
+            old_doc = ''
+        old_doc = textwrap.dedent(old_doc).strip('\n')
+        new_doc = (('\n.. deprecated:: {since}'
+                    '\n    {message}\n\n'.format(
+                    **{'since': since, 'message': message.strip()})) + old_doc)
+        if not old_doc:
+            # This is to prevent a spurious 'unexpected unindent' warning from
+            # docutils when the original docstring was blank.
+            new_doc += r'\ '
+        return new_doc
+
+    def get_function(func):
+        """
+        Given a function or classmethod (or other function wrapper type), get
+        the function object.
+        """
+        if isinstance(func, method_types):
+            func = func.__func__
+        return func
+
+    def deprecate_function(func, message):
+        """
+        Returns a wrapped function that displays an
+        ``AstropyDeprecationWarning`` when it is called.
+        """
+
+        if isinstance(func, method_types):
+            func_wrapper = type(func)
+        else:
+            func_wrapper = lambda f: f
+
+        func = get_function(func)
+
+        def deprecated_func(*args, **kwargs):
+            if pending:
+                category = AstropyPendingDeprecationWarning
+            else:
+                category = AstropyDeprecationWarning
+
+            warnings.warn(message, category, stacklevel=2)
+
+            return func(*args, **kwargs)
+
+        # If this is an extension function, we can't call
+        # functools.wraps on it, but we normally don't care.
+        # This crazy way to get the type of a wrapper descriptor is
+        # straight out of the Python 3.3 inspect module docs.
+        if type(func) is not type(str.__dict__['__add__']):  # nopep8
+            deprecated_func = functools.wraps(func)(deprecated_func)
+
+        deprecated_func.__doc__ = deprecate_doc(
+            deprecated_func.__doc__, message)
+
+        return func_wrapper(deprecated_func)
+
+    def deprecate_class(cls, message):
+        """
+        Update the docstring and wrap the ``__init__`` in-place (or ``__new__``
+        if the class or any of the bases overrides ``__new__``) so it will give
+        a deprecation warning when an instance is created.
+
+        This won't work for extension classes because these can't be modified
+        in-place and the alternatives don't work in the general case:
+
+        - Using a new class that looks and behaves like the original doesn't
+          work because the __new__ method of extension types usually makes sure
+          that it's the same class or a subclass.
+        - Subclassing the class and return the subclass can lead to problems
+          with pickle and will look weird in the Sphinx docs.
+        """
+        cls.__doc__ = deprecate_doc(cls.__doc__, message)
+        if cls.__new__ is object.__new__:
+            cls.__init__ = deprecate_function(get_function(cls.__init__), message)
+        else:
+            cls.__new__ = deprecate_function(get_function(cls.__new__), message)
+        return cls
+
+    def deprecate(obj, message=message, name=name, alternative=alternative,
+                  pending=pending):
+        if obj_type is None:
+            if isinstance(obj, type):
+                obj_type_name = 'class'
+            elif inspect.isfunction(obj):
+                obj_type_name = 'function'
+            elif inspect.ismethod(obj) or isinstance(obj, method_types):
+                obj_type_name = 'method'
+            else:
+                obj_type_name = 'object'
+        else:
+            obj_type_name = obj_type
+
+        if not name:
+            name = get_function(obj).__name__
+
+        altmessage = ''
+        if not message or type(message) is type(deprecate):
+            if pending:
+                message = ('The {func} {obj_type} will be deprecated in a '
+                           'future version.')
+            else:
+                message = ('The {func} {obj_type} is deprecated and may '
+                           'be removed in a future version.')
+            if alternative:
+                altmessage = '\n        Use {} instead.'.format(alternative)
+
+        message = ((message.format(**{
+            'func': name,
+            'name': name,
+            'alternative': alternative,
+            'obj_type': obj_type_name})) +
+            altmessage)
+
+        if isinstance(obj, type):
+            return deprecate_class(obj, message)
+        else:
+            return deprecate_function(obj, message)
+
+    if type(message) is type(deprecate):
+        return deprecate(message)
+
+    return deprecate
+
+
+def deprecated_attribute(name, since, message=None, alternative=None,
+                         pending=False):
+    """
+    Used to mark a public attribute as deprecated.  This creates a
+    property that will warn when the given attribute name is accessed.
+    To prevent the warning (i.e. for internal code), use the private
+    name for the attribute by prepending an underscore
+    (i.e. ``self._name``).
+
+    Parameters
+    ----------
+    name : str
+        The name of the deprecated attribute.
+
+    since : str
+        The release at which this API became deprecated.  This is
+        required.
+
+    message : str, optional
+        Override the default deprecation message.  The format
+        specifier ``name`` may be used for the name of the attribute,
+        and ``alternative`` may be used in the deprecation message
+        to insert the name of an alternative to the deprecated
+        function.
+
+    alternative : str, optional
+        An alternative attribute that the user may use in place of the
+        deprecated attribute.  The deprecation warning will tell the
+        user about this alternative if provided.
+
+    pending : bool, optional
+        If True, uses a AstropyPendingDeprecationWarning instead of a
+        AstropyDeprecationWarning.
+
+    Examples
+    --------
+
+    ::
+
+        class MyClass:
+            # Mark the old_name as deprecated
+            old_name = misc.deprecated_attribute('old_name', '0.1')
+
+            def method(self):
+                self._old_name = 42
+    """
+    private_name = '_' + name
+
+    @deprecated(since, name=name, obj_type='attribute')
+    def get(self):
+        return getattr(self, private_name)
+
+    @deprecated(since, name=name, obj_type='attribute')
+    def set(self, val):
+        setattr(self, private_name, val)
+
+    @deprecated(since, name=name, obj_type='attribute')
+    def delete(self):
+        delattr(self, private_name)
+
+    return property(get, set, delete)
+
+
+def deprecated_renamed_argument(old_name, new_name, since,
+                                arg_in_kwargs=False, relax=False,
+                                pending=False):
+    """Deprecate a _renamed_ function argument.
+
+    The decorator assumes that the argument with the ``old_name`` was removed
+    from the function signature and the ``new_name`` replaced it at the
+    **same position** in the signature.  If the ``old_name`` argument is
+    given when calling the decorated function the decorator will catch it and
+    issue a deprecation warning and pass it on as ``new_name`` argument.
+
+    Parameters
+    ----------
+    old_name : str or list/tuple thereof
+        The old name of the argument.
+
+    new_name : str or list/tuple thereof
+        The new name of the argument.
+
+    since : str or number or list/tuple thereof
+        The release at which the old argument became deprecated.
+
+    arg_in_kwargs : bool or list/tuple thereof, optional
+        If the argument is not a named argument (for example it
+        was meant to be consumed by ``**kwargs``) set this to
+        ``True``.  Otherwise the decorator will throw an Exception
+        if the ``new_name`` cannot be found in the signature of
+        the decorated function.
+        Default is ``False``.
+
+    relax : bool or list/tuple thereof, optional
+        If ``False`` a ``TypeError`` is raised if both ``new_name`` and
+        ``old_name`` are given.  If ``True`` the value for ``new_name`` is used
+        and a Warning is issued.
+        Default is ``False``.
+
+    pending : bool or list/tuple thereof, optional
+        If ``True`` this will hide the deprecation warning and ignore the
+        corresponding ``relax`` parameter value.
+        Default is ``False``.
+
+    Raises
+    ------
+    TypeError
+        If the new argument name cannot be found in the function
+        signature and arg_in_kwargs was False or if it is used to
+        deprecate the name of the ``*args``-, ``**kwargs``-like arguments.
+        At runtime such an Error is raised if both the new_name
+        and old_name were specified when calling the function and
+        "relax=False".
+
+    Notes
+    -----
+    The decorator should be applied to a function where the **name**
+    of an argument was changed but it applies the same logic.
+
+    .. warning::
+
+2025-12-05 23:06:30,935 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 12 =========================
+2025-12-05 23:06:37,406 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+grep -R "InheritDocstrings" -n /testbed || true
+2025-12-05 23:06:37,956 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+grep: /testbed/.git/objects/pack/pack-5bd956a55974ad51e05a90555555f105be76d3b7.pack: binary file matches
+/testbed/astropy/coordinates/representation.py:24:from ..utils.misc import InheritDocstrings
+/testbed/astropy/coordinates/representation.py:427:class MetaBaseRepresentation(InheritDocstrings, abc.ABCMeta):
+/testbed/astropy/coordinates/representation.py:1934:class MetaBaseDifferential(InheritDocstrings, abc.ABCMeta):
+grep: /testbed/astropy/constants/__pycache__/constant.cpython-36.pyc: binary file matches
+/testbed/astropy/constants/constant.py:12:from ..utils.misc import InheritDocstrings
+/testbed/astropy/constants/constant.py:17:class ConstantMeta(InheritDocstrings):
+/testbed/astropy/io/votable/tree.py:24:from ...utils.misc import InheritDocstrings
+/testbed/astropy/io/votable/tree.py:406:class Element(metaclass=InheritDocstrings):
+grep: /testbed/astropy/units/__pycache__/core.cpython-36.pyc: binary file matches
+grep: /testbed/astropy/units/__pycache__/quantity.cpython-36.pyc: binary file matches
+/testbed/astropy/units/quantity.py:26:from ..utils.misc import isiterable, InheritDocstrings
+/testbed/astropy/units/quantity.py:200:class Quantity(np.ndarray, metaclass=InheritDocstrings):
+grep: /testbed/astropy/units/format/__pycache__/base.cpython-36.pyc: binary file matches
+/testbed/astropy/units/format/base.py:2:from ...utils.misc import InheritDocstrings
+/testbed/astropy/units/format/base.py:5:class _FormatterMeta(InheritDocstrings):
+/testbed/astropy/units/core.py:18:from ..utils.misc import isiterable, InheritDocstrings
+/testbed/astropy/units/core.py:486:class UnitBase(metaclass=InheritDocstrings):
+/testbed/astropy/units/core.py:1730:class _UnitMetaClass(InheritDocstrings):
+grep: /testbed/astropy/config/__pycache__/configuration.cpython-36.pyc: binary file matches
+/testbed/astropy/config/configuration.py:23:from ..utils.misc import InheritDocstrings
+/testbed/astropy/config/configuration.py:160:class ConfigItem(metaclass=InheritDocstrings):
+/testbed/astropy/utils/misc.py:33:           'JsonCustomEncoder', 'indent', 'InheritDocstrings',
+/testbed/astropy/utils/misc.py:497:class InheritDocstrings(type):
+/testbed/astropy/utils/misc.py:511:        >>> from astropy.utils.misc import InheritDocstrings
+/testbed/astropy/utils/misc.py:512:        >>> class A(metaclass=InheritDocstrings):
+grep: /testbed/astropy/utils/__pycache__/misc.cpython-36.pyc: binary file matches
+/testbed/astropy/utils/tests/test_misc.py:78:    class Base(metaclass=misc.InheritDocstrings):
+/testbed/astropy/modeling/core.py:39:                     InheritDocstrings, OrderedDescriptorContainer,
+/testbed/astropy/modeling/core.py:78:class _ModelMeta(OrderedDescriptorContainer, InheritDocstrings, abc.ABCMeta):
+/testbed/astropy/visualization/interval.py:12:from ..utils.misc import InheritDocstrings
+/testbed/astropy/visualization/interval.py:21:class BaseInterval(BaseTransform, metaclass=InheritDocstrings):
+/testbed/astropy/visualization/stretch.py:11:from ..utils.misc import InheritDocstrings
+/testbed/astropy/visualization/stretch.py:47:class BaseStretch(BaseTransform, metaclass=InheritDocstrings):
+
+2025-12-05 23:06:37,982 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 13 =========================
+2025-12-05 23:06:41,898 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+grep -n "InheritDocstrings" -R /testbed | sed -n '1,200p'
+2025-12-05 23:06:42,444 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+grep: /testbed/.git/objects/pack/pack-5bd956a55974ad51e05a90555555f105be76d3b7.pack: binary file matches
+grep: /testbed/astropy/constants/__pycache__/constant.cpython-36.pyc: binary file matches
+/testbed/astropy/coordinates/representation.py:24:from ..utils.misc import InheritDocstrings
+/testbed/astropy/coordinates/representation.py:427:class MetaBaseRepresentation(InheritDocstrings, abc.ABCMeta):
+/testbed/astropy/coordinates/representation.py:1934:class MetaBaseDifferential(InheritDocstrings, abc.ABCMeta):
+grep: /testbed/astropy/units/__pycache__/core.cpython-36.pyc: binary file matches
+/testbed/astropy/constants/constant.py:12:from ..utils.misc import InheritDocstrings
+/testbed/astropy/constants/constant.py:17:class ConstantMeta(InheritDocstrings):
+/testbed/astropy/io/votable/tree.py:24:from ...utils.misc import InheritDocstrings
+/testbed/astropy/io/votable/tree.py:406:class Element(metaclass=InheritDocstrings):
+grep: /testbed/astropy/units/__pycache__/quantity.cpython-36.pyc: binary file matches
+grep: /testbed/astropy/units/format/__pycache__/base.cpython-36.pyc: binary file matches
+/testbed/astropy/units/quantity.py:26:from ..utils.misc import isiterable, InheritDocstrings
+/testbed/astropy/units/quantity.py:200:class Quantity(np.ndarray, metaclass=InheritDocstrings):
+grep: /testbed/astropy/config/__pycache__/configuration.cpython-36.pyc: binary file matches
+/testbed/astropy/units/format/base.py:2:from ...utils.misc import InheritDocstrings
+/testbed/astropy/units/format/base.py:5:class _FormatterMeta(InheritDocstrings):
+/testbed/astropy/units/core.py:18:from ..utils.misc import isiterable, InheritDocstrings
+/testbed/astropy/units/core.py:486:class UnitBase(metaclass=InheritDocstrings):
+/testbed/astropy/units/core.py:1730:class _UnitMetaClass(InheritDocstrings):
+grep: /testbed/astropy/utils/__pycache__/misc.cpython-36.pyc: binary file matches
+/testbed/astropy/config/configuration.py:23:from ..utils.misc import InheritDocstrings
+/testbed/astropy/config/configuration.py:160:class ConfigItem(metaclass=InheritDocstrings):
+/testbed/astropy/utils/misc.py:33:           'JsonCustomEncoder', 'indent', 'InheritDocstrings',
+/testbed/astropy/utils/misc.py:497:class InheritDocstrings(type):
+/testbed/astropy/utils/misc.py:511:        >>> from astropy.utils.misc import InheritDocstrings
+/testbed/astropy/utils/misc.py:512:        >>> class A(metaclass=InheritDocstrings):
+/testbed/astropy/utils/tests/test_misc.py:78:    class Base(metaclass=misc.InheritDocstrings):
+/testbed/astropy/modeling/core.py:39:                     InheritDocstrings, OrderedDescriptorContainer,
+/testbed/astropy/modeling/core.py:78:class _ModelMeta(OrderedDescriptorContainer, InheritDocstrings, abc.ABCMeta):
+/testbed/astropy/visualization/interval.py:12:from ..utils.misc import InheritDocstrings
+/testbed/astropy/visualization/interval.py:21:class BaseInterval(BaseTransform, metaclass=InheritDocstrings):
+/testbed/astropy/visualization/stretch.py:11:from ..utils.misc import InheritDocstrings
+/testbed/astropy/visualization/stretch.py:47:class BaseStretch(BaseTransform, metaclass=InheritDocstrings):
+
+2025-12-05 23:06:42,453 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 14 =========================
+2025-12-05 23:07:15,917 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor str_replace /testbed/astropy/utils/misc.py --file_text '' --view_range  --old_str '        for key, val in dct.items():
+            if (inspect.isfunction(val) and
+                is_public_member(key) and
+                val.__doc__ is None):
+                for base in cls.__mro__[1:]:
+                    super_method = getattr(base, key, None)
+                    if super_method is not None:
+                        val.__doc__ = super_method.__doc__
+                        break
+
+        super().__init__(name, bases, dct)
+' --new_str '        for key, val in dct.items():
+            # We want to support not only plain functions but also
+            # classmethod, staticmethod and property descriptors which
+            # don'"'"'t pass inspect.isfunction.  Only consider public
+            # members and those with no docstring already.
+            if not is_public_member(key):
+                continue
+            # Get the docstring (if any) on the object in the class dict.
+            current_doc = getattr(val, '"'"'__doc__'"'"', None)
+            if current_doc is not None:
+                continue
+
+            # Determine what kind of attribute this is so we know where to
+            # set the docstring.
+            if inspect.isfunction(val):
+                target_type = '"'"'function'"'"'
+            elif isinstance(val, classmethod):
+                target_type = '"'"'classmethod'"'"'
+            elif isinstance(val, staticmethod):
+                target_type = '"'"'staticmethod'"'"'
+            elif isinstance(val, property):
+                target_type = '"'"'property'"'"'
+            else:
+                # Not a type we know how to handle
+                continue
+
+            for base in cls.__mro__[1:]:
+                super_method = getattr(base, key, None)
+                if super_method is None:
+                    continue
+
+                # Pull out the docstring from the super object.  For
+                # descriptors like classmethod/staticmethod/property the
+                # __doc__ attribute will generally provide what we need.
+                super_doc = getattr(super_method, '"'"'__doc__'"'"', None)
+                if super_doc is None:
+                    # If the super attribute is a descriptor, try to
+                    # get the underlying function'"'"'s docstring.
+                    if isinstance(super_method, (classmethod, staticmethod)):
+                        super_doc = getattr(super_method, '"'"'__func__'"'"', None)
+                        if super_doc is not None:
+                            super_doc = getattr(super_doc, '"'"'__doc__'"'"', None)
+                    elif isinstance(super_method, property):
+                        super_doc = getattr(super_method, '"'"'__doc__'"'"', None)
+
+                if super_doc is None:
+                    continue
+
+                # Assign the docstring to the appropriate place on the
+                # new attribute.
+                try:
+                    if target_type == '"'"'function'"'"':
+                        val.__doc__ = super_doc
+                    elif target_type in ('"'"'classmethod'"'"', '"'"'staticmethod'"'"'):
+                        # these wrap the function in __func__
+                        if getattr(val, '"'"'__func__'"'"', None) is not None:
+                            val.__func__.__doc__ = super_doc
+                        else:
+                            # Fallback: try to set on the wrapper itself
+                            val.__doc__ = super_doc
+                    elif target_type == '"'"'property'"'"':
+                        # Prefer setting on the property object, but also
+                        # try the fget if that fails.
+                        try:
+                            val.__doc__ = super_doc
+                        except Exception:
+                            if getattr(val, '"'"'fget'"'"', None) is not None:
+                                val.fget.__doc__ = super_doc
+                except Exception:
+                    # Be conservative: if any of these assignments fail
+                    # just move on and don'"'"'t break class creation.
+                    pass
+
+                break
+
+        super().__init__(name, bases, dct)
+' --insert_line 0
+2025-12-05 23:07:16,416 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+usage: str_replace_editor [-h] [--file_text FILE_TEXT]
+                          [--view_range VIEW_RANGE VIEW_RANGE]
+                          [--old_str OLD_STR] [--new_str NEW_STR]
+                          [--insert_line INSERT_LINE]
+                          command path
+str_replace_editor: error: argument --view_range: expected 2 arguments
+
+2025-12-05 23:07:16,427 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 15 =========================
+2025-12-05 23:07:18,394 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor view /testbed/astropy/utils/misc.py --file_text '' --view_range 512 540 --old_str '' --new_str '' --insert_line 0
+2025-12-05 23:07:18,818 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/astropy/utils/misc.py:
+   512	        >>> class A(metaclass=InheritDocstrings):
+   513	        ...     def wiggle(self):
+   514	        ...         "Wiggle the thingamajig"
+   515	        ...         pass
+   516	        >>> class B(A):
+   517	        ...     def wiggle(self):
+   518	        ...         pass
+   519	        >>> B.wiggle.__doc__
+   520	        u'Wiggle the thingamajig'
+   521	    """
+   522	
+   523	    def __init__(cls, name, bases, dct):
+   524	        def is_public_member(key):
+   525	            return (
+   526	                (key.startswith('__') and key.endswith('__')
+   527	                 and len(key) > 4) or
+   528	                not key.startswith('_'))
+   529	
+   530	        for key, val in dct.items():
+   531	            if (inspect.isfunction(val) and
+   532	                is_public_member(key) and
+   533	                val.__doc__ is None):
+   534	                for base in cls.__mro__[1:]:
+   535	                    super_method = getattr(base, key, None)
+   536	                    if super_method is not None:
+   537	                        val.__doc__ = super_method.__doc__
+   538	                        break
+   539	
+   540	        super().__init__(name, bases, dct)
+
+
+2025-12-05 23:07:18,829 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 16 =========================
+2025-12-05 23:07:31,035 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+str_replace_editor str_replace /testbed/astropy/utils/misc.py --file_text '' --view_range  --old_str '        for key, val in dct.items():
+            if (inspect.isfunction(val) and
+                is_public_member(key) and
+                val.__doc__ is None):
+                for base in cls.__mro__[1:]:
+                    super_method = getattr(base, key, None)
+                    if super_method is not None:
+                        val.__doc__ = super_method.__doc__
+                        break
+
+        super().__init__(name, bases, dct)
+' --new_str '        for key, val in dct.items():
+            # We want to support not only plain functions but also
+            # classmethod, staticmethod and property descriptors which
+            # don'"'"'t pass inspect.isfunction.  Only consider public
+            # members and those with no docstring already.
+            if not is_public_member(key):
+                continue
+            # Get the docstring (if any) on the object in the class dict.
+            current_doc = getattr(val, '"'"'__doc__'"'"', None)
+            if current_doc is not None:
+                continue
+
+            # Determine what kind of attribute this is so we know where to
+            # set the docstring.
+            if inspect.isfunction(val):
+                target_type = '"'"'function'"'"'
+            elif isinstance(val, classmethod):
+                target_type = '"'"'classmethod'"'"'
+            elif isinstance(val, staticmethod):
+                target_type = '"'"'staticmethod'"'"'
+            elif isinstance(val, property):
+                target_type = '"'"'property'"'"'
+            else:
+                # Not a type we know how to handle
+                continue
+
+            for base in cls.__mro__[1:]:
+                super_method = getattr(base, key, None)
+                if super_method is None:
+                    continue
+
+                # Pull out the docstring from the super object.  For
+                # descriptors like classmethod/staticmethod/property the
+                # __doc__ attribute will generally provide what we need.
+                super_doc = getattr(super_method, '"'"'__doc__'"'"', None)
+                if super_doc is None:
+                    # If the super attribute is a descriptor, try to
+                    # get the underlying function'"'"'s docstring.
+                    if isinstance(super_method, (classmethod, staticmethod)):
+                        super_doc = getattr(super_method, '"'"'__func__'"'"', None)
+                        if super_doc is not None:
+                            super_doc = getattr(super_doc, '"'"'__doc__'"'"', None)
+                    elif isinstance(super_method, property):
+                        super_doc = getattr(super_method, '"'"'__doc__'"'"', None)
+
+                if super_doc is None:
+                    continue
+
+                # Assign the docstring to the appropriate place on the
+                # new attribute.
+                try:
+                    if target_type == '"'"'function'"'"':
+                        val.__doc__ = super_doc
+                    elif target_type in ('"'"'classmethod'"'"', '"'"'staticmethod'"'"'):
+                        # these wrap the function in __func__
+                        if getattr(val, '"'"'__func__'"'"', None) is not None:
+                            val.__func__.__doc__ = super_doc
+                        else:
+                            # Fallback: try to set on the wrapper itself
+                            val.__doc__ = super_doc
+                    elif target_type == '"'"'property'"'"':
+                        # Prefer setting on the property object, but also
+                        # try the fget if that fails.
+                        try:
+                            val.__doc__ = super_doc
+                        except Exception:
+                            if getattr(val, '"'"'fget'"'"', None) is not None:
+                                val.fget.__doc__ = super_doc
+                except Exception:
+                    # Be conservative: if any of these assignments fail
+                    # just move on and don'"'"'t break class creation.
+                    pass
+
+                break
+
+        super().__init__(name, bases, dct)
+' --insert_line 0
+2025-12-05 23:07:31,447 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+usage: str_replace_editor [-h] [--file_text FILE_TEXT]
+                          [--view_range VIEW_RANGE VIEW_RANGE]
+                          [--old_str OLD_STR] [--new_str NEW_STR]
+                          [--insert_line INSERT_LINE]
+                          command path
+str_replace_editor: error: argument --view_range: expected 2 arguments
+
+2025-12-05 23:07:31,468 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 17 =========================
+2025-12-05 23:07:48,622 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+python - << 'PY'
+from pathlib import Path
+p=Path('/testbed/astropy/utils/misc.py')
+s=p.read_text()
+old='''        for key, val in dct.items():
+            if (inspect.isfunction(val) and
+                is_public_member(key) and
+                val.__doc__ is None):
+                for base in cls.__mro__[1:]:
+                    super_method = getattr(base, key, None)
+                    if super_method is not None:
+                        val.__doc__ = super_method.__doc__
+                        break
+
+        super().__init__(name, bases, dct)
+'''
+new='''        for key, val in dct.items():
+            # We want to support not only plain functions but also
+            # classmethod, staticmethod and property descriptors which
+            # don't pass inspect.isfunction.  Only consider public
+            # members and those with no docstring already.
+            if not is_public_member(key):
+                continue
+            # Get the docstring (if any) on the object in the class dict.
+            current_doc = getattr(val, '__doc__', None)
+            if current_doc is not None:
+                continue
+
+            # Determine what kind of attribute this is so we know where to
+            # set the docstring.
+            if inspect.isfunction(val):
+                target_type = 'function'
+            elif isinstance(val, classmethod):
+                target_type = 'classmethod'
+            elif isinstance(val, staticmethod):
+                target_type = 'staticmethod'
+            elif isinstance(val, property):
+                target_type = 'property'
+            else:
+                # Not a type we know how to handle
+                continue
+
+            for base in cls.__mro__[1:]:
+                super_method = getattr(base, key, None)
+                if super_method is None:
+                    continue
+
+                # Pull out the docstring from the super object.  For
+                # descriptors like classmethod/staticmethod/property the
+                # __doc__ attribute will generally provide what we need.
+                super_doc = getattr(super_method, '__doc__', None)
+                if super_doc is None:
+                    # If the super attribute is a descriptor, try to
+                    # get the underlying function's docstring.
+                    if isinstance(super_method, (classmethod, staticmethod)):
+                        super_doc = getattr(super_method, '__func__', None)
+                        if super_doc is not None:
+                            super_doc = getattr(super_doc, '__doc__', None)
+                    elif isinstance(super_method, property):
+                        super_doc = getattr(super_method, '__doc__', None)
+
+                if super_doc is None:
+                    continue
+
+                # Assign the docstring to the appropriate place on the
+                # new attribute.
+                try:
+                    if target_type == 'function':
+                        val.__doc__ = super_doc
+                    elif target_type in ('classmethod', 'staticmethod'):
+                        # these wrap the function in __func__
+                        if getattr(val, '__func__', None) is not None:
+                            val.__func__.__doc__ = super_doc
+                        else:
+                            # Fallback: try to set on the wrapper itself
+                            val.__doc__ = super_doc
+                    elif target_type == 'property':
+                        # Prefer setting on the property object, but also
+                        # try the fget if that fails.
+                        try:
+                            val.__doc__ = super_doc
+                        except Exception:
+                            if getattr(val, 'fget', None) is not None:
+                                val.fget.__doc__ = super_doc
+                except Exception:
+                    # Be conservative: if any of these assignments fail
+                    # just move on and don't break class creation.
+                    pass
+
+                break
+
+        super().__init__(name, bases, dct)
+'''
+if old in s:
+    s = s.replace(old,new)
+    p.write_text(s)
+    print('Patched misc.py')
+else:
+    print('Old block not found; aborting')
+PY
+2025-12-05 23:07:49,179 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+Patched misc.py
+
+2025-12-05 23:07:49,194 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 18 =========================
+2025-12-05 23:07:50,622 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+sed -n '500,640p' /testbed/astropy/utils/misc.py
+2025-12-05 23:07:50,929 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+    docstrings filled in from the methods they override in the base
+    class.
+
+    If the class uses multiple inheritance, the docstring will be
+    chosen from the first class in the bases list, in the same way as
+    methods are normally resolved in Python.  If this results in
+    selecting the wrong docstring, the docstring will need to be
+    explicitly included on the method.
+
+    For example::
+
+        >>> from astropy.utils.misc import InheritDocstrings
+        >>> class A(metaclass=InheritDocstrings):
+        ...     def wiggle(self):
+        ...         "Wiggle the thingamajig"
+        ...         pass
+        >>> class B(A):
+        ...     def wiggle(self):
+        ...         pass
+        >>> B.wiggle.__doc__
+        u'Wiggle the thingamajig'
+    """
+
+    def __init__(cls, name, bases, dct):
+        def is_public_member(key):
+            return (
+                (key.startswith('__') and key.endswith('__')
+                 and len(key) > 4) or
+                not key.startswith('_'))
+
+        for key, val in dct.items():
+            # We want to support not only plain functions but also
+            # classmethod, staticmethod and property descriptors which
+            # don't pass inspect.isfunction.  Only consider public
+            # members and those with no docstring already.
+            if not is_public_member(key):
+                continue
+            # Get the docstring (if any) on the object in the class dict.
+            current_doc = getattr(val, '__doc__', None)
+            if current_doc is not None:
+                continue
+
+            # Determine what kind of attribute this is so we know where to
+            # set the docstring.
+            if inspect.isfunction(val):
+                target_type = 'function'
+            elif isinstance(val, classmethod):
+                target_type = 'classmethod'
+            elif isinstance(val, staticmethod):
+                target_type = 'staticmethod'
+            elif isinstance(val, property):
+                target_type = 'property'
+            else:
+                # Not a type we know how to handle
+                continue
+
+            for base in cls.__mro__[1:]:
+                super_method = getattr(base, key, None)
+                if super_method is None:
+                    continue
+
+                # Pull out the docstring from the super object.  For
+                # descriptors like classmethod/staticmethod/property the
+                # __doc__ attribute will generally provide what we need.
+                super_doc = getattr(super_method, '__doc__', None)
+                if super_doc is None:
+                    # If the super attribute is a descriptor, try to
+                    # get the underlying function's docstring.
+                    if isinstance(super_method, (classmethod, staticmethod)):
+                        super_doc = getattr(super_method, '__func__', None)
+                        if super_doc is not None:
+                            super_doc = getattr(super_doc, '__doc__', None)
+                    elif isinstance(super_method, property):
+                        super_doc = getattr(super_method, '__doc__', None)
+
+                if super_doc is None:
+                    continue
+
+                # Assign the docstring to the appropriate place on the
+                # new attribute.
+                try:
+                    if target_type == 'function':
+                        val.__doc__ = super_doc
+                    elif target_type in ('classmethod', 'staticmethod'):
+                        # these wrap the function in __func__
+                        if getattr(val, '__func__', None) is not None:
+                            val.__func__.__doc__ = super_doc
+                        else:
+                            # Fallback: try to set on the wrapper itself
+                            val.__doc__ = super_doc
+                    elif target_type == 'property':
+                        # Prefer setting on the property object, but also
+                        # try the fget if that fails.
+                        try:
+                            val.__doc__ = super_doc
+                        except Exception:
+                            if getattr(val, 'fget', None) is not None:
+                                val.fget.__doc__ = super_doc
+                except Exception:
+                    # Be conservative: if any of these assignments fail
+                    # just move on and don't break class creation.
+                    pass
+
+                break
+
+        super().__init__(name, bases, dct)
+
+
+class OrderedDescriptor(metaclass=abc.ABCMeta):
+    """
+    Base class for descriptors whose order in the class body should be
+    preserved.  Intended for use in concert with the
+    `OrderedDescriptorContainer` metaclass.
+
+    Subclasses of `OrderedDescriptor` must define a value for a class attribute
+    called ``_class_attribute_``.  This is the name of a class attribute on the
+    *container* class for these descriptors, which will be set to an
+    `~collections.OrderedDict` at class creation time.  This
+    `~collections.OrderedDict` will contain a mapping of all class attributes
+    that were assigned instances of the `OrderedDescriptor` subclass, to the
+    instances themselves.  See the documentation for
+    `OrderedDescriptorContainer` for a concrete example.
+
+    Optionally, subclasses of `OrderedDescriptor` may define a value for a
+    class attribute called ``_name_attribute_``.  This should be the name of
+    an attribute on instances of the subclass.  When specified, during
+    creation of a class containing these descriptors, the name attribute on
+    each instance will be set to the name of the class attribute it was
+    assigned to on the class.
+
+    .. note::
+
+        Although this class is intended for use with *descriptors* (i.e.
+        classes that define any of the ``__get__``, ``__set__``, or
+        ``__delete__`` magic methods), this base class is not itself a
+        descriptor, and technically this could be used for classes that are
+        not descriptors too.  However, use with descriptors is the original
+        intended purpose.
+    """
+
+    # This id increments for each OrderedDescriptor instance created, so they
+
+2025-12-05 23:07:50,952 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 19 =========================
+2025-12-05 23:07:54,919 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+python - << 'PY'
+# Create a small reproduction script to show property docstring inheritance fails
+from textwrap import dedent
+s='''from astropy.utils.misc import InheritDocstrings
+
+class Base(metaclass=InheritDocstrings):
+    @property
+    def val(self):
+        """The value"""
+        return 1
+
+class Sub(Base):
+    @property
+    def val(self):
+        return 2
+
+print('Sub.val.__doc__:', Sub.val.__doc__)
+print('Sub().__class__.__dict__["val"].__doc__:', Sub.__dict__['val'].__doc__)
+'''
+open('/testbed/repro_property.py','w').write(dedent(s))
+print('Wrote repro_property.py')
+PY
+2025-12-05 23:07:55,330 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+Wrote repro_property.py
+
+2025-12-05 23:07:55,349 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 20 =========================
+2025-12-05 23:07:56,552 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+python /testbed/repro_property.py
+2025-12-05 23:07:58,554 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+Sub.val.__doc__: The value
+Sub().__class__.__dict__["val"].__doc__: The value
+
+2025-12-05 23:07:58,573 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 21 =========================
+2025-12-05 23:08:00,182 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+pytest -q --disable-warnings --maxfail=1 /testbed/astropy/utils/tests/test_misc.py::test_inherit_docstrings -q
+2025-12-05 23:08:04,882 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+.                                                                        [100%]
+
+2025-12-05 23:08:04,903 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 22 =========================
+2025-12-05 23:08:10,499 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+pytest -q --disable-warnings --maxfail=1 /testbed/astropy/utils/tests/test_decorators.py::test_classproperty_docstring -q
+2025-12-05 23:08:11,759 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+.                                                                        [100%]
+
+2025-12-05 23:08:11,793 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 23 =========================
+2025-12-05 23:08:13,663 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+pytest -q --disable-warnings --maxfail=1 /testbed/astropy/utils/tests/test_misc.py -q
+2025-12-05 23:08:14,993 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+..s......                                                                [100%]
+
+2025-12-05 23:08:15,019 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 24 =========================
+2025-12-05 23:08:16,342 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+pytest -q --disable-warnings --maxfail=1 -q
+2025-12-05 23:08:43,649 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+................................xxxxxxxxx............................... [  0%]
+........................................................................ [  1%]
+........................................................................ [  2%]
+.................................s...................................... [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  4%]
+......F
+=================================== FAILURES ===================================
+______ TestConvolve2D.test_unity_3x3_withnan[wrap-interpolate-True-False] ______
+
+self = <astropy.convolution.tests.test_convolve_fft.TestConvolve2D object at 0x7abbc68742e8>
+boundary = 'wrap', nan_treatment = 'interpolate', normalize_kernel = True
+preserve_nan = False
+
+    @pytest.mark.parametrize(option_names_preserve_nan, options_preserve_nan)
+    def test_unity_3x3_withnan(self, boundary, nan_treatment,
+                               normalize_kernel, preserve_nan):
+        '''
+            Test that a 3x3 unit kernel returns the same array (except when
+            boundary is None). This version includes a NaN value in the original
+            array.
+            '''
+    
+        x = np.array([[1., 2., 3.],
+                      [4., np.nan, 6.],
+                      [7., 8., 9.]], dtype='float64')
+    
+        y = np.array([[0., 0., 0.],
+                      [0., 1., 0.],
+                      [0., 0., 0.]], dtype='float64')
+    
+        z = convolve_fft(x, y, boundary=boundary,
+                         nan_treatment=nan_treatment,
+                         normalize_kernel=normalize_kernel,
+                         preserve_nan=preserve_nan)
+    
+        if preserve_nan:
+            assert np.isnan(z[1, 1])
+    
+        x = np.nan_to_num(z)
+        z = np.nan_to_num(z)
+    
+        a = x
+        a[1, 1] = 0
+    
+        # for whatever reason, numpy's fft has very limited precision, and
+        # the comparison fails unless you cast the float64 to a float16
+        if hasattr(np, 'float16'):
+            assert_array_almost_equal_nulp(np.asarray(z, dtype=np.float16),
+>                                          np.asarray(a, dtype=np.float16), 10)
+E           AssertionError: X and Y are not equal to 10 ULP (max is 18432)
+
+astropy/convolution/tests/test_convolve_fft.py:496: AssertionError
+
+2025-12-05 23:08:43,682 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 25 =========================
+2025-12-05 23:08:48,961 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+python - << 'PY'
+import numpy as np
+from astropy.convolution import convolve_fft
+from numpy.testing import assert_array_almost_equal_nulp
+x = np.array([[1.,2.,3.],[4.,np.nan,6.],[7.,8.,9.]], dtype='float64')
+y = np.array([[0.,0.,0.],[0.,1.,0.],[0.,0.,0.]], dtype='float64')
+z = convolve_fft(x,y,boundary='wrap',nan_treatment='interpolate',normalize_kernel=True,preserve_nan=False)
+print('z=')
+print(z)
+if np.isnan(z[1,1]): print('center is nan')
+a = np.nan_to_num(z).copy()
+a[1,1]=0
+print('a=')
+print(a)
+print('diff=')
+print(np.nan_to_num(z)-a)
+print('max abs diff', np.max(np.abs(np.nan_to_num(z)-a)))
+PY
+2025-12-05 23:08:50,177 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+/testbed/astropy/convolution/convolve.py:694: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+  bigimwt[arrayslices] = 1.0 - nanmaskarray * interpolate_nan
+/testbed/astropy/convolution/convolve.py:702: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+  bigimwt[arrayslices] = wtsm.real[arrayslices]
+/testbed/astropy/convolution/convolve.py:737: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+  result = rifft[arrayslices].real
+z=
+[[1. 2. 3.]
+ [4. 8. 6.]
+ [7. 8. 9.]]
+a=
+[[1. 2. 3.]
+ [4. 0. 6.]
+ [7. 8. 9.]]
+diff=
+[[0. 0. 0.]
+ [0. 8. 0.]
+ [0. 0. 0.]]
+max abs diff 8.0
+
+2025-12-05 23:08:50,220 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 26 =========================
+2025-12-05 23:09:08,655 - WARNING - swea-agent-astropy__astropy-7166 - Requerying model after FunctionCallingFormatError (1th requery)
+2025-12-05 23:09:08,677 - WARNING - swea-agent-astropy__astropy-7166 - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2025-12-05 23:09:16,405 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2025-12-05 23:09:16,799 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+  If the reproduction script is failing, please revisit your changes and make sure they are correct.
+  If you have already removed your reproduction script, please ignore this step.
+2. Remove your reproduction script (if you haven't done so already).
+3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+  You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+4. Run the submit command again to confirm.
+
+Here is a list of all of your changes:
+
+<diff>
+diff --git a/astropy/utils/misc.py b/astropy/utils/misc.py
+index de3fb01d1..6f05d054f 100644
+--- a/astropy/utils/misc.py
++++ b/astropy/utils/misc.py
+@@ -528,14 +528,79 @@ class InheritDocstrings(type):
+                 not key.startswith('_'))
+ 
+         for key, val in dct.items():
+-            if (inspect.isfunction(val) and
+-                is_public_member(key) and
+-                val.__doc__ is None):
+-                for base in cls.__mro__[1:]:
+-                    super_method = getattr(base, key, None)
+-                    if super_method is not None:
+-                        val.__doc__ = super_method.__doc__
+-                        break
++            # We want to support not only plain functions but also
++            # classmethod, staticmethod and property descriptors which
++            # don't pass inspect.isfunction.  Only consider public
++            # members and those with no docstring already.
++            if not is_public_member(key):
++                continue
++            # Get the docstring (if any) on the object in the class dict.
++            current_doc = getattr(val, '__doc__', None)
++            if current_doc is not None:
++                continue
++
++            # Determine what kind of attribute this is so we know where to
++            # set the docstring.
++            if inspect.isfunction(val):
++                target_type = 'function'
++            elif isinstance(val, classmethod):
++                target_type = 'classmethod'
++            elif isinstance(val, staticmethod):
++                target_type = 'staticmethod'
++            elif isinstance(val, property):
++                target_type = 'property'
++            else:
++                # Not a type we know how to handle
++                continue
++
++            for base in cls.__mro__[1:]:
++                super_method = getattr(base, key, None)
++                if super_method is None:
++                    continue
++
++                # Pull out the docstring from the super object.  For
++                # descriptors like classmethod/staticmethod/property the
++                # __doc__ attribute will generally provide what we need.
++                super_doc = getattr(super_method, '__doc__', None)
++                if super_doc is None:
++                    # If the super attribute is a descriptor, try to
++                    # get the underlying function's docstring.
++                    if isinstance(super_method, (classmethod, staticmethod)):
++                        super_doc = getattr(super_method, '__func__', None)
++                        if super_doc is not None:
++                            super_doc = getattr(super_doc, '__doc__', None)
++                    elif isinstance(super_method, property):
++                        super_doc = getattr(super_method, '__doc__', None)
++
++                if super_doc is None:
++                    continue
++
++                # Assign the docstring to the appropriate place on the
++                # new attribute.
++                try:
++                    if target_type == 'function':
++                        val.__doc__ = super_doc
++                    elif target_type in ('classmethod', 'staticmethod'):
++                        # these wrap the function in __func__
++                        if getattr(val, '__func__', None) is not None:
++                            val.__func__.__doc__ = super_doc
++                        else:
++                            # Fallback: try to set on the wrapper itself
++                            val.__doc__ = super_doc
++                    elif target_type == 'property':
++                        # Prefer setting on the property object, but also
++                        # try the fget if that fails.
++                        try:
++                            val.__doc__ = super_doc
++                        except Exception:
++                            if getattr(val, 'fget', None) is not None:
++                                val.fget.__doc__ = super_doc
++                except Exception:
++                    # Be conservative: if any of these assignments fail
++                    # just move on and don't break class creation.
++                    pass
++
++                break
+ 
+         super().__init__(name, bases, dct)
+ 
+diff --git a/repro_property.py b/repro_property.py
+new file mode 100644
+index 000000000..e799813ed
+--- /dev/null
++++ b/repro_property.py
+@@ -0,0 +1,15 @@
++from astropy.utils.misc import InheritDocstrings
++
++class Base(metaclass=InheritDocstrings):
++    @property
++    def val(self):
++        """The value"""
++        return 1
++
++class Sub(Base):
++    @property
++    def val(self):
++        return 2
++
++print('Sub.val.__doc__:', Sub.val.__doc__)
++print('Sub().__class__.__dict__["val"].__doc__:', Sub.__dict__['val'].__doc__)
+
+</diff>
+
+
+2025-12-05 23:09:16,859 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 28 =========================
+2025-12-05 23:09:27,172 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+rm /testbed/repro_property.py && git add -A && git commit -m "InheritDocstrings: also handle properties, classmethod, staticmethod" || true
+2025-12-05 23:09:27,508 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+OBSERVATION:
+[detached HEAD 65d0f879c] InheritDocstrings: also handle properties, classmethod, staticmethod
+ 1 file changed, 73 insertions(+), 8 deletions(-)
+
+2025-12-05 23:09:27,554 - INFO - swea-agent-astropy__astropy-7166 - ========================= STEP 29 =========================
+2025-12-05 23:09:44,199 - WARNING - swea-agent-astropy__astropy-7166 - Requerying model after FunctionCallingFormatError (1th requery)
+2025-12-05 23:09:44,211 - WARNING - swea-agent-astropy__astropy-7166 - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2025-12-05 23:09:47,302 - INFO - swea-agent-astropy__astropy-7166 - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2025-12-05 23:09:47,689 - INFO - swea-agent-astropy__astropy-7166 - Found submission: 
+2025-12-05 23:09:47,690 - INFO - swea-agent-astropy__astropy-7166 - 🤖 MODEL INPUT
+Your command ran successfully and did not produce any output.
+2025-12-05 23:09:47,728 - INFO - swea-agent-astropy__astropy-7166 - Trajectory saved to GPT/astropy__astropy-7166/astropy__astropy-7166.traj
+2025-12-05 23:09:47,741 - INFO - swea-env-astropy__astropy-7166 - Beginning environment shutdown...
