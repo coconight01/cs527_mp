@@ -2,6 +2,6 @@
 
 ## Group members
 - Qingzhi (Allen) Chen, qingzhi
-- [Team member2], [NetID]
+- Zhiju Lu, zhijulu2
 - [Team member3], [NetID]
 - [Team member4], [NetID]
