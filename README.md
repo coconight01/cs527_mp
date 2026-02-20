@@ -3,5 +3,5 @@
 ## Group members
 - Qingzhi (Allen) Chen, qingzhi
 - Zhiju Lu, zhijulu2
-- [Team member3], [NetID]
+- Yuhan Ding, yuhand7
 - [Team member4], [NetID]
