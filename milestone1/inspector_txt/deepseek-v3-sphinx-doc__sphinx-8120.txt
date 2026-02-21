@@ -1,0 +1,14 @@
+THOUGHT:
+The `locale` directory structure is correct, with the Danish translations (`da`) placed in `LC_MESSAGES`. Let's verify the contents of the `LC_MESSAGES` directory to ensure the `.po` and `.mo` files exist:
+
+ACTION:
+str_replace_editor view /testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES
+
+OBSERVATION:
+Here's the files and directories up to 2 levels deep in /testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES, excluding hidden items:
+/testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES
+/testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES/sphinx.mo
+/testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES/sphinx.po
+
+
+

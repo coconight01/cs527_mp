@@ -1,0 +1,41 @@
+THOUGHT:
+
+
+ACTION:
+pytest -q --disable-warnings --maxfail=1
+
+OBSERVATION:
+..............F
+=================================== FAILURES ===================================
+_________________________ test_extension_in_blacklist __________________________
+
+app = <SphinxTestApp buildername='html'>
+status = <_io.StringIO object at 0x70523c537790>
+warning = <_io.StringIO object at 0x70523c537820>
+
+    def test_extension_in_blacklist(app, status, warning):
+        app.setup_extension('sphinxjp.themecore')
+        msg = strip_escseq(warning.getvalue())
+>       assert msg.startswith("WARNING: the extension 'sphinxjp.themecore' was")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x70523c7e7290>("WARNING: the extension 'sphinxjp.themecore' was")
+E        +    where <built-in method startswith of str object at 0x70523c7e7290> = "WARNING: while setting up extension sphinx.addnodes: node class 'meta' is already registered, its visitors will be ov...ING: the extension 'sphinxjp.themecore' was already merged with Sphinx since version 1.2; this extension is ignored.\n".startswith
+
+tests/test_application.py:60: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+Running Sphinx v4.0.0+/4b452338f
+
+# warning: 
+WARNING: while setting up extension sphinx.addnodes: node class 'meta' is already registered, its visitors will be overridden
+WARNING: the extension 'sphinxjp.themecore' was already merged with Sphinx since version 1.2; this extension is ignored.
+
+=========================== short test summary info ============================
+FAILED tests/test_application.py::test_extension_in_blacklist - assert False
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 14 passed, 8 warnings in 4.20s
+

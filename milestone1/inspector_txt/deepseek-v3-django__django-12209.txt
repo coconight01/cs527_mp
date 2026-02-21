@@ -1,0 +1,33 @@
+THOUGHT:
+Since the file already exists, let's view its contents to ensure it matches our intended script. If it doesn't, we'll modify it accordingly.
+
+ACTION:
+str_replace_editor view /testbed/test_script.py
+
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/test_script.py:
+     1	import os
+     2	import django
+     3	from django.db import models
+     4	
+     5	os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'test_project.settings')
+     6	django.setup()
+     7	
+     8	from uuid import uuid4
+     9	
+    10	class Sample(models.Model):
+    11	    id = models.UUIDField(primary_key=True, default=uuid4)
+    12	    name = models.CharField(blank=True, max_length=100)
+    13	
+    14	# Create tables
+    15	from django.db import connection
+    16	with connection.schema_editor() as editor:
+    17	    editor.create_model(Sample)
+    18	
+    19	# Test the behavior
+    20	s0 = Sample.objects.create()
+    21	s1 = Sample(pk=s0.pk, name='Test 1')
+    22	s1.save()  # Should not raise an error in Django 2.2, but does in Django 3.0
+    23	
+
+

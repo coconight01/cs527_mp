@@ -1,0 +1,42 @@
+THOUGHT:
+
+
+ACTION:
+ls -la /testbed
+
+OBSERVATION:
+total 240
+drwxrwxrwx  1 root root  4096 Sep 10 16:38 .
+drwxr-xr-x  1 root root  4096 Dec  7 09:03 ..
+drwxrwxrwx  2 root root  4096 Sep 10 16:34 .ci
+-rw-r--r--  1 root root   497 Sep 10 16:34 .editorconfig
+drwxrwxrwx  1 root root  4096 Dec  7 09:03 .git
+-rw-r--r--  1 root root    35 Sep 10 16:34 .gitattributes
+-rw-r--r--  1 root root  1696 Sep 10 16:34 .gitignore
+-rw-r--r--  1 root root 25167 Sep 10 16:34 .mailmap
+-rw-r--r--  1 root root  8529 Sep 10 16:34 .travis.yml
+-rw-r--r--  1 root root 32785 Sep 10 16:34 AUTHORS
+-rw-r--r--  1 root root  3267 Sep 10 16:34 CODE_OF_CONDUCT.md
+-rw-r--r--  1 root root   625 Sep 10 16:34 CONTRIBUTING.md
+-rw-r--r--  1 root root  6632 Sep 10 16:34 LICENSE
+-rw-r--r--  1 root root   331 Sep 10 16:34 MANIFEST.in
+-rw-r--r--  1 root root   842 Sep 10 16:34 PULL_REQUEST_TEMPLATE.md
+-rw-r--r--  1 root root 10519 Sep 10 16:34 README.md
+-rw-r--r--  1 root root  2797 Sep 10 16:34 asv.conf.travis.json
+drwxrwxrwx  2 root root  4096 Sep 10 16:34 bin
+-rw-r--r--  1 root root   196 Sep 10 16:34 codecov.yml
+-rw-r--r--  1 root root  2998 Sep 10 16:34 conftest.py
+-rw-r--r--  1 root root   316 Sep 10 16:34 coveragerc_travis
+drwxrwxrwx  3 root root  4096 Sep 10 16:34 data
+drwxrwxrwx  7 root root  4096 Sep 10 16:34 doc
+drwxr-xr-x  6 root root  4096 Sep 10 16:34 examples
+-rw-r--r--  1 root root  4408 Sep 10 16:34 github_deploy_key.enc
+-rw-r--r--  1 root root 11199 Sep 10 16:34 isympy.py
+-rw-r--r--  1 root root   835 Sep 10 16:34 pytest.ini
+drwxrwxrwx  2 root root  4096 Sep 10 16:34 release
+-rw-r--r--  1 root root  1626 Sep 10 16:34 setup.cfg
+-rwxr-xr-x  1 root root 14461 Sep 10 16:34 setup.py
+-rw-r--r--  1 root root    49 Sep 10 16:34 setupegg.py
+drwxrwxrwx 43 root root  4096 Sep 10 16:34 sympy
+drwxr-xr-x  2 root root  4096 Sep 10 16:38 sympy.egg-info
+

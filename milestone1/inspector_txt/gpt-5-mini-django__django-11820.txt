@@ -1,0 +1,250 @@
+THOUGHT:
+
+
+ACTION:
+str_replace_editor view /testbed/django/db/models/base.py --file_text '' --view_range 1 240 --old_str '' --new_str '' --insert_line 0
+
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/django/db/models/base.py:
+     1	import copy
+     2	import inspect
+     3	import warnings
+     4	from functools import partialmethod
+     5	from itertools import chain
+     6	
+     7	from django.apps import apps
+     8	from django.conf import settings
+     9	from django.core import checks
+    10	from django.core.exceptions import (
+    11	    NON_FIELD_ERRORS, FieldDoesNotExist, FieldError, MultipleObjectsReturned,
+    12	    ObjectDoesNotExist, ValidationError,
+    13	)
+    14	from django.db import (
+    15	    DEFAULT_DB_ALIAS, DJANGO_VERSION_PICKLE_KEY, DatabaseError, connection,
+    16	    connections, router, transaction,
+    17	)
+    18	from django.db.models import (
+    19	    NOT_PROVIDED, ExpressionWrapper, IntegerField, Max, Value,
+    20	)
+    21	from django.db.models.constants import LOOKUP_SEP
+    22	from django.db.models.constraints import CheckConstraint, UniqueConstraint
+    23	from django.db.models.deletion import CASCADE, Collector
+    24	from django.db.models.fields.related import (
+    25	    ForeignObjectRel, OneToOneField, lazy_related_operation, resolve_relation,
+    26	)
+    27	from django.db.models.functions import Coalesce
+    28	from django.db.models.manager import Manager
+    29	from django.db.models.options import Options
+    30	from django.db.models.query import Q
+    31	from django.db.models.signals import (
+    32	    class_prepared, post_init, post_save, pre_init, pre_save,
+    33	)
+    34	from django.db.models.utils import make_model_tuple
+    35	from django.utils.encoding import force_str
+    36	from django.utils.text import capfirst, get_text_list
+    37	from django.utils.translation import gettext_lazy as _
+    38	from django.utils.version import get_version
+    39	
+    40	
+    41	class Deferred:
+    42	    def __repr__(self):
+    43	        return '<Deferred field>'
+    44	
+    45	    def __str__(self):
+    46	        return '<Deferred field>'
+    47	
+    48	
+    49	DEFERRED = Deferred()
+    50	
+    51	
+    52	def subclass_exception(name, bases, module, attached_to):
+    53	    """
+    54	    Create exception subclass. Used by ModelBase below.
+    55	
+    56	    The exception is created in a way that allows it to be pickled, assuming
+    57	    that the returned exception class will be added as an attribute to the
+    58	    'attached_to' class.
+    59	    """
+    60	    return type(name, bases, {
+    61	        '__module__': module,
+    62	        '__qualname__': '%s.%s' % (attached_to.__qualname__, name),
+    63	    })
+    64	
+    65	
+    66	def _has_contribute_to_class(value):
+    67	    # Only call contribute_to_class() if it's bound.
+    68	    return not inspect.isclass(value) and hasattr(value, 'contribute_to_class')
+    69	
+    70	
+    71	class ModelBase(type):
+    72	    """Metaclass for all models."""
+    73	    def __new__(cls, name, bases, attrs, **kwargs):
+    74	        super_new = super().__new__
+    75	
+    76	        # Also ensure initialization is only performed for subclasses of Model
+    77	        # (excluding Model class itself).
+    78	        parents = [b for b in bases if isinstance(b, ModelBase)]
+    79	        if not parents:
+    80	            return super_new(cls, name, bases, attrs)
+    81	
+    82	        # Create the class.
+    83	        module = attrs.pop('__module__')
+    84	        new_attrs = {'__module__': module}
+    85	        classcell = attrs.pop('__classcell__', None)
+    86	        if classcell is not None:
+    87	            new_attrs['__classcell__'] = classcell
+    88	        attr_meta = attrs.pop('Meta', None)
+    89	        # Pass all attrs without a (Django-specific) contribute_to_class()
+    90	        # method to type.__new__() so that they're properly initialized
+    91	        # (i.e. __set_name__()).
+    92	        contributable_attrs = {}
+    93	        for obj_name, obj in list(attrs.items()):
+    94	            if _has_contribute_to_class(obj):
+    95	                contributable_attrs[obj_name] = obj
+    96	            else:
+    97	                new_attrs[obj_name] = obj
+    98	        new_class = super_new(cls, name, bases, new_attrs, **kwargs)
+    99	
+   100	        abstract = getattr(attr_meta, 'abstract', False)
+   101	        meta = attr_meta or getattr(new_class, 'Meta', None)
+   102	        base_meta = getattr(new_class, '_meta', None)
+   103	
+   104	        app_label = None
+   105	
+   106	        # Look for an application configuration to attach the model to.
+   107	        app_config = apps.get_containing_app_config(module)
+   108	
+   109	        if getattr(meta, 'app_label', None) is None:
+   110	            if app_config is None:
+   111	                if not abstract:
+   112	                    raise RuntimeError(
+   113	                        "Model class %s.%s doesn't declare an explicit "
+   114	                        "app_label and isn't in an application in "
+   115	                        "INSTALLED_APPS." % (module, name)
+   116	                    )
+   117	
+   118	            else:
+   119	                app_label = app_config.label
+   120	
+   121	        new_class.add_to_class('_meta', Options(meta, app_label))
+   122	        if not abstract:
+   123	            new_class.add_to_class(
+   124	                'DoesNotExist',
+   125	                subclass_exception(
+   126	                    'DoesNotExist',
+   127	                    tuple(
+   128	                        x.DoesNotExist for x in parents if hasattr(x, '_meta') and not x._meta.abstract
+   129	                    ) or (ObjectDoesNotExist,),
+   130	                    module,
+   131	                    attached_to=new_class))
+   132	            new_class.add_to_class(
+   133	                'MultipleObjectsReturned',
+   134	                subclass_exception(
+   135	                    'MultipleObjectsReturned',
+   136	                    tuple(
+   137	                        x.MultipleObjectsReturned for x in parents if hasattr(x, '_meta') and not x._meta.abstract
+   138	                    ) or (MultipleObjectsReturned,),
+   139	                    module,
+   140	                    attached_to=new_class))
+   141	            if base_meta and not base_meta.abstract:
+   142	                # Non-abstract child classes inherit some attributes from their
+   143	                # non-abstract parent (unless an ABC comes before it in the
+   144	                # method resolution order).
+   145	                if not hasattr(meta, 'ordering'):
+   146	                    new_class._meta.ordering = base_meta.ordering
+   147	                if not hasattr(meta, 'get_latest_by'):
+   148	                    new_class._meta.get_latest_by = base_meta.get_latest_by
+   149	
+   150	        is_proxy = new_class._meta.proxy
+   151	
+   152	        # If the model is a proxy, ensure that the base class
+   153	        # hasn't been swapped out.
+   154	        if is_proxy and base_meta and base_meta.swapped:
+   155	            raise TypeError("%s cannot proxy the swapped model '%s'." % (name, base_meta.swapped))
+   156	
+   157	        # Add remaining attributes (those with a contribute_to_class() method)
+   158	        # to the class.
+   159	        for obj_name, obj in contributable_attrs.items():
+   160	            new_class.add_to_class(obj_name, obj)
+   161	
+   162	        # All the fields of any type declared on this model
+   163	        new_fields = chain(
+   164	            new_class._meta.local_fields,
+   165	            new_class._meta.local_many_to_many,
+   166	            new_class._meta.private_fields
+   167	        )
+   168	        field_names = {f.name for f in new_fields}
+   169	
+   170	        # Basic setup for proxy models.
+   171	        if is_proxy:
+   172	            base = None
+   173	            for parent in [kls for kls in parents if hasattr(kls, '_meta')]:
+   174	                if parent._meta.abstract:
+   175	                    if parent._meta.fields:
+   176	                        raise TypeError(
+   177	                            "Abstract base class containing model fields not "
+   178	                            "permitted for proxy model '%s'." % name
+   179	                        )
+   180	                    else:
+   181	                        continue
+   182	                if base is None:
+   183	                    base = parent
+   184	                elif parent._meta.concrete_model is not base._meta.concrete_model:
+   185	                    raise TypeError("Proxy model '%s' has more than one non-abstract model base class." % name)
+   186	            if base is None:
+   187	                raise TypeError("Proxy model '%s' has no non-abstract model base class." % name)
+   188	            new_class._meta.setup_proxy(base)
+   189	            new_class._meta.concrete_model = base._meta.concrete_model
+   190	        else:
+   191	            new_class._meta.concrete_model = new_class
+   192	
+   193	        # Collect the parent links for multi-table inheritance.
+   194	        parent_links = {}
+   195	        for base in reversed([new_class] + parents):
+   196	            # Conceptually equivalent to `if base is Model`.
+   197	            if not hasattr(base, '_meta'):
+   198	                continue
+   199	            # Skip concrete parent classes.
+   200	            if base != new_class and not base._meta.abstract:
+   201	                continue
+   202	            # Locate OneToOneField instances.
+   203	            for field in base._meta.local_fields:
+   204	                if isinstance(field, OneToOneField):
+   205	                    related = resolve_relation(new_class, field.remote_field.model)
+   206	                    parent_links[make_model_tuple(related)] = field
+   207	
+   208	        # Track fields inherited from base models.
+   209	        inherited_attributes = set()
+   210	        # Do the appropriate setup for any model parents.
+   211	        for base in new_class.mro():
+   212	            if base not in parents or not hasattr(base, '_meta'):
+   213	                # Things without _meta aren't functional models, so they're
+   214	                # uninteresting parents.
+   215	                inherited_attributes.update(base.__dict__)
+   216	                continue
+   217	
+   218	            parent_fields = base._meta.local_fields + base._meta.local_many_to_many
+   219	            if not base._meta.abstract:
+   220	                # Check for clashes between locally declared fields and those
+   221	                # on the base classes.
+   222	                for field in parent_fields:
+   223	                    if field.name in field_names:
+   224	                        raise FieldError(
+   225	                            'Local field %r in class %r clashes with field of '
+   226	                            'the same name from base class %r.' % (
+   227	                                field.name,
+   228	                                name,
+   229	                                base.__name__,
+   230	                            )
+   231	                        )
+   232	                    else:
+   233	                        inherited_attributes.add(field.name)
+   234	
+   235	                # Concrete classes...
+   236	                base = base._meta.concrete_model
+   237	                base_key = make_model_tuple(base)
+   238	                if base_key in parent_links:
+   239	                    field = parent_links[base_key]
+   240	                elif not is_proxy:
+
+

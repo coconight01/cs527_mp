@@ -1,0 +1,34 @@
+THOUGHT:
+Now I'll need to:
+
+1. Add `max_iter` parameter to the `__init__` method (line 992-999)
+2. Pass it through to `_set_sparse_coding_params`
+3. Update the docstring to document the new parameter
+4. Check where `_set_sparse_coding_params` is defined to ensure it handles the new parameter
+
+Let me first check the `_set_sparse_coding_params` method definition (around line 859):
+
+ACTION:
+str_replace_editor view /testbed/sklearn/decomposition/dict_learning.py  --view_range 859 875
+
+OBSERVATION:
+Here's the result of running `cat -n` on /testbed/sklearn/decomposition/dict_learning.py:
+   859	
+   860	
+   861	class SparseCodingMixin(TransformerMixin):
+   862	    """Sparse coding mixin"""
+   863	
+   864	    def _set_sparse_coding_params(self, n_components,
+   865	                                  transform_algorithm='omp',
+   866	                                  transform_n_nonzero_coefs=None,
+   867	                                  transform_alpha=None, split_sign=False,
+   868	                                  n_jobs=None, positive_code=False):
+   869	        self.n_components = n_components
+   870	        self.transform_algorithm = transform_algorithm
+   871	        self.transform_n_nonzero_coefs = transform_n_nonzero_coefs
+   872	        self.transform_alpha = transform_alpha
+   873	        self.split_sign = split_sign
+   874	        self.n_jobs = n_jobs
+   875	        self.positive_code = positive_code
+
+
