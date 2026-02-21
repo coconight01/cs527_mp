@@ -3,9 +3,9 @@ from pathlib import Path
 
 def get_step_five():
     # 使用你提供的路径
-    base_dir = Path("/home/dyh/github_work/CS527JBR-Team-5/milestone1/Trajectories")
+    base_dir = Path("./milestone1/Trajectories")
     # 严格遵循作业要求的输出文件夹名
-    output_dir = Path("/home/dyh/github_work/CS527JBR-Team-5/milestone1/inspector_txt")
+    output_dir = Path("./milestone1/inspector_txt")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     for traj_path in base_dir.rglob("*.traj"):
