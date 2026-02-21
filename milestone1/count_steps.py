@@ -71,7 +71,7 @@ def plot_violin(plot_data_list):
     sns.despine() # 移除上方和右侧边框
 
     plt.tight_layout()
-    plt.savefig("number_of_steps.jpeg", dpi=300)
+    plt.savefig("./milestone1/number_of_steps.jpeg", dpi=300)
     print("✅ 成功生成带实线/虚线标注的图表: number_of_steps.jpeg")
 
 def main():
@@ -107,7 +107,7 @@ def main():
             })
 
     # 保存 JSON 文件
-    with open("number_of_steps.json", "w", encoding="utf-8") as f:
+    with open("./milestone1/number_of_steps.json", "w", encoding="utf-8") as f:
         json.dump(results_json, f, indent=4)
     print("✅ 成功保存步数数据: number_of_steps.json")
 
