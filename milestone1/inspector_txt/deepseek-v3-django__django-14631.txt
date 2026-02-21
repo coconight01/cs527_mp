@@ -294,5 +294,3 @@ Here's the result of running `cat -n` on /testbed/django/forms/boundfield.py:
    273	    def choice_label(self):
    274	        return self.data['label']
    275	
-
-

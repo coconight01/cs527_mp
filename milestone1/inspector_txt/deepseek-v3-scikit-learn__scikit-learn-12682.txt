@@ -30,5 +30,3 @@ Here's the result of running `cat -n` on /testbed/sklearn/decomposition/dict_lea
    873	        self.split_sign = split_sign
    874	        self.n_jobs = n_jobs
    875	        self.positive_code = positive_code
-
-

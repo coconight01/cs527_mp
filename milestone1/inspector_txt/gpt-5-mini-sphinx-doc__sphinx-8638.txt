@@ -38,4 +38,3 @@ WARNING: the extension 'sphinxjp.themecore' was already merged with Sphinx since
 FAILED tests/test_application.py::test_extension_in_blacklist - assert False
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
 1 failed, 14 passed, 8 warnings in 4.20s
-

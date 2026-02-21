@@ -202,5 +202,3 @@ Here's the result of running `cat -n` on /testbed/sphinx/ext/autodoc/typehints.p
    189	        'parallel_write_safe': True,
    190	    }
    191	
-
-

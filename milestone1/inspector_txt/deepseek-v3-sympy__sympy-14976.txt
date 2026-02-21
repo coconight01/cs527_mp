@@ -57,5 +57,3 @@ Here's the result of running `cat -n` on /testbed/sympy/utilities/lambdify.py:
    448	
    449	    # Create the function definition code and execute it
    450	
-
-

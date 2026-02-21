@@ -29,5 +29,3 @@ Here's the result of running `cat -n` on /testbed/test_script.py:
     21	s1 = Sample(pk=s0.pk, name='Test 1')
     22	s1.save()  # Should not raise an error in Django 2.2, but does in Django 3.0
     23	
-
-

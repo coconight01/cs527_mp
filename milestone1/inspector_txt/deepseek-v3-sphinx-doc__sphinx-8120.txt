@@ -9,6 +9,3 @@ Here's the files and directories up to 2 levels deep in /testbed/sphinx-test-loc
 /testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES
 /testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES/sphinx.mo
 /testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES/sphinx.po
-
-
-

@@ -246,5 +246,3 @@ Here's the result of running `cat -n` on /testbed/django/db/models/base.py:
    238	                if base_key in parent_links:
    239	                    field = parent_links[base_key]
    240	                elif not is_proxy:
-
-

@@ -244,5 +244,3 @@ def _nested_combine(datasets, concat_dims, compat, data_vars, coords, ids,
 
     if len(datasets) == 0:
         return Dataset()
-
-

@@ -6,4 +6,3 @@ pytest -q --maxfail=1 || true
 
 OBSERVATION:
 bash: pytest: command not found
-

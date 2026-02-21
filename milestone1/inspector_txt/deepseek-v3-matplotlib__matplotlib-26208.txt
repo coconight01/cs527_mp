@@ -143,5 +143,3 @@ Here's the result of running `cat -n` on /testbed/lib/matplotlib/stackplot.py:
    126	                                   **kwargs))
    127	    return r
    128	
-
-

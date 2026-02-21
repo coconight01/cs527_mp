@@ -325,5 +325,3 @@ class OrderedDescriptor(metaclass=abc.ABCMeta):
     # guaranteed to be executed from top to bottom.  Not sure if this is
     # thread-safe though.
     _nextid = 1
-
-

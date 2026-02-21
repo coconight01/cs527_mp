@@ -6,4 +6,3 @@ str_replace_editor view /testbed/least_angle.py  --view_range 1400 1547
 
 OBSERVATION:
 The path /testbed/least_angle.py does not exist. Please provide a valid path.
-
