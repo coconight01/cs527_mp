@@ -1,0 +1,1070 @@
+{
+    "gpt-5-mini": {
+        "astropy__astropy-7166": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [],
+            "25": [],
+            "26": [
+                "InheritDocstrings",
+                "metaclass",
+                "properties",
+                "inspect.isfunction"
+            ],
+            "27": [],
+            "28": [],
+            "29": [
+                "InheritDocstrings",
+                "metaclass",
+                "properties",
+                "inspect.isfunction"
+            ],
+            "30": []
+        },
+        "django__django-11820": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [],
+            "25": [],
+            "26": [],
+            "27": [],
+            "28": [],
+            "29": [],
+            "30": [],
+            "31": [],
+            "32": [],
+            "33": [],
+            "34": [],
+            "35": [],
+            "36": [],
+            "37": [],
+            "38": [],
+            "39": [
+                "models.E015",
+                "Meta.ordering",
+                "pk",
+                "__pk",
+                "ordering",
+                "option__pk"
+            ],
+            "40": [],
+            "41": [],
+            "42": [],
+            "43": [],
+            "44": [],
+            "45": [],
+            "46": [],
+            "47": [],
+            "48": [],
+            "49": [
+                "models.E015",
+                "Meta.ordering",
+                "pk",
+                "__pk",
+                "ordering",
+                "option__pk"
+            ],
+            "50": []
+        },
+        "django__django-15973": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [],
+            "25": [],
+            "26": [],
+            "27": [],
+            "28": [],
+            "29": [],
+            "30": [],
+            "31": [],
+            "32": [],
+            "33": [],
+            "34": [],
+            "35": [],
+            "36": [],
+            "37": [],
+            "38": [],
+            "39": [],
+            "40": [],
+            "41": [],
+            "42": [],
+            "43": [],
+            "44": [],
+            "45": [],
+            "46": [],
+            "47": [],
+            "48": [],
+            "49": [],
+            "50": [],
+            "51": [],
+            "52": [],
+            "53": [],
+            "54": [],
+            "55": [],
+            "56": [],
+            "57": [],
+            "58": [],
+            "59": [],
+            "60": [],
+            "61": [],
+            "62": [],
+            "63": [],
+            "64": [],
+            "65": [],
+            "66": [],
+            "67": [],
+            "68": [],
+            "69": [],
+            "70": [],
+            "71": [],
+            "72": [],
+            "73": [],
+            "74": [],
+            "75": [],
+            "76": [],
+            "77": [],
+            "78": [],
+            "79": [
+                "AttributeError: 'str' object has no attribute '_meta'",
+                "fonte",
+                "fonte_variavel",
+                "variavel"
+            ],
+            "80": [],
+            "81": [
+                "AttributeError: 'str' object has no attribute '_meta'",
+                "fonte",
+                "fonte_variavel",
+                "variavel",
+                "VariavelModel",
+                "FonteVariavelModel",
+                "fonte_variavel.FonteVariavelModel"
+            ],
+            "82": []
+        },
+        "django__django-16662": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [],
+            "25": [],
+            "26": [],
+            "27": [],
+            "28": [],
+            "29": [],
+            "30": [],
+            "31": [],
+            "32": [
+                "import datetime",
+                "from django.db import migrations, models",
+                "import time",
+                "coding style",
+                "isort"
+            ],
+            "33": []
+        },
+        "matplotlib__matplotlib-24637": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [],
+            "25": [],
+            "26": [],
+            "27": [],
+            "28": [],
+            "29": [],
+            "30": [],
+            "31": [],
+            "32": [
+                "AnnotationBbox",
+                "renderer",
+                "set_gid",
+                "svg",
+                "GID = My_label"
+            ],
+            "33": [],
+            "34": [],
+            "35": [
+                "AnnotationBbox",
+                "renderer",
+                "set_gid",
+                "svg",
+                "ab.set_gid('My_label')"
+            ],
+            "36": []
+        },
+        "pydata__xarray-3151": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [
+                "ValueError",
+                "combine_by_coords",
+                "ValueError: Resulting object does not have monotonic global indexes along dimension y"
+            ],
+            "16": [],
+            "17": [],
+            "18": [
+                "ValueError",
+                "yCoord = ['a', 'c', 'b']",
+                "combine_by_coords",
+                "ValueError: Resulting object does not have monotonic global indexes along dimension y"
+            ],
+            "19": []
+        },
+        "scikit-learn__scikit-learn-12973": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [
+                "LassoLarsIC",
+                "copy_X",
+                "fit",
+                "LassoLarsIC(copy_X=False)"
+            ],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [
+                "LassoLarsIC",
+                "copy_X",
+                "fit",
+                "LassoLarsIC(copy_X=False)"
+            ],
+            "25": []
+        },
+        "sphinx-doc__sphinx-8638": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [],
+            "25": [],
+            "26": [],
+            "27": [],
+            "28": [],
+            "29": [],
+            "30": [],
+            "31": [],
+            "32": [],
+            "33": [],
+            "34": [],
+            "35": [],
+            "36": [],
+            "37": [],
+            "38": [],
+            "39": [],
+            "40": [],
+            "41": [],
+            "42": [],
+            "43": [],
+            "44": [],
+            "45": [],
+            "46": [],
+            "47": [],
+            "48": [],
+            "49": [],
+            "50": [],
+            "51": [],
+            "52": [],
+            "53": [],
+            "54": [],
+            "55": [],
+            "56": [],
+            "57": [],
+            "58": [],
+            "59": [],
+            "60": [],
+            "61": [],
+            "62": [],
+            "63": [],
+            "64": [],
+            "65": [],
+            "66": [],
+            "67": [],
+            "68": [],
+            "69": [],
+            "70": [],
+            "71": [],
+            "72": [],
+            "73": [],
+            "74": [],
+            "75": [],
+            "76": [],
+            "77": [],
+            "78": [],
+            "79": [],
+            "80": [],
+            "81": [],
+            "82": [],
+            "83": [],
+            "84": [],
+            "85": [],
+            "86": [],
+            "87": [],
+            "88": [],
+            "89": [],
+            "90": [],
+            "91": [],
+            "92": [],
+            "93": [],
+            "94": [],
+            "95": [],
+            "96": [],
+            "97": [
+                "limit"
+            ]
+        },
+        "sympy__sympy-19346": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [],
+            "17": [],
+            "18": [],
+            "19": [],
+            "20": [],
+            "21": [],
+            "22": [],
+            "23": [],
+            "24": [],
+            "25": [],
+            "26": [],
+            "27": [],
+            "28": [],
+            "29": [],
+            "30": [],
+            "31": [],
+            "32": [],
+            "33": [],
+            "34": [],
+            "35": [],
+            "36": [],
+            "37": [],
+            "38": [],
+            "39": [],
+            "40": [],
+            "41": [],
+            "42": [],
+            "43": [],
+            "44": [],
+            "45": [],
+            "46": [],
+            "47": [],
+            "48": [],
+            "49": [],
+            "50": [],
+            "51": [],
+            "52": [],
+            "53": [],
+            "54": [],
+            "55": [],
+            "56": [],
+            "57": [
+                "srepr",
+                "list",
+                "tuple",
+                "dict",
+                "set",
+                "Symbol('x')",
+                "Symbol('y')",
+                "{x, y}",
+                "{x: y}"
+            ],
+            "58": [],
+            "59": [],
+            "60": [
+                "srepr",
+                "dict",
+                "set",
+                "srepr([x,y])",
+                "srepr((x,y))",
+                "Symbol('x')",
+                "Symbol('y')",
+                "{x: y}"
+            ],
+            "61": []
+        },
+        "sympy__sympy-24213": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [],
+            "15": [],
+            "16": [
+                "collect_factor_and_dimension",
+                "ValueError"
+            ],
+            "17": []
+        }
+    },
+    "deepseek-v3": {
+        "django__django-12209": {
+            "1": [
+                "Sample",
+                "models.Model",
+                "models.UUIDField",
+                "models.CharField",
+                "primary_key=True",
+                "default=uuid4",
+                "pk",
+                "Sample.objects.create",
+                "save",
+                "INSERT",
+                "UPDATE",
+                "Django 2.2",
+                "Django 3.0"
+            ],
+            "2": [
+                "pk",
+                "save",
+                "Django 3.0"
+            ],
+            "3": [
+                "default=uuid4",
+                "pk",
+                "save",
+                "INSERT",
+                "UPDATE",
+                "Django 2.2"
+            ],
+            "4": [
+                "Sample",
+                "models.Model",
+                "models.UUIDField",
+                "models.CharField",
+                "primary_key=True",
+                "default=uuid4",
+                "pk",
+                "Sample.objects.create",
+                "save",
+                "Django 2.2",
+                "Django 3.0"
+            ],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": [
+                "pk",
+                "save",
+                "INSERT",
+                "UPDATE",
+                "Django 2.2",
+                "Django 3.0"
+            ],
+            "11": [
+                "default=uuid4",
+                "pk",
+                "save",
+                "INSERT",
+                "UPDATE"
+            ],
+            "12": [],
+            "13": [
+                "pk",
+                "UPDATE",
+                "Django 2.2"
+            ],
+            "14": [
+                "pk",
+                "save",
+                "INSERT",
+                "UPDATE",
+                "Django 2.2"
+            ],
+            "15": [],
+            "16": [
+                "pk",
+                "save",
+                "INSERT",
+                "UPDATE",
+                "Django 2.2",
+                "Django 3.0"
+            ],
+            "17": []
+        },
+        "django__django-14631": {
+            "1": [
+                "BaseForm",
+                "BoundField",
+                "_clean_fields",
+                "changed_data",
+                "_did_change",
+                "did_change",
+                "form[name].initial"
+            ],
+            "2": [
+                "BaseForm",
+                "BoundField",
+                "_clean_fields",
+                "changed_data"
+            ],
+            "3": [
+                "BaseForm",
+                "BoundField",
+                "_clean_fields",
+                "changed_data"
+            ],
+            "4": [
+                "BaseForm",
+                "_clean_fields",
+                "changed_data"
+            ],
+            "5": [
+                "BaseForm",
+                "BoundField",
+                "_clean_fields",
+                "changed_data",
+                "_did_change",
+                "did_change"
+            ],
+            "6": [
+                "BaseForm",
+                "BoundField",
+                "_clean_fields",
+                "changed_data",
+                "_did_change",
+                "did_change"
+            ],
+            "7": [
+                "BaseForm",
+                "BoundField",
+                "changed_data",
+                "_did_change",
+                "did_change"
+            ],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [],
+            "12": [
+                "BaseForm",
+                "BoundField",
+                "_clean_fields",
+                "changed_data",
+                "_did_change",
+                "did_change"
+            ],
+            "13": [],
+            "14": [
+                "BaseForm",
+                "BoundField",
+                "_clean_fields",
+                "changed_data",
+                "_did_change",
+                "did_change"
+            ],
+            "15": []
+        },
+        "django__django-14771": {
+            "1": [
+                "-X utf8",
+                "sys._xoptions"
+            ],
+            "2": [
+                "-X utf8"
+            ],
+            "3": [],
+            "4": [
+                "-X utf8"
+            ],
+            "5": [
+                "-X utf8"
+            ],
+            "6": [],
+            "7": [
+                "runserver",
+                "-X utf8",
+                "manage.py"
+            ],
+            "8": []
+        },
+        "django__django-15741": {
+            "1": [
+                "django.utils.formats.get_format",
+                "get_format",
+                "date",
+                "lazy string",
+                "659d2421c7adb",
+                "#20296"
+            ],
+            "2": [
+                "get_format",
+                "lazy string"
+            ],
+            "3": [
+                "get_format",
+                "lazy string"
+            ],
+            "4": [
+                "get_format",
+                "lazy string"
+            ],
+            "5": [
+                "django.utils.formats.get_format",
+                "get_format",
+                "date",
+                "_('Y-m-d')",
+                "lazy string",
+                "TypeError: getattr(): attribute name must be string"
+            ],
+            "6": [],
+            "7": [
+                "get_format",
+                "_('Y-m-d')",
+                "lazy string"
+            ]
+        },
+        "matplotlib__matplotlib-26208": {
+            "1": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim",
+                "dataLims",
+                "\u00b1inf",
+                "Matplotlib 3.4.0"
+            ],
+            "2": [],
+            "3": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim",
+                "dataLims",
+                "\u00b1inf"
+            ],
+            "4": [
+                "stackplot",
+                "twinx",
+                "plot"
+            ],
+            "5": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim",
+                "\u00b1inf"
+            ],
+            "6": [
+                "stackplot",
+                "twinx",
+                "plot"
+            ],
+            "7": [
+                "twinx",
+                "plot",
+                "dataLim"
+            ],
+            "8": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim",
+                "\u00b1inf"
+            ],
+            "9": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim"
+            ],
+            "10": [
+                "stackplot",
+                "plot",
+                "dataLim",
+                "\u00b1inf"
+            ],
+            "11": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim"
+            ],
+            "12": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim"
+            ],
+            "13": [
+                "twinx"
+            ],
+            "14": [],
+            "15": [],
+            "16": [
+                "stackplot",
+                "twinx",
+                "plot",
+                "dataLim",
+                "\u00b1inf"
+            ],
+            "17": []
+        },
+        "scikit-learn__scikit-learn-12682": {
+            "1": [
+                "SparseCoder",
+                "Lasso",
+                "algorithm='lasso_cd'",
+                "max_iter"
+            ],
+            "2": [
+                "SparseCoder",
+                "Lasso",
+                "max_iter"
+            ],
+            "3": [
+                "SparseCoder"
+            ],
+            "4": [
+                "SparseCoder",
+                "Lasso",
+                "algorithm='lasso_cd'",
+                "max_iter",
+                "SparseCoder.__init__"
+            ],
+            "5": [
+                "max_iter"
+            ],
+            "6": [
+                "SparseCoder",
+                "Lasso",
+                "max_iter",
+                "SparseCoder.__init__"
+            ],
+            "7": [
+                "SparseCoder",
+                "Lasso",
+                "max_iter",
+                "SparseCoder.__init__"
+            ],
+            "8": [],
+            "9": [],
+            "10": [],
+            "11": [
+                "SparseCoder",
+                "max_iter",
+                "SparseCoder.__init__"
+            ],
+            "12": [],
+            "13": [
+                "SparseCoder",
+                "max_iter"
+            ],
+            "14": [
+                "SparseCoder",
+                "Lasso",
+                "max_iter",
+                "SparseCoder.__init__"
+            ],
+            "15": [],
+            "16": [
+                "SparseCoder",
+                "Lasso",
+                "max_iter",
+                "SparseCoder.__init__"
+            ],
+            "17": []
+        },
+        "scikit-learn__scikit-learn-12973": {
+            "1": [
+                "LassoLarsIC",
+                "copy_X",
+                "fit"
+            ],
+            "2": [
+                "LassoLarsIC",
+                "copy_X",
+                "fit"
+            ],
+            "3": [],
+            "4": [
+                "LassoLarsIC",
+                "fit"
+            ],
+            "5": [
+                "LassoLarsIC",
+                "fit"
+            ],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [
+                "LassoLarsIC",
+                "copy_X"
+            ],
+            "10": [
+                "LassoLarsIC",
+                "copy_X"
+            ],
+            "11": [
+                "LassoLarsIC",
+                "copy_X",
+                "fit"
+            ],
+            "12": [
+                "LassoLarsIC",
+                "copy_X",
+                "fit"
+            ],
+            "13": [
+                "copy_X",
+                "fit"
+            ],
+            "14": [],
+            "15": [
+                "LassoLarsIC",
+                "copy_X",
+                "fit"
+            ],
+            "16": []
+        },
+        "sphinx-doc__sphinx-10449": {
+            "1": [
+                "conf.py"
+            ],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": []
+        },
+        "sphinx-doc__sphinx-8120": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [
+                "__init__"
+            ],
+            "8": [
+                "__init__"
+            ],
+            "9": [
+                "__init__"
+            ],
+            "10": [],
+            "11": [],
+            "12": [],
+            "13": [],
+            "14": [
+                "__init__"
+            ],
+            "15": [
+                "__init__"
+            ],
+            "16": [],
+            "17": [
+                "__init__"
+            ],
+            "18": []
+        },
+        "sympy__sympy-14976": {
+            "1": [
+                "S(1)/3",
+                "reduced precision"
+            ],
+            "2": [],
+            "3": [
+                "232/3"
+            ],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [
+                "232/3"
+            ],
+            "8": [],
+            "9": [
+                "232/3"
+            ],
+            "10": [],
+            "11": [
+                "232/3",
+                "nsolve",
+                "_lambdifygenerated",
+                "RisingFactorial"
+            ],
+            "12": []
+        }
+    }
+}

@@ -4,4 +4,4 @@
 - Qingzhi (Allen) Chen, qingzhi
 - Zhiju Lu, zhijulu2
 - Yuhan Ding, yuhand7
-- [Team member4], [NetID]
+- Bangji Yang, bangjiy2
