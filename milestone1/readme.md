@@ -1,0 +1,3 @@
+We observed that issues with detailed and entity-rich descriptions were generally resolved more smoothly. Reports that included specific function names, file paths, error messages, reproduction steps, and version information made it easier to identify the root cause and implement fixes. Clear technical details reduced ambiguity and minimized the need for back-and-forth clarification.
+
+In contrast, issues with vague descriptions or limited technical context tended to require more discussion before progress could be made. Overall, more precise and well-structured issue descriptions appeared to correlate with successful resolutions.
