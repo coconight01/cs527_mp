@@ -1,0 +1,146 @@
+{
+  "deepseek-v3": {
+    "django__django-12209": {
+      "view": 50,
+      "create": 23,
+      "str_replace": 15,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "django__django-14631": {
+      "view": 66,
+      "create": 0,
+      "str_replace": 33,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "django__django-14771": {
+      "view": 18,
+      "create": 0,
+      "str_replace": 4,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "django__django-15741": {
+      "view": 6,
+      "create": 0,
+      "str_replace": 7,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "matplotlib__matplotlib-26208": {
+      "view": 73,
+      "create": 16,
+      "str_replace": 13,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "scikit-learn__scikit-learn-12682": {
+      "view": 87,
+      "create": 0,
+      "str_replace": 31,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "scikit-learn__scikit-learn-12973": {
+      "view": 81,
+      "create": 0,
+      "str_replace": 4,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "sphinx-doc__sphinx-10449": {
+      "view": 30,
+      "create": 0,
+      "str_replace": 3,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "sphinx-doc__sphinx-8120": {
+      "view": 83,
+      "create": 0,
+      "str_replace": 15,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "sympy__sympy-14976": {
+      "view": 30,
+      "create": 11,
+      "str_replace": 5,
+      "insert": 0,
+      "undo_edit": 0
+    }
+  },
+  "gpt-5-mini": {
+    "astropy__astropy-7166": {
+      "view": 35,
+      "create": 0,
+      "str_replace": 30,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "django__django-11820": {
+      "view": 256,
+      "create": 6,
+      "str_replace": 70,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "django__django-15973": {
+      "view": 67,
+      "create": 0,
+      "str_replace": 549,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "django__django-16662": {
+      "view": 63,
+      "create": 0,
+      "str_replace": 25,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "matplotlib__matplotlib-24637": {
+      "view": 134,
+      "create": 0,
+      "str_replace": 14,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "pydata__xarray-3151": {
+      "view": 59,
+      "create": 0,
+      "str_replace": 16,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "scikit-learn__scikit-learn-12973": {
+      "view": 111,
+      "create": 0,
+      "str_replace": 26,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "sphinx-doc__sphinx-8638": {
+      "view": 310,
+      "create": 0,
+      "str_replace": 592,
+      "insert": 0,
+      "undo_edit": 0
+    },
+    "sympy__sympy-19346": {
+      "view": 234,
+      "create": 0,
+      "str_replace": 100,
+      "insert": 31,
+      "undo_edit": 0
+    },
+    "sympy__sympy-24213": {
+      "view": 33,
+      "create": 0,
+      "str_replace": 23,
+      "insert": 0,
+      "undo_edit": 0
+    }
+  }
+}
