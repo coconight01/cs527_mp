@@ -1,9 +1,9 @@
 import json
 import os
 
+current_dir = os.path.dirname(os.path.abspath(__file__))
 
 def count_tool_use(model_name: str, instance_id: str) -> dict: # This cannot be changed
-    current_dir = os.path.dirname(os.path.abspath(__file__))
     traj_path = os.path.join(current_dir, "..", "Trajectories", model_name, f"{instance_id}.traj")
 
     tool_count = {
@@ -36,7 +36,37 @@ def count_tool_use(model_name: str, instance_id: str) -> dict: # This cannot be 
 
 
 def locate_navigation(model_name: str, instance_id: str) -> list[int]: # This cannot be changed
-  pass
+    traj_path = os.path.join(current_dir, "..", "Trajectories", model_name, f"{instance_id}.traj")
+    with open(traj_path, "r", encoding="utf-8") as f:
+        traj_data = json.load(f)["trajectory"]
+
+    def is_navigation(action: str) -> bool:
+        action = action.strip()
+        if not action:
+            return False
+
+        if action.startswith("str_replace_editor"):
+            parts = action.split()
+            return len(parts) >= 2 and parts[1] == "view"
+
+        first_word = action.split()[0]
+
+        nav_actions = (
+            "find", "grep", "ls", "cd", "cat"  # specified in Task 2 Assignment Details
+            "head", "tail", "nl", "find_file", "search_file", "search_dir"  # I added these
+        )
+        if first_word in nav_actions:
+            return True
+
+        return False
+
+    steps = []
+    for i, step in enumerate(traj_data):
+        action = step.get("action", "")
+        if is_navigation(action):
+            steps.append(i)
+
+    return steps
 
 def locate_generated_tests(model_name: str, instance_id: str) -> dict: # This cannot be changed
   pass
@@ -80,4 +110,13 @@ if __name__ == "__main__":
         tool_use[model_name][traj_id] = count_tool_use(model_name, traj_id)
     with open("count_tool_use.json", "w", encoding="utf-8") as f:
         json.dump(tool_use, f, indent=2)
+
+    # Task 2
+    navigation = {}
+    for model_name, traj_id in CASES:
+        if model_name not in navigation:
+            navigation[model_name] = {}
+        navigation[model_name][traj_id] = locate_navigation(model_name, traj_id)
+    with open("locate_navigation.json", "w", encoding="utf-8") as f:
+        json.dump(navigation, f, indent=2)
 
