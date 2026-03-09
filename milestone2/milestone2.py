@@ -1,6 +1,6 @@
 import json
 import os
-
+import re
 current_dir = os.path.dirname(os.path.abspath(__file__))
 
 def count_tool_use(model_name: str, instance_id: str) -> dict: # This cannot be changed
@@ -68,8 +68,81 @@ def locate_navigation(model_name: str, instance_id: str) -> list[int]: # This ca
 
     return steps
 
-def locate_generated_tests(model_name: str, instance_id: str) -> dict: # This cannot be changed
-  pass
+def locate_generated_tests(model_name: str, instance_id: str) -> list:
+    traj_path = os.path.join(current_dir, "..", "Trajectories", model_name, f"{instance_id}.traj")
+    if not os.path.exists(traj_path): 
+        return []
+
+    with open(traj_path, "r", encoding="utf-8") as f:
+        traj_data = json.load(f).get("trajectory", [])
+
+    tests = {}
+    kws = ["reproduce", "repro", "test", "debug", "validate", "verify"]
+
+    for i, step in enumerate(traj_data):
+        action = (step.get("action") or "").strip()
+        thought = (step.get("thought") or "").lower()
+        
+        path = ""
+        code = ""
+
+        if action.startswith("str_replace_editor"):
+            parts = action.split()
+            if len(parts) >= 3 and parts[1] in ["create", "insert", "edit"]:
+                path = parts[2].strip("'\"")
+
+                if "--file_text" in action:
+                    code = action.split("--file_text", 1)[-1].strip()
+                elif "--new_str" in action:
+                    code = action.split("--new_str", 1)[-1].strip()
+
+        elif action.startswith("cat") and "<<" in action and ">" in action and ".py" in action:
+            m = re.search(r'>\s*(\S+\.py)', action)
+            if m:
+                path = m.group(1).strip("'\"")
+                lines = action.strip().split('\n')
+                if len(lines) > 2:
+                    code = '\n'.join(lines[1:-1]).strip()
+
+        if not path or not path.endswith(".py"):
+            continue
+
+        is_test = any(k in path.lower() or k in thought or k in action.lower() for k in kws)
+        if not is_test:
+            continue
+
+        code = code.strip("'\"").replace("\\n", "\n")
+
+        if path not in tests:
+            tests[path] = {
+                "path": path,
+                "step": i+1,#???  
+                "code": code,
+                "method_name": "",
+                "test_class_name": ""
+            }
+        else:
+            if code:
+                tests[path]["code"] = code
+
+        current_code = tests[path]["code"]
+        if current_code:
+            m_name = re.findall(r'def\s+(test_\w+)', current_code)
+            c_name = re.findall(r'class\s+(\w*Test\w*)', current_code)
+            tests[path]["method_name"] = m_name[0] if m_name else ""
+            tests[path]["test_class_name"] = c_name[0] if c_name else ""
+
+    return list(tests.values())
+
+def task3_dump(cases):
+    test_output = {}
+    for model_name, traj_id in cases:
+        if model_name not in test_output:
+            test_output[model_name] = {}
+        test_output[model_name][traj_id] = locate_generated_tests(model_name, traj_id)
+    
+    with open("locate_generated_tests.json", "w", encoding="utf-8") as f:
+        json.dump(test_output, f, indent=2)
 
 def count_fail_to_pass(model_name: str, instance_id: str) -> dict: # This cannot be changed
   pass
@@ -119,4 +192,7 @@ if __name__ == "__main__":
         navigation[model_name][traj_id] = locate_navigation(model_name, traj_id)
     with open("locate_navigation.json", "w", encoding="utf-8") as f:
         json.dump(navigation, f, indent=2)
+        
+    # Task 3
+    task3_dump(CASES)
 
