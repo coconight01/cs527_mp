@@ -1,9 +1,13 @@
 import json
 import os
 import re
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
 current_dir = os.path.dirname(os.path.abspath(__file__))
 
-def count_tool_use(model_name: str, instance_id: str) -> dict: # This cannot be changed
+def count_tool_use(model_name: str, instance_id: str) -> dict:
     traj_path = os.path.join(current_dir, "..", "Trajectories", model_name, f"{instance_id}.traj")
 
     tool_count = {
@@ -14,31 +18,40 @@ def count_tool_use(model_name: str, instance_id: str) -> dict: # This cannot be 
         "undo_edit": 0,
     }
 
+    if not os.path.exists(traj_path):
+        return tool_count
+
     with open(traj_path, "r", encoding="utf-8") as f:
-        traj_data = json.load(f)["trajectory"]
+        traj_data = json.load(f).get("trajectory", [])
 
     for step in traj_data:
-        query = step["query"]
+        query = step.get("query", [])
         for message in query:
-            if not message:  # Some messages are {}
+            if not message:  
                 continue
-            if message["role"] != "assistant":
+            if message.get("role") != "assistant":
                 continue
             if "tool_calls" not in message:
                 continue
             for tool_call in message["tool_calls"]:
                 if tool_call["function"]["name"] == "str_replace_editor":
-                    tool_name = json.loads(tool_call["function"]["arguments"])["command"]
-                    if tool_name in tool_count:
-                        tool_count[tool_name] += 1
+                    try:
+                        tool_name = json.loads(tool_call["function"]["arguments"])["command"]
+                        if tool_name in tool_count:
+                            tool_count[tool_name] += 1
+                    except Exception:
+                        pass
 
     return tool_count
 
 
-def locate_navigation(model_name: str, instance_id: str) -> list[int]: # This cannot be changed
+def locate_navigation(model_name: str, instance_id: str) -> list[int]:
     traj_path = os.path.join(current_dir, "..", "Trajectories", model_name, f"{instance_id}.traj")
+    if not os.path.exists(traj_path):
+        return []
+        
     with open(traj_path, "r", encoding="utf-8") as f:
-        traj_data = json.load(f)["trajectory"]
+        traj_data = json.load(f).get("trajectory", [])
 
     def is_navigation(action: str) -> bool:
         action = action.strip()
@@ -52,8 +65,8 @@ def locate_navigation(model_name: str, instance_id: str) -> list[int]: # This ca
         first_word = action.split()[0]
 
         nav_actions = (
-            "find", "grep", "ls", "cd", "cat"  # specified in Task 2 Assignment Details
-            "head", "tail", "nl", "find_file", "search_file", "search_dir"  # I added these
+            "find", "grep", "ls", "cd", "cat", 
+            "head", "tail", "nl", "find_file", "search_file", "search_dir" 
         )
         if first_word in nav_actions:
             return True
@@ -116,7 +129,7 @@ def locate_generated_tests(model_name: str, instance_id: str) -> list:
         if path not in tests:
             tests[path] = {
                 "path": path,
-                "step": i+1,#???  
+                "step": i+1,
                 "code": code,
                 "method_name": "",
                 "test_class_name": ""
@@ -144,11 +157,120 @@ def task3_dump(cases):
     with open("locate_generated_tests.json", "w", encoding="utf-8") as f:
         json.dump(test_output, f, indent=2)
 
-def count_fail_to_pass(model_name: str, instance_id: str) -> dict: # This cannot be changed
-  pass
+def count_fail_to_pass(model_name: str, instance_id: str) -> dict: 
+    traj_path = os.path.join(current_dir, "..", "Trajectories", model_name, f"{instance_id}.traj")
+    if not os.path.exists(traj_path): 
+        return {"count": 0, "tests": []}
 
-def plot_violin(): # You can change the signature of this function if you want to pass in arguments
-  pass
+    with open(traj_path, "r", encoding="utf-8") as f:
+        traj_data = json.load(f).get("trajectory", [])
+
+    # Get the generated test files identified by Task 3
+    generated_tests = locate_generated_tests(model_name, instance_id)
+    gen_test_map = {t["path"]: t["code"] for t in generated_tests}
+
+    # Record the state of each test file: untested -> failed -> passed -> passed_first
+    test_states = {path: "untested" for path in gen_test_map.keys()}
+    fail_to_pass_paths = set()
+
+    for step in traj_data:
+        action = step.get("action", "") or ""
+        observation = step.get("observation", "") or ""
+        
+        # Iterate through all the test file paths identified
+        for path in gen_test_map.keys():
+            # Check if the Agent is executing this test (usually contains file name and python/pytest instructions)
+            if path in action and ("python" in action or "pytest" in action or "./" in action):
+                
+                # Check if the run result is failed, match common error keywords
+                is_fail = any(err in observation for err in ["Traceback", "FAILED", "AssertionError", "Error", "Exception"])
+                
+                current_state = test_states[path]
+                
+                if is_fail:
+                    if current_state == "untested":
+                        test_states[path] = "failed"
+                else:
+                    if current_state == "untested":
+                        test_states[path] = "passed_first"
+                    elif current_state == "failed":
+                        test_states[path] = "passed"
+                        fail_to_pass_paths.add(path)
+
+    result_tests = []
+    for path in fail_to_pass_paths:
+        result_tests.append({
+            "path": path,
+            "code": gen_test_map[path]
+        })
+
+    return {
+        "count": len(result_tests),
+        "tests": result_tests
+    }
+
+def plot_violin():
+    json_path = os.path.join(current_dir, "fail_to_pass.json")
+    if not os.path.exists(json_path):
+        print("Please generate fail_to_pass.json first by running the script.")
+        return
+
+    with open(json_path, "r", encoding="utf-8") as f:
+        fail_to_pass_data = json.load(f)
+
+    # Bind the model name and test case name into a Tuple to accurately identify successful instances
+    RESOLVED_CASES = {
+        ("deepseek-v3", "django__django-12209"),
+        ("gpt-5-mini", "django__django-16662"),
+        ("gpt-5-mini", "pydata__xarray-3151"),
+        ("gpt-5-mini", "scikit-learn__scikit-learn-12973"),
+        ("gpt-5-mini", "sympy__sympy-24213")
+    }
+
+    plot_data = []
+
+    for model_name, traj_id in CASES:
+        # If the current model and ID are in our set, it is successful
+        is_successful = (model_name, traj_id) in RESOLVED_CASES
+
+        # Get the fail_to_pass count calculated earlier
+        count = 0
+        if model_name in fail_to_pass_data and traj_id in fail_to_pass_data[model_name]:
+            count = fail_to_pass_data[model_name][traj_id].get("count", 0)
+
+        status_label = "Successful" if is_successful else "Failing"
+        
+        plot_data.append({
+            "Model": model_name,
+            "Instance": traj_id,
+            "Status": status_label,
+            "Fail->Pass Count": count
+        })
+
+    df = pd.DataFrame(plot_data)
+
+    if df.empty:
+        return
+
+    plt.figure(figsize=(8, 6))
+
+    sns.violinplot(
+        data=df,
+        x="Status",
+        y="Fail->Pass Count",
+        hue="Status",
+        order=["Successful", "Failing"],
+        palette={"Successful": "lightgreen", "Failing": "lightcoral"},
+        inner="quartile" 
+    )
+
+    plt.title("Distribution of 'fail->pass' Tests in Trajectories")
+    plt.xlabel("Trajectory Status")
+    plt.ylabel("Number of Fail->Pass Tests")
+    plt.tight_layout()
+
+    plt.savefig("fail_to_pass.jpeg", format="jpeg", dpi=300)
+    plt.close()
 
 if __name__ == "__main__":
 
@@ -196,3 +318,14 @@ if __name__ == "__main__":
     # Task 3
     task3_dump(CASES)
 
+    # Task 4
+    fail_to_pass = {}
+    for model_name, traj_id in CASES:
+        if model_name not in fail_to_pass:
+            fail_to_pass[model_name] = {}
+        fail_to_pass[model_name][traj_id] = count_fail_to_pass(model_name, traj_id)
+        
+    with open("fail_to_pass.json", "w", encoding="utf-8") as f:
+        json.dump(fail_to_pass, f, indent=2)
+
+    plot_violin()

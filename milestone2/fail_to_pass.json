@@ -1,0 +1,96 @@
+{
+  "deepseek-v3": {
+    "django__django-12209": {
+      "count": 1,
+      "tests": [
+        {
+          "path": "/testbed/test_script.py",
+          "code": "import os\nimport django\nfrom django.db import models\nfrom uuid import uuid4\n\n# Set up Django environment\nos.environ.setdefault('\"'\"'DJANGO_SETTINGS_MODULE'\"'\"', '\"'\"'test_project.settings'\"'\"')\ndjango.setup()\n\n# Define the model\nclass Sample(models.Model):\n    id = models.UUIDField(primary_key=True, default=uuid4)\n    name = models.CharField(blank=True, max_length=100)\n\n# Create the database table\nfrom django.db import connection\nwith connection.schema_editor() as editor:\n    editor.create_model(Sample)\n\n# Test the behavior\ns0 = Sample.objects.create()  # First instance with auto-generated pk\ns1 = Sample(pk=s0.pk, name='\"'\"'Test 1'\"'\"')  # Second instance with explicit pk\ns1.save()  # Should not raise an error in Django 2.2, but does in Django 3.0"
+        }
+      ]
+    },
+    "django__django-14631": {
+      "count": 0,
+      "tests": []
+    },
+    "django__django-14771": {
+      "count": 0,
+      "tests": []
+    },
+    "django__django-15741": {
+      "count": 0,
+      "tests": []
+    },
+    "matplotlib__matplotlib-26208": {
+      "count": 0,
+      "tests": []
+    },
+    "scikit-learn__scikit-learn-12682": {
+      "count": 0,
+      "tests": []
+    },
+    "scikit-learn__scikit-learn-12973": {
+      "count": 0,
+      "tests": []
+    },
+    "sphinx-doc__sphinx-10449": {
+      "count": 0,
+      "tests": []
+    },
+    "sphinx-doc__sphinx-8120": {
+      "count": 0,
+      "tests": []
+    },
+    "sympy__sympy-14976": {
+      "count": 0,
+      "tests": []
+    }
+  },
+  "gpt-5-mini": {
+    "astropy__astropy-7166": {
+      "count": 0,
+      "tests": []
+    },
+    "django__django-11820": {
+      "count": 0,
+      "tests": []
+    },
+    "django__django-15973": {
+      "count": 0,
+      "tests": []
+    },
+    "django__django-16662": {
+      "count": 0,
+      "tests": []
+    },
+    "matplotlib__matplotlib-24637": {
+      "count": 0,
+      "tests": []
+    },
+    "pydata__xarray-3151": {
+      "count": 1,
+      "tests": [
+        {
+          "path": "/testbed/reproduce.py",
+          "code": "import xarray as xr\nimport numpy as np\n\n#yCoord = ['a', 'b', 'c']  # works without error\nyCoord = ['a', 'c', 'b']  # raises ValueError on combine\n\nds1 = xr.Dataset(\n    data_vars=dict(\n        data=(['x', 'y'], np.random.rand(3, 3))\n    ),\n    coords=dict(\n        x=[1, 2, 3],\n        y=yCoord\n    )\n)\n\nds2 = xr.Dataset(\n    data_vars=dict(\n        data=(['x', 'y'], np.random.rand(4, 3))\n    ),\n    coords = dict(\n        x=[4, 5, 6, 7],\n        y=yCoord\n    )\n)\n\nprint('Combining...')\ntry:\n    ds3 = xr.combine_by_coords((ds1, ds2))\n    print('Combined successfully')\n    print(ds3)\nexcept Exception as e:\n    print('Error:', type(e).__name__, e)\n    raise"
+        }
+      ]
+    },
+    "scikit-learn__scikit-learn-12973": {
+      "count": 0,
+      "tests": []
+    },
+    "sphinx-doc__sphinx-8638": {
+      "count": 0,
+      "tests": []
+    },
+    "sympy__sympy-19346": {
+      "count": 0,
+      "tests": []
+    },
+    "sympy__sympy-24213": {
+      "count": 0,
+      "tests": []
+    }
+  }
+}
