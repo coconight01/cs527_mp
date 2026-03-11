@@ -77,7 +77,7 @@ def locate_navigation(model_name: str, instance_id: str) -> list[int]:
     for i, step in enumerate(traj_data):
         action = step.get("action", "")
         if is_navigation(action):
-            steps.append(i)
+            steps.append(i + 1)
 
     return steps
 
