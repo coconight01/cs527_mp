@@ -43,7 +43,26 @@ def collect_graph_metrics(model_name: str, instance_id: str) -> dict:
 
 
 def detect_inefficiency_patterns(model_name: str, instance_id: str) -> dict:
-    pass
+    graph_file = Path(__file__).parent / "graphs" / f"{model_name}-{instance_id}.json"
+    with open(graph_file) as f:
+        graph_data = json.load(f)
+    analyzer = TrajectoryGraphAnalyzer(graph_data)
+    loc_summary = analyzer.get_localization_summary()
+    patch_summary = analyzer.get_patch_summary()
+    pattern_flags = {
+        # from patch summary
+        "repeat_failed_edit": patch_summary["repeat_failed_edit"],
+        "flip_flop": patch_summary["flip_flop"],
+        "abandonment": patch_summary["abandonment"],
+        # from localisation summary
+        "scroll_behavior": loc_summary["scroll_behavior"],
+        "back_and_forth_switch": loc_summary["back_and_forth_switch"],
+        "zoom_out": loc_summary["zoom_out"],
+    }
+    return {
+        "Status": graph_data["graph"]["resolution_status"],
+        "Patterns": [name for name, detected in pattern_flags.items() if detected],
+    }
 
 
 if __name__ == "__main__":
@@ -53,3 +72,10 @@ if __name__ == "__main__":
         task2[model][inst_id] = collect_graph_metrics(model, inst_id)
     with open("./graph_metrics.json", "w") as fo:
         json.dump(task2, fo, indent=2)
+
+    # task 3
+    task3 = {"gpt-5-mini": {}, "deepseek-v3": {}}
+    for model, inst_id in ALL_TRAJECTORIES:
+        task3[model][inst_id] = detect_inefficiency_patterns(model, inst_id)
+    with open("./inefficiency_patterns.json", "w") as fo:
+        json.dump(task3, fo, indent=2)
