@@ -1,0 +1,432 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "matplotlib__matplotlib-26208",
+    "debug_difficulty": "<15 min fix"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: create",
+      "args": {
+        "path": "/testbed/reproduce_bug.py",
+        "file_text": "import matplotlib.pyplot as plt\n\ndef print_datalim(*ax):\n    for ax_ in ax:\n        print(ax_.dataLim.intervaly, end=' / ')\n    print()\n\ndf1_index = ['16 May', '17 May']  # == df2_index\ndf1_values = [-22.717708333333402, 26.584999999999937]\ndf2_values = [-0.08501399999999998, -2.9833019999999966]\n\nfig, ax1 = plt.subplots()\n\nax1.stackplot(df1_index, df1_values)\nprint_datalim(ax1)\n\nax2 = ax1.twinx()  # instantiate a second axes that shares the same x-axis\nprint_datalim(ax1, ax2)\n\nax2.plot(df1_index, df2_values)\nprint_datalim(ax1, ax2)"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "create",
+      "id": "0:str_replace_editor: create"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/reproduce_bug.py"
+      ],
+      "flags": {},
+      "phases": [
+        "localization",
+        "localization",
+        "validation"
+      ],
+      "step_indices": [
+        1,
+        7,
+        9
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "1:python"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "2:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_axes.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "3:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/lib/matplotlib/stackplot.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "4:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_secondary_axes.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "5:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_axes.py",
+        "view_range": [
+          594,
+          625
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "6:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_secondary_axes.py",
+        "old_str": "def _set_lims(self):\n        \"\"\"\n        Set the limits based on parent limits and the convert method\n        between the parent and this secondary axes.\n        \"\"\"\n        if self._orientation == 'x':\n            lims = self._parent.get_xlim()\n            set_lim = self.set_xlim\n        else:  # 'y'\n            lims = self._parent.get_ylim()\n            set_lim = self.set_ylim\n        order = lims[0] < lims[1]\n        lims = self._functions[0](np.array(lims))\n        neworder = lims[0] < lims[1]\n        if neworder != order:\n            # Flip because the transform will take care of the flipping.\n            lims = lims[::-1]\n        set_lim(lims)",
+        "new_str": "def _set_lims(self):\n        \"\"\"\n        Set the limits based on parent limits and the convert method\n        between the parent and this secondary axes.\n        \"\"\"\n        if self._orientation == 'x':\n            lims = self._parent.get_xlim()\n            set_lim = self.set_xlim\n        else:  # 'y'\n            # Preserve original dataLim when dealing with y-axis\n            orig_datalim = self._parent.dataLim.intervaly\n            lims = self._parent.get_ylim()\n            set_lim = self.set_ylim\n            \n        order = lims[0] < lims[1]\n        lims = self._functions[0](np.array(lims))\n        neworder = lims[0] < lims[1]\n        if neworder != order:\n            # Flip because the transform will take care of the flipping.\n            lims = lims[::-1]\n        set_lim(lims)\n        \n        if self._orientation == 'y':\n            # Restore original dataLim for primary axis\n            self._parent.dataLim.intervaly = orig_datalim",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "7:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_axes.py",
+        "view_range": [
+          4000,
+          4500
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "8:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_axes.py",
+        "old_str": "def twinx(self):\n        \"\"\"\n        Create a twin Axes sharing the xaxis.\n\n        Create a new Axes instance with an invisible x-axis and an independent\n        y-axis positioned opposite to the original one (i.e. at right). The\n        y-axis of self will have ticks on left and the returned axes will\n        have ticks on the right.\n        \"\"\"\n        ax2 = self.figure.add_axes(self.get_position(True), sharex=self,\n                                  frameon=False)\n        ax2.yaxis.tick_right()\n        ax2.yaxis.set_label_position('right')\n        ax2.yaxis.set_offset_position('right')\n        self.yaxis.tick_left()\n        ax2.xaxis.set_visible(False)\n        ax2.patch.set_visible(False)\n        return ax2",
+        "new_str": "def twinx(self):\n        \"\"\"\n        Create a twin Axes sharing the xaxis.\n\n        Create a new Axes instance with an invisible x-axis and an independent\n        y-axis positioned opposite to the original one (i.e. at right). The\n        y-axis of self will have ticks on left and the returned axes will\n        have ticks on the right.\n        \"\"\"\n        # Preserve original dataLim before creating twin\n        orig_datalim = self.dataLim.intervaly\n        \n        ax2 = self.figure.add_axes(self.get_position(True), sharex=self,\n                                  frameon=False)\n        ax2.yaxis.tick_right()\n        ax2.yaxis.set_label_position('right')\n        ax2.yaxis.set_offset_position('right')\n        self.yaxis.tick_left()\n        ax2.xaxis.set_visible(False)\n        ax2.patch.set_visible(False)\n        \n        # Restore original dataLim after twin creation\n        self.dataLim.intervaly = orig_datalim\n        return ax2",
+        "edit_status": "failure: not found"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        11
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "9:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_axes.py",
+        "view_range": [
+          590,
+          630
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        12
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "10:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/lib/matplotlib/axes/_axes.py",
+        "view_range": [
+          500,
+          590
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        13
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "11:str_replace_editor: view"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        14,
+        16
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "12:submit"
+    },
+    {
+      "label": "rm",
+      "args": [
+        "/testbed/reproduce_bug.py"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        15
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "13:rm"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: create",
+      "target": "1:python",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:python",
+      "target": "2:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "1:python",
+      "target": "7:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "1:python",
+      "target": "8:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: view",
+      "target": "3:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "2:str_replace_editor: view",
+      "target": "3:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "type": "hier",
+      "source": "2:str_replace_editor: view",
+      "target": "4:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "2:str_replace_editor: view",
+      "target": "5:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:str_replace_editor: view",
+      "target": "4:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "3:str_replace_editor: view",
+      "target": "8:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "3:str_replace_editor: view",
+      "target": "10:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "3:str_replace_editor: view",
+      "target": "11:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:str_replace_editor: view",
+      "target": "5:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:str_replace_editor: view",
+      "target": "6:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:str_replace_editor: view",
+      "target": "1:python",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "7:str_replace_editor: str_replace",
+      "target": "1:python",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "8:str_replace_editor: view",
+      "target": "9:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "9:str_replace_editor: str_replace",
+      "target": "10:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "10:str_replace_editor: view",
+      "target": "11:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "10:str_replace_editor: view",
+      "target": "6:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "11:str_replace_editor: view",
+      "target": "12:submit",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "12:submit",
+      "target": "13:rm",
+      "key": 0
+    },
+    {
+      "label": "16",
+      "type": "exec",
+      "source": "13:rm",
+      "target": "12:submit",
+      "key": 0
+    }
+  ]
+}

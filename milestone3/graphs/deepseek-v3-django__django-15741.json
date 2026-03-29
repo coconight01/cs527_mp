@@ -1,0 +1,146 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "django__django-15741",
+    "debug_difficulty": "<15 min fix"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/utils/formats.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        1,
+        4
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "1:think"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/utils/formats.py",
+        "old_str": "import datetime\nimport decimal\nimport functools\nimport re\nimport unicodedata\nfrom importlib import import_module\n\nfrom django.conf import settings\nfrom django.utils import dateformat, numberformat\nfrom django.utils.functional import lazy\nfrom django.utils.translation import check_for_language, get_language, to_locale",
+        "new_str": "import datetime\nimport decimal\nimport functools\nimport re\nimport unicodedata\nfrom importlib import import_module\n\nfrom django.conf import settings\nfrom django.utils import dateformat, numberformat\nfrom django.utils.functional import lazy, is_lazy\nfrom django.utils.translation import check_for_language, get_language, to_locale",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "2:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/utils/formats.py",
+        "old_str": "def get_format(format_type, lang=None, use_l10n=None):\n    \"\"\"\n    For a specific format type, return the format for the current\n    language (locale). Default to the format in the settings.\n    format_type is the name of the format, e.g. 'DATE_FORMAT'.\n\n    If use_l10n is provided and is not None, it forces the value to\n    be localized (or not), overriding the value of settings.USE_L10N.\n    \"\"\"\n    if use_l10n is None:\n        try:\n            use_l10n = settings._USE_L10N_INTERNAL\n        except AttributeError:\n            use_l10n = settings.USE_L10N\n    if use_l10n and lang is None:\n        lang = get_language()",
+        "new_str": "def get_format(format_type, lang=None, use_l10n=None):\n    \"\"\"\n    For a specific format type, return the format for the current\n    language (locale). Default to the format in the settings.\n    format_type is the name of the format, e.g. 'DATE_FORMAT'.\n\n    If use_l10n is provided and is not None, it forces the value to\n    be localized (or not), overriding the value of settings.USE_L10N.\n    \"\"\"\n    if is_lazy(format_type):\n        format_type = str(format_type)\n    if use_l10n is None:\n        try:\n            use_l10n = settings._USE_L10N_INTERNAL\n        except AttributeError:\n            use_l10n = settings.USE_L10N\n    if use_l10n and lang is None:\n        lang = get_language()",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "3:str_replace_editor: str_replace"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        5,
+        6
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "4:submit"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:think",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:think",
+      "target": "2:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "1:think",
+      "target": "4:submit",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: str_replace",
+      "target": "3:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:str_replace_editor: str_replace",
+      "target": "1:think",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "4:submit",
+      "target": "4:submit",
+      "key": 0
+    }
+  ]
+}

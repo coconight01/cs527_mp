@@ -1,0 +1,587 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "sphinx-doc__sphinx-8120",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "cd",
+      "args": [
+        "/testbed"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "",
+      "command": "cd",
+      "subcommand": "",
+      "id": "0:cd"
+    },
+    {
+      "label": "git",
+      "args": [
+        "clone",
+        "https://github.com/jonascj/sphinx-test-locale-override.git"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "",
+      "command": "git",
+      "subcommand": "",
+      "id": "1:git"
+    },
+    {
+      "label": "cd",
+      "args": [
+        "sphinx-test-locale-override"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "",
+      "command": "cd",
+      "subcommand": "",
+      "id": "2:cd"
+    },
+    {
+      "label": "git",
+      "args": [
+        "checkout",
+        "8dea4cd"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "",
+      "command": "git",
+      "subcommand": "",
+      "id": "3:git"
+    },
+    {
+      "label": "pip",
+      "args": [
+        "install",
+        "sphinx"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "",
+      "command": "pip",
+      "subcommand": "",
+      "id": "4:pip"
+    },
+    {
+      "label": "make",
+      "args": [
+        "html"
+      ],
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        0,
+        7,
+        10,
+        14
+      ],
+      "tool": "",
+      "command": "make",
+      "subcommand": "",
+      "id": "5:make"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "6:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sphinx-test-locale-override/conf.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "7:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sphinx-test-locale-override/locale"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "8:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "9:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sphinx/locale/__init__.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "10:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sphinx/locale/__init__.py",
+        "old_str": "def init(locale_dirs: List[str], language: str,\n         catalog: str = 'sphinx', namespace: str = 'general') -> Tuple[NullTranslations, bool]:\n    \"\"\"Look for message catalogs in `locale_dirs` and *ensure* that there is at\n    least a NullTranslations catalog set in `translators`. If called multiple\n    times or if several ``.mo`` files are found, their contents are merged\n    together (thus making ``init`` reentrant).\n    \"\"\"\n    global translators\n    translator = translators.get((namespace, catalog))\n    # ignore previously failed attempts to find message catalogs\n    if translator.__class__ is NullTranslations:\n        translator = None\n    # the None entry is the system's default locale path\n    has_translation = True\n\n    if language and '_' in language:\n        # for language having country code (like \"de_AT\")\n        languages = [language, language.split('_')[0]]\n    else:\n        languages = [language]\n\n    # loading\n    for dir_ in locale_dirs:\n        try:\n            trans = gettext.translation(catalog, localedir=dir_, languages=languages)\n            if translator is None:\n                translator = trans\n            else:\n                translator.add_fallback(trans)\n        except Exception:\n            # Language couldn't be found in the specified path\n            pass\n    # guarantee translators[(namespace, catalog)] exists\n    if translator is None:\n        translator = NullTranslations()\n        has_translation = False\n    translators[(namespace, catalog)] = translator\n    return translator, has_translation",
+        "new_str": "def init(locale_dirs: List[str], language: str,\n         catalog: str = 'sphinx', namespace: str = 'general') -> Tuple[NullTranslations, bool]:\n    \"\"\"Look for message catalogs in `locale_dirs` and *ensure* that there is at\n    least a NullTranslations catalog set in `translators`. If called multiple\n    times or if several ``.mo`` files are found, their contents are merged\n    together (thus making ``init`` reentrant).\n    \"\"\"\n    global translators\n    # Clear existing translations for this catalog to ensure custom translations take precedence\n    if (namespace, catalog) in translators:\n        del translators[(namespace, catalog)]\n    translator = None\n    has_translation = True\n\n    if language and '_' in language:\n        # for language having country code (like \"de_AT\")\n        languages = [language, language.split('_')[0]]\n    else:\n        languages = [language]\n\n    # loading\n    for dir_ in locale_dirs:\n        try:\n            trans = gettext.translation(catalog, localedir=dir_, languages=languages)\n            if translator is None:\n                translator = trans\n            else:\n                translator.add_fallback(trans)\n        except Exception:\n            # Language couldn't be found in the specified path\n            pass\n    # guarantee translators[(namespace, catalog)] exists\n    if translator is None:\n        translator = NullTranslations()\n        has_translation = False\n    translators[(namespace, catalog)] = translator\n    return translator, has_translation",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "11:str_replace_editor: str_replace"
+    },
+    {
+      "label": "cd",
+      "args": [
+        "/testbed/sphinx-test-locale-override"
+      ],
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        7,
+        10,
+        14
+      ],
+      "tool": "",
+      "command": "cd",
+      "subcommand": "",
+      "id": "12:cd"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        8,
+        16
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "13:think"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        9,
+        17
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "14:submit"
+    },
+    {
+      "label": "rm",
+      "args": [
+        "_build"
+      ],
+      "flags": {
+        "r": true,
+        "f": true
+      },
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        10,
+        14
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "15:rm"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sphinx-test-locale-override/_build/html/index.html"
+      },
+      "flags": {},
+      "phases": [
+        "localization",
+        "localization"
+      ],
+      "step_indices": [
+        11,
+        15
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "16:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sphinx-test-locale-override/locale/da/LC_MESSAGES/sphinx.po"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        12
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "17:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sphinx/locale/__init__.py",
+        "old_str": "def init(locale_dirs: List[str], language: str,\n         catalog: str = 'sphinx', namespace: str = 'general') -> Tuple[NullTranslations, bool]:\n    \"\"\"Look for message catalogs in `locale_dirs` and *ensure* that there is at\n    least a NullTranslations catalog set in `translators`. If called multiple\n    times or if several ``.mo`` files are found, their contents are merged\n    together (thus making ``init`` reentrant).\n    \"\"\"\n    global translators\n    # Clear existing translations for this catalog to ensure custom translations take precedence\n    if (namespace, catalog) in translators:\n        del translators[(namespace, catalog)]\n    translator = None\n    has_translation = True\n\n    if language and '_' in language:\n        # for language having country code (like \"de_AT\")\n        languages = [language, language.split('_')[0]]\n    else:\n        languages = [language]\n\n    # loading\n    for dir_ in locale_dirs:\n        try:\n            trans = gettext.translation(catalog, localedir=dir_, languages=languages)\n            if translator is None:\n                translator = trans\n            else:\n                translator.add_fallback(trans)\n        except Exception:\n            # Language couldn't be found in the specified path\n            pass\n    # guarantee translators[(namespace, catalog)] exists\n    if translator is None:\n        translator = NullTranslations()\n        has_translation = False\n    translators[(namespace, catalog)] = translator\n    return translator, has_translation",
+        "new_str": "def init(locale_dirs: List[str], language: str,\n         catalog: str = 'sphinx', namespace: str = 'general') -> Tuple[NullTranslations, bool]:\n    \"\"\"Look for message catalogs in `locale_dirs` and *ensure* that there is at\n    least a NullTranslations catalog set in `translators`. If called multiple\n    times or if several ``.mo`` files are found, their contents are merged\n    together (thus making ``init`` reentrant).\n    \"\"\"\n    global translators\n    # Clear ALL existing translations to ensure complete reload\n    translators.clear()\n    translator = None\n    has_translation = True\n\n    if language and '_' in language:\n        # for language having country code (like \"de_AT\")\n        languages = [language, language.split('_')[0]]\n    else:\n        languages = [language]\n\n    # loading\n    for dir_ in locale_dirs:\n        try:\n            trans = gettext.translation(catalog, localedir=dir_, languages=languages)\n            if translator is None:\n                translator = trans\n            else:\n                translator.add_fallback(trans)\n        except Exception:\n            # Language couldn't be found in the specified path\n            pass\n    \n    # Always fall back to NullTranslations if no translation found\n    if translator is None:\n        translator = NullTranslations()\n        has_translation = False\n    \n    # Clear again before setting the new translator to ensure no leftovers\n    translators.clear()\n    translators[(namespace, catalog)] = translator\n    return translator, has_translation",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        13
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "18:str_replace_editor: str_replace"
+    }
+  ],
+  "edges": [
+    {
+      "label": "0",
+      "type": "exec",
+      "source": "0:cd",
+      "target": "1:git",
+      "key": 0
+    },
+    {
+      "label": "0",
+      "type": "exec",
+      "source": "1:git",
+      "target": "2:cd",
+      "key": 0
+    },
+    {
+      "label": "0",
+      "type": "exec",
+      "source": "2:cd",
+      "target": "3:git",
+      "key": 0
+    },
+    {
+      "label": "0",
+      "type": "exec",
+      "source": "3:git",
+      "target": "4:pip",
+      "key": 0
+    },
+    {
+      "label": "0",
+      "type": "exec",
+      "source": "4:pip",
+      "target": "5:make",
+      "key": 0
+    },
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "5:make",
+      "target": "6:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "5:make",
+      "target": "13:think",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "5:make",
+      "target": "16:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "5:make",
+      "target": "16:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "6:str_replace_editor: view",
+      "target": "7:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "6:str_replace_editor: view",
+      "target": "7:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "type": "hier",
+      "source": "6:str_replace_editor: view",
+      "target": "8:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "6:str_replace_editor: view",
+      "target": "10:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "6:str_replace_editor: view",
+      "target": "16:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "7:str_replace_editor: view",
+      "target": "8:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "8:str_replace_editor: view",
+      "target": "9:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "8:str_replace_editor: view",
+      "target": "9:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "9:str_replace_editor: view",
+      "target": "10:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "9:str_replace_editor: view",
+      "target": "17:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "10:str_replace_editor: view",
+      "target": "11:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "11:str_replace_editor: str_replace",
+      "target": "12:cd",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "12:cd",
+      "target": "5:make",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "12:cd",
+      "target": "15:rm",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "12:cd",
+      "target": "15:rm",
+      "key": 1
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "13:think",
+      "target": "14:submit",
+      "key": 0
+    },
+    {
+      "label": "17",
+      "type": "exec",
+      "source": "13:think",
+      "target": "14:submit",
+      "key": 1
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "14:submit",
+      "target": "12:cd",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "15:rm",
+      "target": "5:make",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "15:rm",
+      "target": "5:make",
+      "key": 1
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "16:str_replace_editor: view",
+      "target": "17:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "16",
+      "type": "exec",
+      "source": "16:str_replace_editor: view",
+      "target": "13:think",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "17:str_replace_editor: view",
+      "target": "18:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "18:str_replace_editor: str_replace",
+      "target": "12:cd",
+      "key": 0
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "scikit-learn__scikit-learn-12682",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sklearn/decomposition"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "2:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "view_range": [
+          916,
+          1019
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "3:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "view_range": [
+          859,
+          875
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "4:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "view_range": [
+          877,
+          913
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "5:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "old_str": "    def _set_sparse_coding_params(self, n_components,\n                                  transform_algorithm='omp',\n                                  transform_n_nonzero_coefs=None,\n                                  transform_alpha=None, split_sign=False,\n                                  n_jobs=None, positive_code=False):\n        self.n_components = n_components\n        self.transform_algorithm = transform_algorithm\n        self.transform_n_nonzero_coefs = transform_n_nonzero_coefs\n        self.transform_alpha = transform_alpha\n        self.split_sign = split_sign\n        self.n_jobs = n_jobs\n        self.positive_code = positive_code",
+        "new_str": "    def _set_sparse_coding_params(self, n_components,\n                                  transform_algorithm='omp',\n                                  transform_n_nonzero_coefs=None,\n                                  transform_alpha=None, split_sign=False,\n                                  n_jobs=None, positive_code=False,\n                                  max_iter=1000):\n        self.n_components = n_components\n        self.transform_algorithm = transform_algorithm\n        self.transform_n_nonzero_coefs = transform_n_nonzero_coefs\n        self.transform_alpha = transform_alpha\n        self.split_sign = split_sign\n        self.n_jobs = n_jobs\n        self.positive_code = positive_code\n        self.max_iter = max_iter",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "6:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "old_str": "    def __init__(self, dictionary, transform_algorithm='omp',\n                 transform_n_nonzero_coefs=None, transform_alpha=None,\n                 split_sign=False, n_jobs=None, positive_code=False):\n        self._set_sparse_coding_params(dictionary.shape[0],\n                                       transform_algorithm,\n                                       transform_n_nonzero_coefs,\n                                       transform_alpha, split_sign, n_jobs,\n                                       positive_code)",
+        "new_str": "    def __init__(self, dictionary, transform_algorithm='omp',\n                 transform_n_nonzero_coefs=None, transform_alpha=None,\n                 split_sign=False, n_jobs=None, positive_code=False,\n                 max_iter=1000):\n        self._set_sparse_coding_params(dictionary.shape[0],\n                                       transform_algorithm,\n                                       transform_n_nonzero_coefs,\n                                       transform_alpha, split_sign, n_jobs,\n                                       positive_code, max_iter)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "7:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "old_str": "        code = sparse_encode(\n            X, self.components_, algorithm=self.transform_algorithm,\n            n_nonzero_coefs=self.transform_n_nonzero_coefs,\n            alpha=self.transform_alpha, n_jobs=self.n_jobs,\n            positive=self.positive_code)",
+        "new_str": "        code = sparse_encode(\n            X, self.components_, algorithm=self.transform_algorithm,\n            n_nonzero_coefs=self.transform_n_nonzero_coefs,\n            alpha=self.transform_alpha, n_jobs=self.n_jobs,\n            positive=self.positive_code, max_iter=self.max_iter)",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "8:str_replace_editor: str_replace"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        9,
+        11,
+        13,
+        15
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "9:think"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "view_range": [
+          916,
+          990
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "10:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/sklearn/decomposition/dict_learning.py",
+        "old_str": "    positive_code : bool\n        Whether to enforce positivity when finding the code.\n\n        .. versionadded:: 0.20\n\n    Attributes",
+        "new_str": "    positive_code : bool\n        Whether to enforce positivity when finding the code.\n\n        .. versionadded:: 0.20\n\n    max_iter : int, default=1000\n        Maximum number of iterations to perform when using 'lasso_cd' algorithm.\n        Only used when `transform_algorithm='lasso_cd'`.\n\n    Attributes",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        12
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "11:str_replace_editor: str_replace"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        14,
+        16
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "12:submit"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: view",
+      "target": "3:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "2:str_replace_editor: view",
+      "target": "3:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "type": "hier",
+      "source": "2:str_replace_editor: view",
+      "target": "4:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "2:str_replace_editor: view",
+      "target": "5:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:str_replace_editor: view",
+      "target": "4:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "3:str_replace_editor: view",
+      "target": "10:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:str_replace_editor: view",
+      "target": "5:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:str_replace_editor: view",
+      "target": "6:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:str_replace_editor: str_replace",
+      "target": "7:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "7:str_replace_editor: str_replace",
+      "target": "8:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "8:str_replace_editor: str_replace",
+      "target": "9:think",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "9:think",
+      "target": "10:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "9:think",
+      "target": "11:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "9:think",
+      "target": "12:submit",
+      "key": 0
+    },
+    {
+      "label": "16",
+      "type": "exec",
+      "source": "9:think",
+      "target": "12:submit",
+      "key": 1
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "10:str_replace_editor: view",
+      "target": "9:think",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "11:str_replace_editor: str_replace",
+      "target": "9:think",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "12:submit",
+      "target": "9:think",
+      "key": 0
+    }
+  ]
+}

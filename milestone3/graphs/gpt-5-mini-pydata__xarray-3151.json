@@ -1,0 +1,479 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "resolved",
+    "instance_name": "pydata__xarray-3151",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed",
+        "file_text": "",
+        "view_range": [
+          1,
+          200
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 1
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed",
+        "file_text": "",
+        "view_range": [],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 1
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed",
+        "file_text": "",
+        "view_range": [
+          1,
+          -1
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 1
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "2:str_replace_editor: view"
+    },
+    {
+      "label": "ls",
+      "args": [
+        "/testbed"
+      ],
+      "flags": {
+        "l": true,
+        "a": true
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "",
+      "command": "ls",
+      "subcommand": "",
+      "id": "3:ls"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/xarray/core/combine.py"
+      ],
+      "flags": {
+        "n": "1,240p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "4:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/xarray/core/combine.py"
+      ],
+      "flags": {
+        "n": "240,480p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "5:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/xarray/core/combine.py"
+      ],
+      "flags": {
+        "n": "480,960p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "6:sed"
+    },
+    {
+      "label": "cat",
+      "args": [
+        ">",
+        "/testbed/reproduce.py",
+        "import xarray as xr\nimport numpy as np\n\n#yCoord = ['a', 'b', 'c']  # works without error\nyCoord = ['a', 'c', 'b']  # raises ValueError on combine\n\nds1 = xr.Dataset(\n    data_vars=dict(\n        data=(['x', 'y'], np.random.rand(3, 3))\n    ),\n    coords=dict(\n        x=[1, 2, 3],\n        y=yCoord\n    )\n)\n\nds2 = xr.Dataset(\n    data_vars=dict(\n        data=(['x', 'y'], np.random.rand(4, 3))\n    ),\n    coords = dict(\n        x=[4, 5, 6, 7],\n        y=yCoord\n    )\n)\n\nprint('Combining...')\ntry:\n    ds3 = xr.combine_by_coords((ds1, ds2))\n    print('Combined successfully')\n    print(ds3)\nexcept Exception as e:\n    print('Error:', type(e).__name__, e)\n    raise"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "",
+      "command": "cat",
+      "subcommand": "",
+      "id": "7:cat"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/reproduce.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation",
+        "validation"
+      ],
+      "step_indices": [
+        8,
+        12
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "8:python"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/xarray/core/combine.py",
+        "file_text": "",
+        "view_range": [],
+        "old_str": "        # Check the overall coordinates are monotonically increasing\n        for dim in concatenated.dims:\n            if dim in concatenated:\n                indexes = concatenated.indexes.get(dim)\n                if not (indexes.is_monotonic_increasing\n                        or indexes.is_monotonic_decreasing):\n                    raise ValueError(\"Resulting object does not have monotonic\"\n                                     \" global indexes along dimension {}\"\n                                     .format(dim))",
+        "new_str": "        # Check the overall coordinates are monotonically increasing\n        # Only check dimensions which were used for concatenation. If a\n        # coordinate dimension did not vary between datasets (i.e. it was\n        # identical on each input dataset) then it should be ignored for the\n        # purposes of monotonicity checks (see GH PR description).\n        for dim in concatenated.dims:\n            if dim not in concat_dims:\n                # skip dims that were identical across datasets\n                continue\n            if dim in concatenated:\n                indexes = concatenated.indexes.get(dim)\n                if not (indexes.is_monotonic_increasing\n                        or indexes.is_monotonic_decreasing):\n                    raise ValueError(\"Resulting object does not have monotonic\"\n                                     \" global indexes along dimension {}\"\n                                     .format(dim))",
+        "insert_line": 1,
+        "edit_status": "failure: unknown"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        9
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "9:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/xarray/core/combine.py",
+        "file_text": "",
+        "view_range": [
+          460,
+          540
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 1
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "10:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/xarray/core/combine.py",
+        "file_text": "",
+        "view_range": [
+          1,
+          1
+        ],
+        "old_str": "        # Check the overall coordinates are monotonically increasing\n        for dim in concatenated.dims:\n            if dim in concatenated:\n                indexes = concatenated.indexes.get(dim)\n                if not (indexes.is_monotonic_increasing\n                        or indexes.is_monotonic_decreasing):\n                    raise ValueError(\"Resulting object does not have monotonic\"\n                                     \" global indexes along dimension {}\"\n                                     .format(dim))",
+        "new_str": "        # Check the overall coordinates are monotonically increasing\n        # Only check dimensions which were used for concatenation. If a\n        # coordinate dimension did not vary between datasets (i.e. it was\n        # identical on each input dataset) then it should be ignored for the\n        # purposes of monotonicity checks (see GH PR description).\n        for dim in concatenated.dims:\n            if dim not in concat_dims:\n                # skip dims that were identical across datasets\n                continue\n            if dim in concatenated:\n                indexes = concatenated.indexes.get(dim)\n                if not (indexes.is_monotonic_increasing\n                        or indexes.is_monotonic_decreasing):\n                    raise ValueError(\"Resulting object does not have monotonic\"\n                                     \" global indexes along dimension {}\"\n                                     .format(dim))",
+        "insert_line": 1,
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        11
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "11:str_replace_editor: str_replace"
+    },
+    {
+      "label": "python",
+      "args": [
+        "-",
+        "import xarray as xr\nimport numpy as np\n\ndef test(yCoord):\n    ds1 = xr.Dataset(\n        data_vars=dict(\n            data=(['x', 'y'], np.random.rand(3, 3))\n        ),\n        coords=dict(\n            x=[1, 2, 3],\n            y=yCoord\n        )\n    )\n\n    ds2 = xr.Dataset(\n        data_vars=dict(\n            data=(['x', 'y'], np.random.rand(4, 3))\n        ),\n        coords = dict(\n            x=[4, 5, 6, 7],\n            y=yCoord\n        )\n    )\n    print('yCoord:', yCoord)\n    print('Combine...')\n    print(xr.combine_by_coords((ds1, ds2)))\n\nprint('Test monotonic yCoord')\ntest(['a','b','c'])\nprint('\\nTest non-monotonic identical yCoord')\ntest(['a','c','b'])"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        13
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "12:python"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        14,
+        17
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "13:think"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        15,
+        18
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "14:submit"
+    },
+    {
+      "label": "complex_command",
+      "args": [
+        "rm /testbed/reproduce.py && python - << 'PY'\nimport xarray as xr\nimport numpy as np\n\ndefs = [(['a','b','c']), (['a','c','b'])]\nfor yCoord in defs:\n    ds1 = xr.Dataset(data_vars=dict(data=(['x','y'], np.random.rand(3,3))), coords=dict(x=[1,2,3], y=yCoord))\n    ds2 = xr.Dataset(data_vars=dict(data=(['x','y'], np.random.rand(4,3))), coords=dict(x=[4,5,6,7], y=yCoord))\n    print('yCoord:', yCoord)\n    print(xr.combine_by_coords((ds1, ds2)).coords)\nPY"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        16
+      ],
+      "tool": "",
+      "command": "complex_command",
+      "subcommand": "",
+      "id": "15:complex_command"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: view",
+      "target": "3:ls",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:ls",
+      "target": "4:sed",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:sed",
+      "target": "5:sed",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:sed",
+      "target": "6:sed",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:sed",
+      "target": "7:cat",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "7:cat",
+      "target": "8:python",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "8:python",
+      "target": "9:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "8:python",
+      "target": "12:python",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "9:str_replace_editor: str_replace",
+      "target": "10:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "10:str_replace_editor: view",
+      "target": "11:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "11:str_replace_editor: str_replace",
+      "target": "8:python",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "12:python",
+      "target": "13:think",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "13:think",
+      "target": "14:submit",
+      "key": 0
+    },
+    {
+      "label": "18",
+      "type": "exec",
+      "source": "13:think",
+      "target": "14:submit",
+      "key": 1
+    },
+    {
+      "label": "16",
+      "type": "exec",
+      "source": "14:submit",
+      "target": "15:complex_command",
+      "key": 0
+    },
+    {
+      "label": "17",
+      "type": "exec",
+      "source": "15:complex_command",
+      "target": "13:think",
+      "key": 0
+    }
+  ]
+}

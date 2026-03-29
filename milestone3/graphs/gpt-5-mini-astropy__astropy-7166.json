@@ -1,0 +1,852 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "astropy__astropy-7166",
+    "debug_difficulty": "<15 min fix"
+  },
+  "nodes": [
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        0,
+        25,
+        28
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "0:think"
+    },
+    {
+      "label": "ls",
+      "args": [
+        "/testbed"
+      ],
+      "flags": {
+        "l": true,
+        "a": true
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "",
+      "command": "ls",
+      "subcommand": "",
+      "id": "1:ls"
+    },
+    {
+      "label": "ls",
+      "args": [
+        "/testbed",
+        "|",
+        "sed"
+      ],
+      "flags": {
+        "l": true,
+        "a": true,
+        "n": "1,200p"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "",
+      "command": "ls",
+      "subcommand": "",
+      "id": "2:ls"
+    },
+    {
+      "label": "grep",
+      "args": [],
+      "flags": {
+        "R": "InheritDocstrings",
+        "n": "/testbed"
+      },
+      "phases": [
+        "localization",
+        "localization"
+      ],
+      "step_indices": [
+        2,
+        11
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "3:grep"
+    },
+    {
+      "label": "true",
+      "args": [],
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        2,
+        6,
+        11,
+        27
+      ],
+      "tool": "",
+      "command": "true",
+      "subcommand": "",
+      "id": "4:true"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/astropy/utils/misc.py"
+      ],
+      "flags": {
+        "n": "1,260p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "5:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/astropy/utils/misc.py"
+      ],
+      "flags": {
+        "n": "260,580p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "6:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/astropy/utils/tests/test_misc.py"
+      ],
+      "flags": {
+        "n": "1,240p"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "7:sed"
+    },
+    {
+      "label": "grep",
+      "args": [],
+      "flags": {
+        "R": "property",
+        "n": "/testbed/astropy/utils/tests"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "8:grep"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/astropy/utils/tests/test_decorators.py"
+      ],
+      "flags": {
+        "n": "1,260p"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "9:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/astropy/utils/tests/test_decorators.py"
+      ],
+      "flags": {
+        "n": "260,600p"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "10:sed"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/astropy/utils/misc.py",
+        "file_text": "",
+        "view_range": [
+          480,
+          540
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        9
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "11:str_replace_editor: view"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/astropy/utils/decorators.py"
+      ],
+      "flags": {
+        "n": "1,320p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "12:sed"
+    },
+    {
+      "label": "grep",
+      "args": [
+        "|",
+        "sed"
+      ],
+      "flags": {
+        "n": "1,200p",
+        "R": "/testbed"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        12
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "13:grep"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/astropy/utils/misc.py",
+        "file_text": "",
+        "view_range": [],
+        "old_str": "        for key, val in dct.items():\n            if (inspect.isfunction(val) and\n                is_public_member(key) and\n                val.__doc__ is None):\n                for base in cls.__mro__[1:]:\n                    super_method = getattr(base, key, None)\n                    if super_method is not None:\n                        val.__doc__ = super_method.__doc__\n                        break\n\n        super().__init__(name, bases, dct)\n",
+        "new_str": "        for key, val in dct.items():\n            # We want to support not only plain functions but also\n            # classmethod, staticmethod and property descriptors which\n            # don't pass inspect.isfunction.  Only consider public\n            # members and those with no docstring already.\n            if not is_public_member(key):\n                continue\n            # Get the docstring (if any) on the object in the class dict.\n            current_doc = getattr(val, '__doc__', None)\n            if current_doc is not None:\n                continue\n\n            # Determine what kind of attribute this is so we know where to\n            # set the docstring.\n            if inspect.isfunction(val):\n                target_type = 'function'\n            elif isinstance(val, classmethod):\n                target_type = 'classmethod'\n            elif isinstance(val, staticmethod):\n                target_type = 'staticmethod'\n            elif isinstance(val, property):\n                target_type = 'property'\n            else:\n                # Not a type we know how to handle\n                continue\n\n            for base in cls.__mro__[1:]:\n                super_method = getattr(base, key, None)\n                if super_method is None:\n                    continue\n\n                # Pull out the docstring from the super object.  For\n                # descriptors like classmethod/staticmethod/property the\n                # __doc__ attribute will generally provide what we need.\n                super_doc = getattr(super_method, '__doc__', None)\n                if super_doc is None:\n                    # If the super attribute is a descriptor, try to\n                    # get the underlying function's docstring.\n                    if isinstance(super_method, (classmethod, staticmethod)):\n                        super_doc = getattr(super_method, '__func__', None)\n                        if super_doc is not None:\n                            super_doc = getattr(super_doc, '__doc__', None)\n                    elif isinstance(super_method, property):\n                        super_doc = getattr(super_method, '__doc__', None)\n\n                if super_doc is None:\n                    continue\n\n                # Assign the docstring to the appropriate place on the\n                # new attribute.\n                try:\n                    if target_type == 'function':\n                        val.__doc__ = super_doc\n                    elif target_type in ('classmethod', 'staticmethod'):\n                        # these wrap the function in __func__\n                        if getattr(val, '__func__', None) is not None:\n                            val.__func__.__doc__ = super_doc\n                        else:\n                            # Fallback: try to set on the wrapper itself\n                            val.__doc__ = super_doc\n                    elif target_type == 'property':\n                        # Prefer setting on the property object, but also\n                        # try the fget if that fails.\n                        try:\n                            val.__doc__ = super_doc\n                        except Exception:\n                            if getattr(val, 'fget', None) is not None:\n                                val.fget.__doc__ = super_doc\n                except Exception:\n                    # Be conservative: if any of these assignments fail\n                    # just move on and don't break class creation.\n                    pass\n\n                break\n\n        super().__init__(name, bases, dct)\n",
+        "insert_line": 0,
+        "edit_status": "failure: unknown"
+      },
+      "flags": {},
+      "phases": [
+        "patch",
+        "patch"
+      ],
+      "step_indices": [
+        13,
+        15
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "14:str_replace_editor: str_replace"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/astropy/utils/misc.py",
+        "file_text": "",
+        "view_range": [
+          512,
+          540
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        14
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "15:str_replace_editor: view"
+    },
+    {
+      "label": "python",
+      "args": [
+        "-",
+        "from pathlib import Path\np=Path('/testbed/astropy/utils/misc.py')\ns=p.read_text()\nold='''        for key, val in dct.items():\n            if (inspect.isfunction(val) and\n                is_public_member(key) and\n                val.__doc__ is None):\n                for base in cls.__mro__[1:]:\n                    super_method = getattr(base, key, None)\n                    if super_method is not None:\n                        val.__doc__ = super_method.__doc__\n                        break\n\n        super().__init__(name, bases, dct)\n'''\nnew='''        for key, val in dct.items():\n            # We want to support not only plain functions but also\n            # classmethod, staticmethod and property descriptors which\n            # don't pass inspect.isfunction.  Only consider public\n            # members and those with no docstring already.\n            if not is_public_member(key):\n                continue\n            # Get the docstring (if any) on the object in the class dict.\n            current_doc = getattr(val, '__doc__', None)\n            if current_doc is not None:\n                continue\n\n            # Determine what kind of attribute this is so we know where to\n            # set the docstring.\n            if inspect.isfunction(val):\n                target_type = 'function'\n            elif isinstance(val, classmethod):\n                target_type = 'classmethod'\n            elif isinstance(val, staticmethod):\n                target_type = 'staticmethod'\n            elif isinstance(val, property):\n                target_type = 'property'\n            else:\n                # Not a type we know how to handle\n                continue\n\n            for base in cls.__mro__[1:]:\n                super_method = getattr(base, key, None)\n                if super_method is None:\n                    continue\n\n                # Pull out the docstring from the super object.  For\n                # descriptors like classmethod/staticmethod/property the\n                # __doc__ attribute will generally provide what we need.\n                super_doc = getattr(super_method, '__doc__', None)\n                if super_doc is None:\n                    # If the super attribute is a descriptor, try to\n                    # get the underlying function's docstring.\n                    if isinstance(super_method, (classmethod, staticmethod)):\n                        super_doc = getattr(super_method, '__func__', None)\n                        if super_doc is not None:\n                            super_doc = getattr(super_doc, '__doc__', None)\n                    elif isinstance(super_method, property):\n                        super_doc = getattr(super_method, '__doc__', None)\n\n                if super_doc is None:\n                    continue\n\n                # Assign the docstring to the appropriate place on the\n                # new attribute.\n                try:\n                    if target_type == 'function':\n                        val.__doc__ = super_doc\n                    elif target_type in ('classmethod', 'staticmethod'):\n                        # these wrap the function in __func__\n                        if getattr(val, '__func__', None) is not None:\n                            val.__func__.__doc__ = super_doc\n                        else:\n                            # Fallback: try to set on the wrapper itself\n                            val.__doc__ = super_doc\n                    elif target_type == 'property':\n                        # Prefer setting on the property object, but also\n                        # try the fget if that fails.\n                        try:\n                            val.__doc__ = super_doc\n                        except Exception:\n                            if getattr(val, 'fget', None) is not None:\n                                val.fget.__doc__ = super_doc\n                except Exception:\n                    # Be conservative: if any of these assignments fail\n                    # just move on and don't break class creation.\n                    pass\n\n                break\n\n        super().__init__(name, bases, dct)\n'''\nif old in s:\n    s = s.replace(old,new)\n    p.write_text(s)\n    print('Patched misc.py')\nelse:\n    print('Old block not found; aborting')"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        16
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "16:python"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/astropy/utils/misc.py"
+      ],
+      "flags": {
+        "n": "500,640p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        17
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "17:sed"
+    },
+    {
+      "label": "python",
+      "args": [
+        "-",
+        "# Create a small reproduction script to show property docstring inheritance fails\nfrom textwrap import dedent\ns='''from astropy.utils.misc import InheritDocstrings\n\nclass Base(metaclass=InheritDocstrings):\n    @property\n    def val(self):\n        \"\"\"The value\"\"\"\n        return 1\n\nclass Sub(Base):\n    @property\n    def val(self):\n        return 2\n\nprint('Sub.val.__doc__:', Sub.val.__doc__)\nprint('Sub().__class__.__dict__[\"val\"].__doc__:', Sub.__dict__['val'].__doc__)\n'''\nopen('/testbed/repro_property.py','w').write(dedent(s))\nprint('Wrote repro_property.py')"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        18
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "18:python"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/repro_property.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        19
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "19:python"
+    },
+    {
+      "label": "pytest",
+      "args": [
+        "/testbed/astropy/utils/tests/test_misc.py::test_inherit_docstrings"
+      ],
+      "flags": {
+        "q": true,
+        "disable-warnings": true,
+        "maxfail": "1"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        20
+      ],
+      "tool": "",
+      "command": "pytest",
+      "subcommand": "",
+      "id": "20:pytest"
+    },
+    {
+      "label": "pytest",
+      "args": [
+        "/testbed/astropy/utils/tests/test_decorators.py::test_classproperty_docstring"
+      ],
+      "flags": {
+        "q": true,
+        "disable-warnings": true,
+        "maxfail": "1"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        21
+      ],
+      "tool": "",
+      "command": "pytest",
+      "subcommand": "",
+      "id": "21:pytest"
+    },
+    {
+      "label": "pytest",
+      "args": [
+        "/testbed/astropy/utils/tests/test_misc.py"
+      ],
+      "flags": {
+        "q": true,
+        "disable-warnings": true,
+        "maxfail": "1"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        22
+      ],
+      "tool": "",
+      "command": "pytest",
+      "subcommand": "",
+      "id": "22:pytest"
+    },
+    {
+      "label": "pytest",
+      "args": [],
+      "flags": {
+        "q": true,
+        "disable-warnings": true,
+        "maxfail": "1"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        23
+      ],
+      "tool": "",
+      "command": "pytest",
+      "subcommand": "",
+      "id": "23:pytest"
+    },
+    {
+      "label": "python",
+      "args": [
+        "-",
+        "import numpy as np\nfrom astropy.convolution import convolve_fft\nfrom numpy.testing import assert_array_almost_equal_nulp\nx = np.array([[1.,2.,3.],[4.,np.nan,6.],[7.,8.,9.]], dtype='float64')\ny = np.array([[0.,0.,0.],[0.,1.,0.],[0.,0.,0.]], dtype='float64')\nz = convolve_fft(x,y,boundary='wrap',nan_treatment='interpolate',normalize_kernel=True,preserve_nan=False)\nprint('z=')\nprint(z)\nif np.isnan(z[1,1]): print('center is nan')\na = np.nan_to_num(z).copy()\na[1,1]=0\nprint('a=')\nprint(a)\nprint('diff=')\nprint(np.nan_to_num(z)-a)\nprint('max abs diff', np.max(np.abs(np.nan_to_num(z)-a)))"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        24
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "24:python"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        26,
+        29
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "25:submit"
+    },
+    {
+      "label": "rm",
+      "args": [
+        "/testbed/repro_property.py"
+      ],
+      "flags": {},
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        27
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "26:rm"
+    },
+    {
+      "label": "git",
+      "args": [
+        "add"
+      ],
+      "flags": {
+        "A": true
+      },
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        27
+      ],
+      "tool": "",
+      "command": "git",
+      "subcommand": "",
+      "id": "27:git"
+    },
+    {
+      "label": "git",
+      "args": [
+        "commit"
+      ],
+      "flags": {
+        "m": "InheritDocstrings: also handle properties, classmethod, staticmethod"
+      },
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        27
+      ],
+      "tool": "",
+      "command": "git",
+      "subcommand": "",
+      "id": "28:git"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:think",
+      "target": "1:ls",
+      "key": 0
+    },
+    {
+      "label": "26",
+      "type": "exec",
+      "source": "0:think",
+      "target": "25:submit",
+      "key": 0
+    },
+    {
+      "label": "29",
+      "type": "exec",
+      "source": "0:think",
+      "target": "25:submit",
+      "key": 1
+    },
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "1:ls",
+      "target": "2:ls",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "2:ls",
+      "target": "3:grep",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "3:grep",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "3:grep",
+      "target": "4:true",
+      "key": 1
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "4:true",
+      "target": "5:sed",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "4:true",
+      "target": "9:sed",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "4:true",
+      "target": "13:grep",
+      "key": 0
+    },
+    {
+      "label": "28",
+      "type": "exec",
+      "source": "4:true",
+      "target": "0:think",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "5:sed",
+      "target": "6:sed",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "6:sed",
+      "target": "7:sed",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "7:sed",
+      "target": "8:grep",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "8:grep",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "9:sed",
+      "target": "10:sed",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "10:sed",
+      "target": "11:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "11:str_replace_editor: view",
+      "target": "12:sed",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "11:str_replace_editor: view",
+      "target": "15:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "12:sed",
+      "target": "3:grep",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "13:grep",
+      "target": "14:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "14:str_replace_editor: str_replace",
+      "target": "15:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "16",
+      "type": "exec",
+      "source": "14:str_replace_editor: str_replace",
+      "target": "16:python",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "15:str_replace_editor: view",
+      "target": "14:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "17",
+      "type": "exec",
+      "source": "16:python",
+      "target": "17:sed",
+      "key": 0
+    },
+    {
+      "label": "18",
+      "type": "exec",
+      "source": "17:sed",
+      "target": "18:python",
+      "key": 0
+    },
+    {
+      "label": "19",
+      "type": "exec",
+      "source": "18:python",
+      "target": "19:python",
+      "key": 0
+    },
+    {
+      "label": "20",
+      "type": "exec",
+      "source": "19:python",
+      "target": "20:pytest",
+      "key": 0
+    },
+    {
+      "label": "21",
+      "type": "exec",
+      "source": "20:pytest",
+      "target": "21:pytest",
+      "key": 0
+    },
+    {
+      "label": "22",
+      "type": "exec",
+      "source": "21:pytest",
+      "target": "22:pytest",
+      "key": 0
+    },
+    {
+      "label": "23",
+      "type": "exec",
+      "source": "22:pytest",
+      "target": "23:pytest",
+      "key": 0
+    },
+    {
+      "label": "24",
+      "type": "exec",
+      "source": "23:pytest",
+      "target": "24:python",
+      "key": 0
+    },
+    {
+      "label": "25",
+      "type": "exec",
+      "source": "24:python",
+      "target": "0:think",
+      "key": 0
+    },
+    {
+      "label": "27",
+      "type": "exec",
+      "source": "25:submit",
+      "target": "26:rm",
+      "key": 0
+    },
+    {
+      "label": "27",
+      "type": "exec",
+      "source": "26:rm",
+      "target": "27:git",
+      "key": 0
+    },
+    {
+      "label": "27",
+      "type": "exec",
+      "source": "27:git",
+      "target": "28:git",
+      "key": 0
+    },
+    {
+      "label": "27",
+      "type": "exec",
+      "source": "28:git",
+      "target": "4:true",
+      "key": 0
+    }
+  ]
+}

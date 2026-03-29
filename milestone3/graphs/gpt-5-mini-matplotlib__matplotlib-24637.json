@@ -1,0 +1,1076 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "matplotlib__matplotlib-24637",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed",
+        "file_text": "",
+        "view_range": [],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization",
+        "localization",
+        "localization"
+      ],
+      "step_indices": [
+        0,
+        2,
+        3
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed",
+        "file_text": "",
+        "view_range": [
+          1,
+          -1
+        ],
+        "old_str": "",
+        "new_str": "",
+        "insert_line": 0
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "ls",
+      "args": [
+        "/testbed"
+      ],
+      "flags": {
+        "l": true,
+        "a": true
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        4
+      ],
+      "tool": "",
+      "command": "ls",
+      "subcommand": "",
+      "id": "2:ls"
+    },
+    {
+      "label": "grep",
+      "args": [],
+      "flags": {
+        "R": "AnnotationBbox",
+        "n": "src"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        5
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "3:grep"
+    },
+    {
+      "label": "true",
+      "args": [],
+      "flags": {},
+      "phases": [
+        "general",
+        "general",
+        "general",
+        "general",
+        "general",
+        "general",
+        "general",
+        "general",
+        "general",
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        5,
+        6,
+        7,
+        8,
+        23,
+        24,
+        27,
+        29,
+        30,
+        33,
+        33
+      ],
+      "tool": "",
+      "command": "true",
+      "subcommand": "",
+      "id": "4:true"
+    },
+    {
+      "label": "grep",
+      "args": [],
+      "flags": {
+        "R": "gid",
+        "n": "src"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        6
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "5:grep"
+    },
+    {
+      "label": "grep",
+      "args": [],
+      "flags": {
+        "R": "gid",
+        "n": "."
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        7
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "6:grep"
+    },
+    {
+      "label": "grep",
+      "args": [],
+      "flags": {
+        "R": "class AnnotationBbox",
+        "n": "lib"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        8
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "7:grep"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/offsetbox.py"
+      ],
+      "flags": {
+        "n": "1,260p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        9
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "8:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/offsetbox.py"
+      ],
+      "flags": {
+        "n": "260,640p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        10
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "9:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/offsetbox.py"
+      ],
+      "flags": {
+        "n": "640,1280p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        11
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "10:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/offsetbox.py"
+      ],
+      "flags": {
+        "n": "1280,2560p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        12
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "11:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/text.py"
+      ],
+      "flags": {
+        "n": "1,420p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        13
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "12:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/backend_bases.py"
+      ],
+      "flags": {
+        "n": "1,260p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        14
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "13:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/image.py"
+      ],
+      "flags": {
+        "n": "1,260p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        15
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "14:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/image.py"
+      ],
+      "flags": {
+        "n": "260,620p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        16
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "15:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/image.py"
+      ],
+      "flags": {
+        "n": "620,1200p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        17
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "16:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/tests/test_backend_svg.py"
+      ],
+      "flags": {
+        "n": "1,220p"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        18
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "17:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/tests/test_backend_svg.py"
+      ],
+      "flags": {
+        "n": "236,320p"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        19
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "18:sed"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "lib/matplotlib/text.py"
+      ],
+      "flags": {
+        "n": "720,780p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        20
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "19:sed"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/lib/matplotlib/offsetbox.py",
+        "file_text": "",
+        "view_range": [],
+        "old_str": "    def draw(self, renderer):\n        # docstring inherited\n        if renderer is not None:\n            self._renderer = renderer\n        if not self.get_visible() or not self._check_xy(renderer):\n            return\n        self.update_positions(renderer)\n        if self.arrow_patch is not None:\n            if self.arrow_patch.figure is None and self.figure is not None:\n                self.arrow_patch.figure = self.figure\n            self.arrow_patch.draw(renderer)\n        self.patch.draw(renderer)\n        self.offsetbox.draw(renderer)\n        self.stale = False\n",
+        "new_str": "    def draw(self, renderer):\n        # docstring inherited\n        if renderer is not None:\n            self._renderer = renderer\n        if not self.get_visible() or not self._check_xy(renderer):\n            return\n        # Open a renderer group so that gid set on the AnnotationBbox\n        # is propagated to backends that support grouping (e.g., SVG).\n        try:\n            renderer.open_group('annotationbox', gid=self.get_gid())\n        except Exception:\n            # Some renderers may not implement open_group; ignore failures.\n            pass\n        try:\n            self.update_positions(renderer)\n            if self.arrow_patch is not None:\n                if self.arrow_patch.figure is None and self.figure is not None:\n                    self.arrow_patch.figure = self.figure\n                self.arrow_patch.draw(renderer)\n            self.patch.draw(renderer)\n            self.offsetbox.draw(renderer)\n            self.stale = False\n        finally:\n            try:\n                renderer.close_group('annotationbox')\n            except Exception:\n                pass\n",
+        "insert_line": 0,
+        "edit_status": "failure: unknown"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        21
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "20:str_replace_editor: str_replace"
+    },
+    {
+      "label": "python",
+      "args": [
+        "-",
+        "from pathlib import Path\np=Path('/testbed/lib/matplotlib/offsetbox.py')\ns=p.read_text()\nold='''    def draw(self, renderer):\n        # docstring inherited\n        if renderer is not None:\n            self._renderer = renderer\n        if not self.get_visible() or not self._check_xy(renderer):\n            return\n        self.update_positions(renderer)\n        if self.arrow_patch is not None:\n            if self.arrow_patch.figure is None and self.figure is not None:\n                self.arrow_patch.figure = self.figure\n            self.arrow_patch.draw(renderer)\n        self.patch.draw(renderer)\n        self.offsetbox.draw(renderer)\n        self.stale = False\n'''\nif old in s:\n    new='''    def draw(self, renderer):\n        # docstring inherited\n        if renderer is not None:\n            self._renderer = renderer\n        if not self.get_visible() or not self._check_xy(renderer):\n            return\n        # Open a renderer group so that gid set on the AnnotationBbox\n        # is propagated to backends that support grouping (e.g., SVG).\n        try:\n            renderer.open_group('annotationbox', gid=self.get_gid())\n        except Exception:\n            # Some renderers may not implement open_group; ignore failures.\n            pass\n        try:\n            self.update_positions(renderer)\n            if self.arrow_patch is not None:\n                if self.arrow_patch.figure is None and self.figure is not None:\n                    self.arrow_patch.figure = self.figure\n                self.arrow_patch.draw(renderer)\n            self.patch.draw(renderer)\n            self.offsetbox.draw(renderer)\n            self.stale = False\n        finally:\n            try:\n                renderer.close_group('annotationbox')\n            except Exception:\n                pass\n'''\n    s=s.replace(old,new)\n    p.write_text(s)\n    print('patched')\nelse:\n    print('pattern not found')"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        22
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "21:python"
+    },
+    {
+      "label": "git",
+      "args": [
+        "add"
+      ],
+      "flags": {
+        "C": "/testbed",
+        "A": true
+      },
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        23,
+        33
+      ],
+      "tool": "",
+      "command": "git",
+      "subcommand": "",
+      "id": "22:git"
+    },
+    {
+      "label": "git",
+      "args": [
+        "commit"
+      ],
+      "flags": {
+        "C": "/testbed",
+        "m": "Pass gid to renderer in AnnotationBbox.draw by opening/closing group"
+      },
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        23
+      ],
+      "tool": "",
+      "command": "git",
+      "subcommand": "",
+      "id": "23:git"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/examples/user_interfaces/svg_tooltip_sgskip.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        24
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "24:python"
+    },
+    {
+      "label": "python",
+      "args": [
+        "-",
+        "# Create reproduction script based on PR description\nfrom pathlib import Path\np=Path('/testbed/repro_annotation_gid.py')\ncode='''import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom matplotlib.offsetbox import (OffsetImage, AnnotationBbox)\n\nfig, ax = plt.subplots()\n\n# use a small sample array instead of reading file\nimport numpy as np\narr_img = np.zeros((10,10,3), dtype=np.uint8)\nxy = [0.3, 0.55]\n\nimagebox = OffsetImage(arr_img, zoom=0.1)\nimagebox.image.axes = ax\n\nab = AnnotationBbox(imagebox, xy,\n                    xybox=(120., -80.),\n                    xycoords='data',\n                    boxcoords=\"offset points\",\n                    pad=0.5,\n                    arrowprops=dict(\n                        arrowstyle=\"->\",\n                        connectionstyle=\"angle,angleA=0,angleB=90,rad=3\")\n                    )\nab.set_gid('My_label')\nax.add_artist(ab)\n\nprint(f\"GID = {ab.get_gid()}\")\n\nbuf='out.svg'\nfig.savefig(buf, format='svg')\nprint('saved')\n# check svg content\nprint(open(buf).read()[:400])\n'''\np.write_text(code)\nprint('wrote',p)"
+      ],
+      "flags": {
+        "__heredoc__": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        25
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "25:python"
+    },
+    {
+      "label": "python",
+      "args": [
+        "/testbed/repro_annotation_gid.py"
+      ],
+      "flags": {},
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        26
+      ],
+      "tool": "",
+      "command": "python",
+      "subcommand": "",
+      "id": "26:python"
+    },
+    {
+      "label": "grep",
+      "args": [],
+      "flags": {
+        "n": "/testbed/out.svg"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        27
+      ],
+      "tool": "",
+      "command": "grep",
+      "subcommand": "",
+      "id": "27:grep"
+    },
+    {
+      "label": "sed",
+      "args": [
+        "/testbed/out.svg"
+      ],
+      "flags": {
+        "n": "400,440p"
+      },
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        28
+      ],
+      "tool": "",
+      "command": "sed",
+      "subcommand": "",
+      "id": "28:sed"
+    },
+    {
+      "label": "pytest",
+      "args": [],
+      "flags": {
+        "q": true,
+        "k": "test_gid"
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        29
+      ],
+      "tool": "",
+      "command": "pytest",
+      "subcommand": "",
+      "id": "29:pytest"
+    },
+    {
+      "label": "pytest",
+      "args": [],
+      "flags": {
+        "q": true
+      },
+      "phases": [
+        "validation"
+      ],
+      "step_indices": [
+        30
+      ],
+      "tool": "",
+      "command": "pytest",
+      "subcommand": "",
+      "id": "30:pytest"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        31,
+        34
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "31:think"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        32,
+        35
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "32:submit"
+    },
+    {
+      "label": "rm",
+      "args": [
+        "/testbed/out.svg",
+        "/testbed/svg_tooltip.svg"
+      ],
+      "flags": {
+        "f": "/testbed/repro_annotation_gid.py"
+      },
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        33
+      ],
+      "tool": "",
+      "command": "rm",
+      "subcommand": "",
+      "id": "33:rm"
+    },
+    {
+      "label": "git",
+      "args": [
+        "commit"
+      ],
+      "flags": {
+        "C": "/testbed",
+        "m": "cleanup repro files"
+      },
+      "phases": [
+        "general"
+      ],
+      "step_indices": [
+        33
+      ],
+      "tool": "",
+      "command": "git",
+      "subcommand": "",
+      "id": "34:git"
+    },
+    {
+      "label": "ls",
+      "args": [
+        "/testbed",
+        "|",
+        "sed"
+      ],
+      "flags": {
+        "l": true,
+        "a": true,
+        "n": "1,120p"
+      },
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        33
+      ],
+      "tool": "",
+      "command": "ls",
+      "subcommand": "",
+      "id": "35:ls"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "0:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "2:ls",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "0:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "2:ls",
+      "target": "3:grep",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "3:grep",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "4:true",
+      "target": "5:grep",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "4:true",
+      "target": "6:grep",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "4:true",
+      "target": "7:grep",
+      "key": 0
+    },
+    {
+      "label": "9",
+      "type": "exec",
+      "source": "4:true",
+      "target": "8:sed",
+      "key": 0
+    },
+    {
+      "label": "24",
+      "type": "exec",
+      "source": "4:true",
+      "target": "24:python",
+      "key": 0
+    },
+    {
+      "label": "25",
+      "type": "exec",
+      "source": "4:true",
+      "target": "25:python",
+      "key": 0
+    },
+    {
+      "label": "28",
+      "type": "exec",
+      "source": "4:true",
+      "target": "28:sed",
+      "key": 0
+    },
+    {
+      "label": "30",
+      "type": "exec",
+      "source": "4:true",
+      "target": "30:pytest",
+      "key": 0
+    },
+    {
+      "label": "31",
+      "type": "exec",
+      "source": "4:true",
+      "target": "31:think",
+      "key": 0
+    },
+    {
+      "label": "33",
+      "type": "exec",
+      "source": "4:true",
+      "target": "22:git",
+      "key": 0
+    },
+    {
+      "label": "33",
+      "type": "exec",
+      "source": "4:true",
+      "target": "35:ls",
+      "key": 0
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:grep",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "6:grep",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "8",
+      "type": "exec",
+      "source": "7:grep",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "10",
+      "type": "exec",
+      "source": "8:sed",
+      "target": "9:sed",
+      "key": 0
+    },
+    {
+      "label": "11",
+      "type": "exec",
+      "source": "9:sed",
+      "target": "10:sed",
+      "key": 0
+    },
+    {
+      "label": "12",
+      "type": "exec",
+      "source": "10:sed",
+      "target": "11:sed",
+      "key": 0
+    },
+    {
+      "label": "13",
+      "type": "exec",
+      "source": "11:sed",
+      "target": "12:sed",
+      "key": 0
+    },
+    {
+      "label": "14",
+      "type": "exec",
+      "source": "12:sed",
+      "target": "13:sed",
+      "key": 0
+    },
+    {
+      "label": "15",
+      "type": "exec",
+      "source": "13:sed",
+      "target": "14:sed",
+      "key": 0
+    },
+    {
+      "label": "16",
+      "type": "exec",
+      "source": "14:sed",
+      "target": "15:sed",
+      "key": 0
+    },
+    {
+      "label": "17",
+      "type": "exec",
+      "source": "15:sed",
+      "target": "16:sed",
+      "key": 0
+    },
+    {
+      "label": "18",
+      "type": "exec",
+      "source": "16:sed",
+      "target": "17:sed",
+      "key": 0
+    },
+    {
+      "label": "19",
+      "type": "exec",
+      "source": "17:sed",
+      "target": "18:sed",
+      "key": 0
+    },
+    {
+      "label": "20",
+      "type": "exec",
+      "source": "18:sed",
+      "target": "19:sed",
+      "key": 0
+    },
+    {
+      "label": "21",
+      "type": "exec",
+      "source": "19:sed",
+      "target": "20:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "22",
+      "type": "exec",
+      "source": "20:str_replace_editor: str_replace",
+      "target": "21:python",
+      "key": 0
+    },
+    {
+      "label": "23",
+      "type": "exec",
+      "source": "21:python",
+      "target": "22:git",
+      "key": 0
+    },
+    {
+      "label": "23",
+      "type": "exec",
+      "source": "22:git",
+      "target": "23:git",
+      "key": 0
+    },
+    {
+      "label": "33",
+      "type": "exec",
+      "source": "22:git",
+      "target": "34:git",
+      "key": 0
+    },
+    {
+      "label": "23",
+      "type": "exec",
+      "source": "23:git",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "24",
+      "type": "exec",
+      "source": "24:python",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "26",
+      "type": "exec",
+      "source": "25:python",
+      "target": "26:python",
+      "key": 0
+    },
+    {
+      "label": "27",
+      "type": "exec",
+      "source": "26:python",
+      "target": "27:grep",
+      "key": 0
+    },
+    {
+      "label": "27",
+      "type": "exec",
+      "source": "27:grep",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "29",
+      "type": "exec",
+      "source": "28:sed",
+      "target": "29:pytest",
+      "key": 0
+    },
+    {
+      "label": "29",
+      "type": "exec",
+      "source": "29:pytest",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "30",
+      "type": "exec",
+      "source": "30:pytest",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "32",
+      "type": "exec",
+      "source": "31:think",
+      "target": "32:submit",
+      "key": 0
+    },
+    {
+      "label": "35",
+      "type": "exec",
+      "source": "31:think",
+      "target": "32:submit",
+      "key": 1
+    },
+    {
+      "label": "33",
+      "type": "exec",
+      "source": "32:submit",
+      "target": "33:rm",
+      "key": 0
+    },
+    {
+      "label": "33",
+      "type": "exec",
+      "source": "33:rm",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "33",
+      "type": "exec",
+      "source": "34:git",
+      "target": "4:true",
+      "key": 0
+    },
+    {
+      "label": "34",
+      "type": "exec",
+      "source": "35:ls",
+      "target": "31:think",
+      "key": 0
+    }
+  ]
+}

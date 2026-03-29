@@ -1,0 +1,187 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "resolution_status": "unresolved",
+    "instance_name": "django__django-14771",
+    "debug_difficulty": "15 min - 1 hour"
+  },
+  "nodes": [
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/utils/autoreload.py"
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        0
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "0:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/utils/autoreload.py",
+        "view_range": [
+          257,
+          262
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        1
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "1:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: view",
+      "args": {
+        "path": "/testbed/django/utils/autoreload.py",
+        "view_range": [
+          214,
+          248
+        ]
+      },
+      "flags": {},
+      "phases": [
+        "localization"
+      ],
+      "step_indices": [
+        2
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "view",
+      "id": "2:str_replace_editor: view"
+    },
+    {
+      "label": "str_replace_editor: str_replace",
+      "args": {
+        "path": "/testbed/django/utils/autoreload.py",
+        "old_str": "def get_child_arguments():\n    \"\"\"\n    Return the executable. This contains a workaround for Windows if the\n    executable is reported to not have the .exe extension which can cause bugs\n    on reloading.\n    \"\"\"\n    import __main__\n    py_script = Path(sys.argv[0])\n\n    args = [sys.executable] + ['-W%s' % o for o in sys.warnoptions]\n    # __spec__ is set when the server was started with the `-m` option,\n    # see https://docs.python.org/3/reference/import.html#main-spec\n    # __spec__ may not exist, e.g. when running in a Conda env.\n    if getattr(__main__, '__spec__', None) is not None:\n        spec = __main__.__spec__\n        if (spec.name == '__main__' or spec.name.endswith('.__main__')) and spec.parent:\n            name = spec.parent\n        else:\n            name = spec.name\n        args += ['-m', name]\n        args += sys.argv[1:]\n    elif not py_script.exists():\n        # sys.argv[0] may not exist for several reasons on Windows.\n        # It may exist with a .exe extension or have a -script.py suffix.\n        exe_entrypoint = py_script.with_suffix('.exe')\n        if exe_entrypoint.exists():\n            # Should be executed directly, ignoring sys.executable.\n            return [exe_entrypoint, *sys.argv[1:]]\n        script_entrypoint = py_script.with_name('%s-script.py' % py_script.name)\n        if script_entrypoint.exists():\n            # Should be executed as usual.\n            return [*args, script_entrypoint, *sys.argv[1:]]\n        raise RuntimeError('Script %s does not exist.' % py_script)\n    else:\n        args += sys.argv\n    return args",
+        "new_str": "def get_child_arguments():\n    \"\"\"\n    Return the executable. This contains a workaround for Windows if the\n    executable is reported to not have the .exe extension which can cause bugs\n    on reloading.\n    \"\"\"\n    import __main__\n    py_script = Path(sys.argv[0])\n\n    # Extract -X options from sys.argv\n    x_options = [arg for arg in sys.argv if arg.startswith('-X')]\n\n    args = [sys.executable] + ['-W%s' % o for o in sys.warnoptions] + x_options\n\n    # __spec__ is set when the server was started with the `-m` option,\n    # see https://docs.python.org/3/reference/import.html#main-spec\n    # __spec__ may not exist, e.g. when running in a Conda env.\n    if getattr(__main__, '__spec__', None) is not None:\n        spec = __main__.__spec__\n        if (spec.name == '__main__' or spec.name.endswith('.__main__')) and spec.parent:\n            name = spec.parent\n        else:\n            name = spec.name\n        args += ['-m', name]\n        args += sys.argv[1:]\n    elif not py_script.exists():\n        # sys.argv[0] may not exist for several reasons on Windows.\n        # It may exist with a .exe extension or have a -script.py suffix.\n        exe_entrypoint = py_script.with_suffix('.exe')\n        if exe_entrypoint.exists():\n            # Should be executed directly, ignoring sys.executable.\n            return [exe_entrypoint, *sys.argv[1:]]\n        script_entrypoint = py_script.with_name('%s-script.py' % py_script.name)\n        if script_entrypoint.exists():\n            # Should be executed as usual.\n            return [*args, script_entrypoint, *sys.argv[1:]]\n        raise RuntimeError('Script %s does not exist.' % py_script)\n    else:\n        args += sys.argv\n    return args",
+        "edit_status": "success"
+      },
+      "flags": {},
+      "phases": [
+        "patch"
+      ],
+      "step_indices": [
+        3
+      ],
+      "tool": "str_replace_editor",
+      "command": "",
+      "subcommand": "str_replace",
+      "id": "3:str_replace_editor: str_replace"
+    },
+    {
+      "label": "think",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        4,
+        6
+      ],
+      "tool": null,
+      "command": null,
+      "subcommand": null,
+      "id": "4:think"
+    },
+    {
+      "label": "submit",
+      "args": {},
+      "flags": {},
+      "phases": [
+        "general",
+        "general"
+      ],
+      "step_indices": [
+        5,
+        7
+      ],
+      "tool": "submit",
+      "command": "",
+      "subcommand": "",
+      "id": "5:submit"
+    }
+  ],
+  "edges": [
+    {
+      "label": "1",
+      "type": "exec",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "1:str_replace_editor: view",
+      "key": 1
+    },
+    {
+      "type": "hier",
+      "source": "0:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "2",
+      "type": "exec",
+      "source": "1:str_replace_editor: view",
+      "target": "2:str_replace_editor: view",
+      "key": 0
+    },
+    {
+      "label": "3",
+      "type": "exec",
+      "source": "2:str_replace_editor: view",
+      "target": "3:str_replace_editor: str_replace",
+      "key": 0
+    },
+    {
+      "label": "4",
+      "type": "exec",
+      "source": "3:str_replace_editor: str_replace",
+      "target": "4:think",
+      "key": 0
+    },
+    {
+      "label": "5",
+      "type": "exec",
+      "source": "4:think",
+      "target": "5:submit",
+      "key": 0
+    },
+    {
+      "label": "7",
+      "type": "exec",
+      "source": "4:think",
+      "target": "5:submit",
+      "key": 1
+    },
+    {
+      "label": "6",
+      "type": "exec",
+      "source": "5:submit",
+      "target": "4:think",
+      "key": 0
+    }
+  ]
+}
