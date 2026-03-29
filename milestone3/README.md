@@ -1,0 +1,37 @@
+## Task 2 Report
+
+Here is a comparison of average metrics computed over all unresolved and resolved cases, respectively: 
+
+### Average Metrics Comparison
+
+| Metric                | Resolved | Unresolved |
+|-----------------------|---|---|
+| Node Count            | 20.20 | 28.67 |
+| Temporal Edge Count   | 22.80 | 37.60 |
+| Loop Count            | 3.20 | 13.13 |
+| Average Loop Length   | 3.90 | 4.39 |
+| Structural Edge Count | 1.00 | 2.40 |
+| Structural Breadth    | 1.11 | 1.19 |
+
+(We used **average out degree** for "Structural Breadth")
+
+### Analysis
+
+**1. Solved trajectories have significantly fewer loops.**
+Resolved cases average **3.20 loops**, while unresolved trajectories average **13.13 loops**.
+This indicates that failing agents get stuck in repetitive cycles: they tend to repeatedly edit and re-run tests without making meaningful progress, for example, and this does not contribute to successful resolution of the case. 
+
+**2. Solved trajectories are shorter.**
+Resolved cases average **20.20 nodes** and **22.80 temporal edges**, compared to **28.67 nodes** and **37.60 temporal edges** for unresolved cases. 
+Successful agents reach a solution with fewer steps, suggesting they identify the correct fix more directly rather than exploring many dead ends. A pattern for unsuccessful fixes would be long and futile steps or, in extreme cases, a forced stop after budgets run out.
+
+**3. Solved trajectories have fewer structural edges.**
+Resolved cases average **1.0 structural edges** vs. **2.4** for unresolved. 
+This reflects that successful trajectories tend to be simpler in structure. During successful attempts, the agent usually navigates fewer hierarchical relationships because it has been able to locate the relevant code quickly.
+
+On other metrics the successful and unsuccessful trajectories assigned to our group are more or less the same. The difference is not significant. 
+
+
+## Task 3 Report
+
+## Task 4 Report
