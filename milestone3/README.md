@@ -50,7 +50,7 @@ On other metrics the successful and unsuccessful trajectories assigned to our gr
 Most successful trajectories show signs of a flip-flop. This shows that reverting an edit on a file is not necessarily a bad thing; agents might make mistakes halfway and decide to correct it afterwards. It is not solely a waste of efforts, but more of a self-revision. 
 
 2. **Abandonment is a pattern unique to failed attempts.**
-This is very intuitive in that only failed trajectories experience abandonment. This is an accurate indicator for failed attempts. 
+This is very intuitive in that only failed trajectories experience abandonment. This is an accurate indicator of failed attempts. 
 
 For other metrics, there's no significant difference between resolved and unresolved trajectories. We hypothesise that scrolling behaviour might help agents focus on the right scope instead of relying on information in context, and repeating a failed edit is part of the road to correcting previous mistakes (such correction may or may not be useful though). 
 ## Task 4 Report
