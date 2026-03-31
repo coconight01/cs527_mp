@@ -11,9 +11,8 @@ Here is a comparison of average metrics computed over all unresolved and resolve
 | Loop Count            | 3.20     | 13.13      |
 | Average Loop Length   | 3.90     | 4.39       |
 | Structural Edge Count | 1.00     | 2.40       |
-| Structural Breadth    | 1.11     | 1.19       |
+| Structural Breadth    | 3.00     | 2.93       |
 
-(We used **average out degree** for "Structural Breadth")
 
 ### Analysis
 

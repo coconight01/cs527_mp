@@ -32,13 +32,14 @@ def collect_graph_metrics(model_name: str, instance_id: str) -> dict:
         graph_data = json.load(f)
     analyzer = TrajectoryGraphAnalyzer(graph_data)
     metrics = analyzer.get_metric_dict()
+    loc_summary = analyzer.get_localization_summary()
     return {
         "NodeCount": metrics["node_count"],
         "TempEdgeCount": metrics["exec_edge_count"],
         "LoopCount": metrics["loop_count"],
         "AvgLoopLength": metrics["avg_loop_length"],
         "StructuralEdgeCount": metrics["hier_edge_count"],
-        "StructuralBreadth": metrics["avg_out_degree"],
+        "StructuralBreadth": loc_summary["max_view_span"],
     }
 
 
