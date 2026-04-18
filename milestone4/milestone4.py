@@ -1,0 +1,90 @@
+from __future__ import annotations
+import json
+from pathlib import Path
+from typing import List, Dict
+
+from extractSeq import extract_node_sequence
+from buildPhases import build_phase_sequence
+
+BASE_DIR = Path(__file__).resolve().parent
+GRAPH_ROOT = BASE_DIR.parent / "milestone3" / "graphs"
+
+
+def find_graph_file(model_name: str, instance_id: str) -> Path:
+    candidate = GRAPH_ROOT / f"{model_name}-{instance_id}.json"
+    if candidate.exists():
+        return candidate
+
+    raise FileNotFoundError(f"Graph not found: {model_name}/{instance_id}")
+
+def extract_phase_sequences(model_name: str, instance_id: str) -> list:
+    graph_file = find_graph_file(model_name, instance_id)
+
+    with open(graph_file, "r", encoding="utf-8") as f:
+        graph_json = json.load(f)
+
+    step_nodes = extract_node_sequence(graph_json)
+    phase_seq = build_phase_sequence(step_nodes)
+
+    return phase_seq
+
+def build_phase_sequence_json(all_trajectories: List[tuple]) -> Dict[str, Dict[str, List[str]]]:
+    result: Dict[str, Dict[str, List[str]]] = {}
+
+    for model_name, instance_id in all_trajectories:
+        if model_name not in result:
+            result[model_name] = {}
+
+        seq = extract_phase_sequences(model_name, instance_id)
+        result[model_name][instance_id] = seq
+
+    return result
+
+def shortcuts_backtracks_detection(model_name: str, instance_id: str) -> dict:
+    pass
+
+def check_plan_compliance(model_name: str, instance_id: str) -> dict:
+    pass
+
+def mine_shared_strategy(model_name: str) -> list:
+    pass
+
+ALL_TRAJECTORIES = [
+    ("deepseek-v3", "django__django-12209"),
+    ("deepseek-v3", "django__django-14631"),
+    ("deepseek-v3", "django__django-14771"),
+    ("deepseek-v3", "django__django-15741"),
+    ("deepseek-v3", "matplotlib__matplotlib-26208"),
+    ("deepseek-v3", "scikit-learn__scikit-learn-12682"),
+    ("deepseek-v3", "scikit-learn__scikit-learn-12973"),
+    ("deepseek-v3", "sphinx-doc__sphinx-10449"),
+    ("deepseek-v3", "sphinx-doc__sphinx-8120"),
+    ("deepseek-v3", "sympy__sympy-14976"),
+    ("gpt-5-mini", "astropy__astropy-7166"),
+    ("gpt-5-mini", "django__django-11820"),
+    ("gpt-5-mini", "django__django-15973"),
+    ("gpt-5-mini", "django__django-16662"),
+    ("gpt-5-mini", "matplotlib__matplotlib-24637"),
+    ("gpt-5-mini", "pydata__xarray-3151"),
+    ("gpt-5-mini", "scikit-learn__scikit-learn-12973"),
+    ("gpt-5-mini", "sphinx-doc__sphinx-8638"),
+    ("gpt-5-mini", "sympy__sympy-19346"),
+    ("gpt-5-mini", "sympy__sympy-24213"),
+]
+def main():
+
+
+    result = build_phase_sequence_json(ALL_TRAJECTORIES)
+
+    output_path = BASE_DIR / "phase_sequence.json"
+    print(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=2)
+
+    print("✅ phase_sequence.json generated!")
+
+
+if __name__ == "__main__":
+    main()
