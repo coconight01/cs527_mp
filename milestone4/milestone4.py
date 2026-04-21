@@ -69,7 +69,31 @@ def shortcuts_backtracks_detection(model_name: str, instance_id: str) -> dict:
 
 
 def check_plan_compliance(model_name: str, instance_id: str) -> dict:
-    pass
+    json_path = BASE_DIR / "phase_sequence.json"
+    with open(json_path, "r", encoding="utf-8") as f:
+        phase_data = json.load(f)
+
+    seq = phase_data[model_name][instance_id]
+
+    has_localization = "L" in seq
+    has_patch = "P" in seq
+    has_validation = "V" in seq
+
+    if has_localization:
+        first_l_index = seq.index("L")
+        patch_before_localization_violation = "P" in seq[:first_l_index]
+    else:
+        patch_before_localization_violation = "P" in seq
+
+    submit_without_validation_violation = len(seq) > 0 and seq[-1] == "P"
+
+    return {
+        "HasLocalization": has_localization,
+        "HasPatch": has_patch,
+        "HasValidation": has_validation,
+        "PatchBeforeLocalizationViolation": patch_before_localization_violation,
+        "SubmitWithoutValidationViolation": submit_without_validation_violation,
+    }
 
 def mine_shared_strategy(model_name: str) -> list:
     pass
@@ -117,6 +141,16 @@ def main():
     with open(t2_output_path, "w", encoding="utf-8") as f:
         json.dump(t2_result, f, indent=2)
 
+     # task 3
+    t3_result = {}
+    for model_name, instance_id in ALL_TRAJECTORIES:
+        if model_name not in t3_result:
+            t3_result[model_name] = {}
+        t3_result[model_name][instance_id] = check_plan_compliance(model_name, instance_id)
+
+    t3_output_path = BASE_DIR / "plan_compliance.json"
+    with open(t3_output_path, "w", encoding="utf-8") as f:
+        json.dump(t3_result, f, indent=2)
 
 
 if __name__ == "__main__":
