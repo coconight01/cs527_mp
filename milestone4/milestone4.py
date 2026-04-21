@@ -40,8 +40,33 @@ def build_phase_sequence_json(all_trajectories: List[tuple]) -> Dict[str, Dict[s
 
     return result
 
+
 def shortcuts_backtracks_detection(model_name: str, instance_id: str) -> dict:
-    pass
+    json_path = BASE_DIR / "phase_sequence.json"
+    with open(json_path, "r", encoding="utf-8") as f:
+        phase_data = json.load(f)
+    seq = phase_data[model_name][instance_id]
+    if not len(seq):
+        return {
+            "shortcuts": 0,
+            "backtracks": 0,
+        }
+
+    shortcuts = 0
+    backtracks = 0
+
+    for i in range(len(seq) - 1):
+        curr, next = seq[i], seq[i + 1]
+        if curr == "L" and next == "V":
+            shortcuts += 1
+        elif curr == "P" and next == "L" or curr == "V" and next == "P":
+            backtracks += 1
+
+    return {
+        "shortcuts": shortcuts,
+        "backtracks": backtracks,
+    }
+
 
 def check_plan_compliance(model_name: str, instance_id: str) -> dict:
     pass
@@ -73,17 +98,25 @@ ALL_TRAJECTORIES = [
 ]
 def main():
 
-
-    result = build_phase_sequence_json(ALL_TRAJECTORIES)
+    t1_result = build_phase_sequence_json(ALL_TRAJECTORIES)
 
     output_path = BASE_DIR / "phase_sequence.json"
     print(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=2)
+        json.dump(t1_result, f, indent=2)
 
-    print("✅ phase_sequence.json generated!")
+    # task 2
+    t2_result = {}
+    for model_name, instance_id in ALL_TRAJECTORIES:
+        if model_name not in t2_result:
+            t2_result[model_name] = {}
+        t2_result[model_name][instance_id] = shortcuts_backtracks_detection(model_name, instance_id)
+    t2_output_path = BASE_DIR / "shortcuts_backtracks.json"
+    with open(t2_output_path, "w", encoding="utf-8") as f:
+        json.dump(t2_result, f, indent=2)
+
 
 
 if __name__ == "__main__":
