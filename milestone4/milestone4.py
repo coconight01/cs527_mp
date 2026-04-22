@@ -6,6 +6,8 @@ from typing import List, Dict
 from extractSeq import extract_node_sequence
 from buildPhases import build_phase_sequence
 
+from itertools import combinations
+
 BASE_DIR = Path(__file__).resolve().parent
 GRAPH_ROOT = BASE_DIR.parent / "milestone3" / "graphs"
 
@@ -95,8 +97,54 @@ def check_plan_compliance(model_name: str, instance_id: str) -> dict:
         "SubmitWithoutValidationViolation": submit_without_validation_violation,
     }
 
+# def mine_shared_strategy(model_name: str) -> list:
+#     pass
+
+def is_subsequence(sub: list, seq: list) -> bool:
+    """Helper function to check if 'sub' is a subsequence of 'seq'."""
+    it = iter(seq)
+    return all(any(c == item for item in it) for c in sub)
+
 def mine_shared_strategy(model_name: str) -> list:
-    pass
+    """
+    Computes the longest common phase subsequence across all trajectories
+    for a given model to identify shared problem-solving strategies.
+    """
+    json_path = BASE_DIR / "phase_sequence.json"
+    
+    # Ensure Task 1 output exists before processing
+    if not json_path.exists():
+        return []
+        
+    with open(json_path, "r", encoding="utf-8") as f:
+        phase_data = json.load(f)
+
+    if model_name not in phase_data:
+        return []
+
+    trajectories = list(phase_data[model_name].values())
+    if not trajectories:
+        return []
+
+    # Optimization: The common subsequence cannot be longer than the shortest trajectory.
+    shortest_seq = min(trajectories, key=len)
+
+    # Generate all unique subsequences from the shortest sequence
+    subsequences = set()
+    for r in range(len(shortest_seq), 0, -1):
+        for combo in combinations(shortest_seq, r):
+            subsequences.add(combo)
+
+    # Sort candidates by length in descending order
+    sorted_candidates = sorted(list(subsequences), key=len, reverse=True)
+
+    # Return the first candidate that is a subsequence in ALL trajectories
+    for candidate in sorted_candidates:
+        if all(is_subsequence(list(candidate), seq) for seq in trajectories):
+            return list(candidate)
+
+    return []
+
 
 ALL_TRAJECTORIES = [
     ("deepseek-v3", "django__django-12209"),
@@ -152,6 +200,16 @@ def main():
     with open(t3_output_path, "w", encoding="utf-8") as f:
         json.dump(t3_result, f, indent=2)
 
+    # task 4
+    t4_result = {}
+    for model_name, _ in ALL_TRAJECTORIES:
+        # Strategy is per-model, so we only need to compute it once per model
+        if model_name not in t4_result:
+            t4_result[model_name] = mine_shared_strategy(model_name)
+
+    t4_output_path = BASE_DIR / "shared_strategy.json"
+    with open(t4_output_path, "w", encoding="utf-8") as f:
+        json.dump(t4_result, f, indent=2)
 
 if __name__ == "__main__":
     main()
