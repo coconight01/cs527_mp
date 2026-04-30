@@ -1,0 +1,146 @@
+{
+  "m1": {
+    "deepseek-v3": {
+      "resolved_n": 1,
+      "resolved_avg_entity_count": 15,
+      "unresolved_n": 9,
+      "unresolved_avg_entity_count": 13.78,
+      "top_high_entity_unresolved": [
+        {
+          "model": "deepseek-v3",
+          "case": "sphinx-doc__sphinx-8120",
+          "entity_count": 20,
+          "status": "unresolved"
+        },
+        {
+          "model": "deepseek-v3",
+          "case": "matplotlib__matplotlib-26208",
+          "entity_count": 19,
+          "status": "unresolved"
+        },
+        {
+          "model": "deepseek-v3",
+          "case": "sphinx-doc__sphinx-10449",
+          "entity_count": 17,
+          "status": "unresolved"
+        }
+      ],
+      "sample_resolved": [
+        {
+          "model": "deepseek-v3",
+          "case": "django__django-12209",
+          "entity_count": 15,
+          "status": "resolved"
+        }
+      ]
+    },
+    "gpt-5-mini": {
+      "resolved_n": 4,
+      "resolved_avg_entity_count": 13.5,
+      "unresolved_n": 6,
+      "unresolved_avg_entity_count": 15.33,
+      "top_high_entity_unresolved": [
+        {
+          "model": "gpt-5-mini",
+          "case": "django__django-15973",
+          "entity_count": 23,
+          "status": "unresolved"
+        },
+        {
+          "model": "gpt-5-mini",
+          "case": "sphinx-doc__sphinx-8638",
+          "entity_count": 21,
+          "status": "unresolved"
+        },
+        {
+          "model": "gpt-5-mini",
+          "case": "matplotlib__matplotlib-24637",
+          "entity_count": 20,
+          "status": "unresolved"
+        }
+      ],
+      "sample_resolved": [
+        {
+          "model": "gpt-5-mini",
+          "case": "django__django-16662",
+          "entity_count": 8,
+          "status": "resolved"
+        },
+        {
+          "model": "gpt-5-mini",
+          "case": "scikit-learn__scikit-learn-12973",
+          "entity_count": 10,
+          "status": "resolved"
+        }
+      ]
+    }
+  },
+  "m2": {
+    "deepseek-v3": {
+      "tool_totals": {
+        "view": 524,
+        "create": 50,
+        "str_replace": 130,
+        "insert": 0,
+        "undo_edit": 0
+      },
+      "avg_localization_steps_per_case": 6.2,
+      "max_localization_steps": 12
+    },
+    "gpt-5-mini": {
+      "tool_totals": {
+        "view": 1302,
+        "create": 6,
+        "str_replace": 1445,
+        "insert": 31,
+        "undo_edit": 0
+      },
+      "avg_localization_steps_per_case": 14.7,
+      "max_localization_steps": 32
+    }
+  },
+  "m3": {
+    "resolved_vs_unresolved": {
+      "NodeCount": [
+        20.2,
+        28.67
+      ],
+      "TempEdgeCount": [
+        22.8,
+        37.6
+      ],
+      "LoopCount": [
+        3.2,
+        13.13
+      ],
+      "AvgLoopLength": [
+        3.9,
+        4.39
+      ]
+    },
+    "pattern_summary": {
+      "abandonment_pct": [
+        0,
+        20
+      ],
+      "flip_flop_pct": [
+        80,
+        40
+      ]
+    }
+  },
+  "m4": {
+    "deepseek-v3": {
+      "n_tasks": 10,
+      "HasValidation": 3,
+      "SubmitWithoutValidationViolation": 6,
+      "PatchBeforeLocalizationViolation": 0
+    },
+    "gpt-5-mini": {
+      "n_tasks": 10,
+      "HasValidation": 9,
+      "SubmitWithoutValidationViolation": 0,
+      "PatchBeforeLocalizationViolation": 0
+    }
+  }
+}
